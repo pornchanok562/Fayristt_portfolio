@@ -1,0 +1,152 @@
+document.addEventListener("DOMContentLoaded", () => {
+  // Subtle 3D tilt interaction on the ID card
+  const cardWrapper = document.querySelector(".id-card-wrapper");
+  const scratchCanvas = document.querySelector(".scratch-canvas");
+  let isScratching = false;
+
+  if (cardWrapper) {
+    const maxTilt = 5;
+
+    cardWrapper.addEventListener("mousemove", (e) => {
+      if (isScratching) return;
+
+      const rect = cardWrapper.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+
+      const rotateY = (x - 0.5) * maxTilt * 2;
+      const rotateX = (0.5 - y) * maxTilt * 2;
+
+      cardWrapper.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+    });
+
+    cardWrapper.addEventListener("mouseleave", () => {
+      cardWrapper.style.transform =
+        "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+    });
+  }
+
+  // Scratch-off coating over the ID card code box
+  if (scratchCanvas) {
+    const ctx = scratchCanvas.getContext("2d", { willReadFrequently: true });
+    const scratchPrompt = document.querySelector(".scratch-prompt");
+    let isRevealed = false;
+    let lastPoint = null;
+    let strokeCount = 0;
+
+    const initScratchLayer = () => {
+      if (isRevealed) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      scratchCanvas.width = Math.round(rect.width);
+      scratchCanvas.height = Math.round(rect.height);
+
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#6B6B6B";
+      ctx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+    };
+
+    initScratchLayer();
+    window.addEventListener("resize", initScratchLayer);
+    const cardImg = document.querySelector(".id-card-img");
+    if (cardImg && !cardImg.complete) {
+      cardImg.addEventListener("load", initScratchLayer, { once: true });
+    }
+
+    const getPointerPos = (e) => {
+      const rect = scratchCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * scratchCanvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * scratchCanvas.height,
+      };
+    };
+
+    const scratchTo = (point) => {
+      const brushRadius = Math.max(12, scratchCanvas.height * 0.22);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = brushRadius * 2;
+
+      ctx.beginPath();
+      if (lastPoint) {
+        ctx.moveTo(lastPoint.x, lastPoint.y);
+      } else {
+        ctx.moveTo(point.x, point.y);
+      }
+      ctx.lineTo(point.x, point.y);
+      ctx.stroke();
+
+      lastPoint = point;
+      strokeCount += 1;
+    };
+
+    const checkClearedRatio = () => {
+      if (isRevealed) return;
+      const { width, height } = scratchCanvas;
+      const pixels = ctx.getImageData(0, 0, width, height).data;
+      let cleared = 0;
+      const step = 4 * 4; // Sample every 4th pixel for speed
+      const totalSampled = Math.ceil(pixels.length / step);
+
+      for (let i = 3; i < pixels.length; i += step) {
+        if (pixels[i] < 128) cleared += 1;
+      }
+
+      if (cleared / totalSampled >= 0.65) {
+        isRevealed = true;
+        scratchCanvas.classList.add("is-revealed");
+      }
+    };
+
+    scratchCanvas.addEventListener("pointerdown", (e) => {
+      if (isRevealed) return;
+      isScratching = true;
+      if (scratchPrompt) {
+        scratchPrompt.classList.add("is-hidden");
+      }
+      if (cardWrapper) {
+        cardWrapper.style.transform =
+          "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+      }
+      scratchCanvas.setPointerCapture(e.pointerId);
+      lastPoint = null;
+      scratchTo(getPointerPos(e));
+    });
+
+    scratchCanvas.addEventListener("pointermove", (e) => {
+      if (!isScratching || isRevealed) return;
+      scratchTo(getPointerPos(e));
+      if (strokeCount % 8 === 0) {
+        checkClearedRatio();
+      }
+    });
+
+    const stopScratching = () => {
+      if (!isScratching) return;
+      isScratching = false;
+      lastPoint = null;
+      checkClearedRatio();
+    };
+
+    scratchCanvas.addEventListener("pointerup", stopScratching);
+    scratchCanvas.addEventListener("pointercancel", stopScratching);
+  }
+
+  // Dock icon swap helper for active state (used when sub-pages are connected)
+  const dockItems = document.querySelectorAll(".dock-item");
+  dockItems.forEach((item) => {
+    const img = item.querySelector(".dock-icon");
+    if (!img) return;
+
+    const activeSrc = img.getAttribute("data-active-src");
+    const defaultSrc = img.getAttribute("data-default-src");
+
+    if (item.classList.contains("is-active") && activeSrc) {
+      img.src = activeSrc;
+    } else if (defaultSrc) {
+      img.src = defaultSrc;
+    }
+  });
+});
