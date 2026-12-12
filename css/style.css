@@ -23,9 +23,9 @@
   --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
 }
 
-html,
-body {
+html {
   height: 100%;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -60,6 +60,7 @@ body::before {
 .top-nav {
   width: 100%;
   height: 58px;
+  flex-shrink: 0;
   padding: 0 36px;
   background: var(--nav-bg);
   backdrop-filter: blur(10px);
@@ -232,6 +233,100 @@ body::before {
 }
 
 /* =========================================
+   Project Page
+   ========================================= */
+.project-main {
+  flex: 1;
+  width: 100%;
+  padding: 50px 36px 140px;
+}
+
+.project-container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2b2d30;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.project-section + .project-section {
+  margin-top: 50px;
+}
+
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px 16px 22px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+}
+
+.project-cover {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #c4c4c4;
+}
+
+.project-cover-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-info {
+  padding: 16px 4px 0;
+}
+
+.project-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f242c;
+  line-height: 1.3;
+}
+
+.project-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #7d828a;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+/* =========================================
    Bottom Floating Dock Navigation
    ========================================= */
 .bottom-dock {
@@ -257,6 +352,7 @@ body::before {
   flex-direction: column;
   align-items: center;
   gap: 5px;
+  min-width: 64px;
   text-decoration: none;
   color: var(--text-main);
   cursor: pointer;
@@ -281,7 +377,6 @@ body::before {
 
 .dock-icon--profile {
   border-radius: 10px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .dock-item:hover .dock-icon-wrap {
@@ -326,11 +421,29 @@ body::before {
     padding: 24px 16px 115px;
   }
 
+  .project-main {
+    padding: 30px 16px 120px;
+  }
+
+  .page-title {
+    font-size: 1.85rem;
+    margin-bottom: 18px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
   .bottom-dock {
     bottom: 18px;
     padding: 9px 20px;
     gap: 24px;
     border-radius: 24px;
+  }
+
+  .dock-item {
+    min-width: 56px;
   }
 
   .dock-icon-wrap {
