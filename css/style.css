@@ -948,6 +948,92 @@ body::before {
 }
 
 /* =========================================
+   Typography polish
+   ========================================= */
+body {
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .case-tagline, .persona-quote-text {
+  text-wrap: balance;
+}
+
+p, li, dd, td {
+  text-wrap: pretty;
+}
+
+.page-title {
+  font-size: 2.6rem;
+  line-height: 1.15;
+}
+
+.section-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-hero {
+  margin-bottom: 52px;
+}
+
+.case-title {
+  font-size: 2.75rem;
+  line-height: 1.12;
+}
+
+.case-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  margin-top: 10px;
+  margin-bottom: 28px;
+}
+
+.case-section {
+  margin-top: 64px;
+}
+
+.case-section-heading {
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  margin-bottom: 20px;
+}
+
+.case-lead {
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.case-subheading {
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.case-body {
+  max-width: 62ch;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.case-meta-value,
+.case-feature-list,
+.persona-list {
+  line-height: 1.65;
+}
+
+.case-sub-title-row {
+  margin-bottom: 16px;
+}
+
+.case-subsection + .case-subsection {
+  margin-top: 40px;
+}
+
+/* =========================================
    Responsive Adjustments
    ========================================= */
 @media (max-width: 640px) {
@@ -990,6 +1076,14 @@ body::before {
     font-size: 1.85rem;
   }
 
+  .case-section {
+    margin-top: 48px;
+  }
+
+  .case-tagline {
+    font-size: 1.05rem;
+  }
+
   .case-meta-box,
   .case-two-col,
   .case-feature-grid {
@@ -1021,5 +1115,125 @@ body::before {
   .dock-label {
     font-size: 0.72rem;
     padding: 2px 8px;
+  }
+}
+
+/* =========================================
+   Motion (turned off for people who ask for less motion)
+   ========================================= */
+.top-link-text {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.25s ease;
+}
+
+.top-link:hover .top-link-text {
+  background-size: 100% 1px;
+}
+
+.case-figure {
+  transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-figure:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.case-feature-card,
+.persona-card {
+  transition: border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.case-feature-card:hover {
+  border-color: rgba(249, 115, 22, 0.45);
+}
+
+.persona-card:hover {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+}
+
+.journey-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.journey-table tbody tr:hover {
+  background-color: #fff6f1;
+}
+
+.persona-tags li,
+.persona-chips li {
+  transition: transform 0.2s ease;
+}
+
+.persona-tags li:hover,
+.persona-chips li:hover {
+  transform: translateY(-1px);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dockIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 24px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-main .id-card-wrapper {
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
+  }
+
+  .case-hero > *,
+  .page-title {
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .case-hero > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .case-hero > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .bottom-dock {
+    animation: dockIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards;
+  }
+
+  /* Scroll reveal, set up by js/main.js */
+  .reveal {
+    opacity: 0;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
