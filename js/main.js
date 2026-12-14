@@ -134,6 +134,54 @@ document.addEventListener("DOMContentLoaded", () => {
     scratchCanvas.addEventListener("pointercancel", stopScratching);
   }
 
+  // Fade content in as it scrolls into view
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const selector = [
+      ".section-label",
+      ".project-card",
+      ".case-section-heading",
+      ".case-lead",
+      ".case-meta-box",
+      ".case-two-col",
+      ".case-sub-title-row",
+      ".case-sub-title--center",
+      ".persona-card",
+      ".journey-scroll",
+      ".case-figure",
+      ".case-feature-card",
+    ].join(",");
+
+    const candidates = Array.from(document.querySelectorAll(selector));
+    const targets = candidates.filter(
+      (el) => !candidates.some((other) => other !== el && other.contains(el))
+    );
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+
+    targets.forEach((el) => {
+      const siblings = Array.from(el.parentElement.children).filter((child) =>
+        targets.includes(child)
+      );
+      const order = Math.min(siblings.indexOf(el), 4);
+      el.style.setProperty("--reveal-delay", `${order * 80}ms`);
+      el.classList.add("reveal");
+      revealObserver.observe(el);
+    });
+  }
+
   // Dock icon swap helper for active state (used when sub-pages are connected)
   const dockItems = document.querySelectorAll(".dock-item");
   dockItems.forEach((item) => {

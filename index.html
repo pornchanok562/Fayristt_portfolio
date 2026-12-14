@@ -4,10 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fayristt — Portfolio</title>
+  <meta name="description" content="Portfolio of Pornchanok Dithipeng (Fayristt), a Human-Tech Connector working across UX/UI design and data analysis." />
+  <meta name="theme-color" content="#215a8a" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="information/pic/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="information/pic/icons/apple-touch-icon.png" />
+  <!-- Link preview (LINE, LinkedIn, email). After the site is online, change og:image to the full address, e.g. https://your-site/information/pic/og-image.png -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fayristt" />
+  <meta property="og:title" content="Fayristt — Portfolio" />
+  <meta property="og:description" content="Portfolio of Pornchanok Dithipeng (Fayristt), a Human-Tech Connector working across UX/UI design and data analysis." />
+  <meta property="og:image" content="information/pic/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/style.css" />
@@ -38,9 +52,18 @@
 
     <nav class="top-links" aria-label="External links">
       <!-- Placeholder links: update href when ready -->
-      <a href="#" class="top-link" data-link="linkedin">LinkedIn</a>
-      <a href="#" class="top-link" data-link="email">Email</a>
-      <a href="#" class="top-link" data-link="resume">Resume</a>
+      <a href="#" class="top-link" data-link="linkedin" aria-label="LinkedIn">
+        <svg class="top-link-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.1M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg>
+        <span class="top-link-text">LinkedIn</span>
+      </a>
+      <a href="#" class="top-link" data-link="email" aria-label="Email">
+        <svg class="top-link-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        <span class="top-link-text">Email</span>
+      </a>
+      <a href="#" class="top-link" data-link="resume" aria-label="Resume">
+        <svg class="top-link-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+        <span class="top-link-text">Resume</span>
+      </a>
     </nav>
   </header>
 
@@ -48,7 +71,9 @@
   <main class="landing-main">
     <div class="id-card-wrapper">
       <img
-        src="information/pic/IDCARD.png"
+        src="information/pic/IDCARD.webp"
+        width="757"
+        height="449"
         alt="Fayristt ID Card — Pornchanok Dithipeng, Human-Tech Connector"
         class="id-card-img"
         draggable="false"
