@@ -273,6 +273,39 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Profile page: to-do items that visitors can tick. The first two are
+  // done and locked in the HTML; ticks on the others are kept in this
+  // browser only (localStorage), so each visitor sees their own.
+  const todoInputs = Array.from(
+    document.querySelectorAll(".todo-input[data-todo]")
+  );
+  if (todoInputs.length) {
+    const TODO_KEY = "fayristt-todo";
+    let saved = {};
+    try {
+      saved = JSON.parse(window.localStorage.getItem(TODO_KEY)) || {};
+    } catch (err) {
+      saved = {};
+    }
+    todoInputs.forEach((input) => {
+      input.checked = Boolean(saved[input.dataset.todo]);
+      input.addEventListener("change", () => {
+        saved[input.dataset.todo] = input.checked;
+        try {
+          window.localStorage.setItem(TODO_KEY, JSON.stringify(saved));
+        } catch (err) {
+          /* private mode: ticks just won't be kept */
+        }
+        const label = input.closest(".todo-label");
+        if (label && input.checked) {
+          label.classList.remove("just-ticked");
+          void label.offsetWidth; // restart the pop
+          label.classList.add("just-ticked");
+        }
+      });
+    });
+  }
+
   // Fade content in as it scrolls into view
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -298,7 +331,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ".interview-stat",
       ".feature-compare",
       ".case-illustration-placeholder",
-      ".profile-about",
       ".profile-block",
       ".todo-card",
       ".code-card",

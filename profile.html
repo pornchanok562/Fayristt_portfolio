@@ -69,21 +69,40 @@
 
   <!-- Main Content: Profile -->
   <main class="profile-main">
+    <div class="profile-glow" aria-hidden="true">
+      <span class="profile-glow-blob profile-glow-blob--pink"></span>
+      <span class="profile-glow-blob profile-glow-blob--blue"></span>
+    </div>
+
     <div class="profile-container">
       <!-- About -->
       <section class="profile-about" aria-labelledby="profile-about-title">
-        <!-- Photo goes here later: swap this div for <img class="profile-photo-img" src="..." alt="Pornchanok Dithipeng"> -->
-        <div class="profile-photo profile-photo--mock" role="img" aria-label="Photo coming soon"></div>
+        <div class="profile-photo-frame">
+          <span class="profile-tape" aria-hidden="true"></span>
+          <!-- Photo goes here later: swap this div for <img class="profile-photo" src="..." alt="Pornchanok Dithipeng"> -->
+          <div class="profile-photo profile-photo--mock" role="img" aria-label="Photo coming soon"></div>
+          <svg class="profile-sticker" width="46" height="46" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.4C12.5 2.4 12.95 2.68 13.17 3.13L15.32 7.49C15.5 7.85 15.85 8.1 16.25 8.16L21.06 8.86C21.56 8.93 21.96 9.28 22.11 9.76C22.27 10.23 22.14 10.75 21.78 11.1L18.3 14.49C18.01 14.77 17.88 15.18 17.95 15.57L18.77 20.36C18.86 20.85 18.65 21.35 18.25 21.64C17.85 21.93 17.31 21.97 16.87 21.74L12.57 19.48C12.21 19.29 11.79 19.29 11.43 19.48L7.13 21.74C6.69 21.97 6.15 21.93 5.75 21.64C5.35 21.35 5.14 20.85 5.23 20.36L6.05 15.57C6.12 15.18 5.99 14.77 5.7 14.49L2.22 11.1C1.86 10.75 1.73 10.23 1.89 9.76C2.04 9.28 2.44 8.93 2.94 8.86L7.75 8.16C8.15 8.1 8.5 7.85 8.68 7.49L10.83 3.13C11.05 2.68 11.5 2.4 12 2.4Z" fill="#FF9CE3" stroke="#F472D0" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
 
         <div class="profile-about-text">
-          <h1 class="visually-hidden" id="profile-about-title">About me</h1>
+          <p class="profile-eyebrow">About me</p>
+          <h1 class="profile-hello" id="profile-about-title">Hi, I'm Pornchanok</h1>
           <p class="profile-lead">
-            Computer Science student with hands-on experience in data analysis,
-            data visualization, UX/UI design, social media analytics, and software
+            A Computer Science student at KMUTT who likes working where
+            <mark class="hl hl--pink">people</mark> and <mark class="hl hl--blue">technology</mark> meet.
+            I start with people: interviews, research and usability testing,
+            then turn what I learn into features, user flows and Figma prototypes.
+            When there's <mark class="hl hl--blue">data</mark>, I dig in to find the patterns
+            and tell the story behind the numbers.
           </p>
           <ul class="profile-tags" aria-label="Roles">
-            <li>UX Designer</li>
-            <li>UI Designer</li>
+            <li class="profile-tag profile-tag--pink">UX Designer</li>
+            <li class="profile-tag profile-tag--purple">UI Designer</li>
+            <li class="profile-tag profile-tag--blue">Data Analyst</li>
+            <li class="profile-tag profile-tag--teal">Business Analyst</li>
+            <li class="profile-tag profile-tag--amber">Graphic Designer</li>
           </ul>
         </div>
       </section>
@@ -94,60 +113,103 @@
           <h2 class="profile-heading" id="profile-exp-title">Work Experiences</h2>
           <ol class="exp-list">
             <li class="exp-item">
-              <p class="exp-org">Google Thailand</p>
-              <p class="exp-role">Student Ambassador</p>
+              <div class="exp-card">
+                <p class="exp-date">Oct 2026 – Present</p>
+                <p class="exp-org">Google Thailand</p>
+                <p class="exp-role">Student Ambassador</p>
+              </div>
             </li>
             <li class="exp-item">
-              <p class="exp-org">TEDxBangkok Youth</p>
-              <p class="exp-role">Data Analyst</p>
+              <div class="exp-card">
+                <p class="exp-date">Apr – Nov 2026</p>
+                <p class="exp-org">TEDxBangkok Youth</p>
+                <p class="exp-role">Data Analyst</p>
+              </div>
             </li>
             <li class="exp-item">
-              <p class="exp-org">Entertainment and International Music Club, KMUTT</p>
-              <p class="exp-role">Graphic Designer</p>
+              <div class="exp-card">
+                <p class="exp-date">Aug 2025 – May 2026</p>
+                <p class="exp-org">Entertainment and International Music Club, KMUTT</p>
+                <p class="exp-role">Graphic Designer</p>
+              </div>
             </li>
           </ol>
         </section>
 
         <section class="profile-block" aria-labelledby="profile-skills-title">
           <h2 class="profile-heading" id="profile-skills-title">Skills</h2>
+          <div class="skills-card">
+            <h3 class="skill-group-title">Programming</h3>
+            <ul class="skill-diamonds">
+              <li class="skill-diamond"><span>C</span></li>
+              <li class="skill-diamond"><span>HTML</span></li>
+              <li class="skill-diamond"><span>CSS</span></li>
+              <li class="skill-diamond"><span>JS</span></li>
+            </ul>
 
-          <h3 class="skill-group-title">Programming</h3>
-          <ul class="skill-diamonds">
-            <li class="skill-diamond"><span>C</span></li>
-            <li class="skill-diamond"><span>HTML</span></li>
-            <li class="skill-diamond"><span>CSS</span></li>
-            <li class="skill-diamond"><span>JS</span></li>
-          </ul>
-
-          <h3 class="skill-group-title">Design</h3>
-          <ul class="skill-apps">
-            <li class="skill-app skill-app--ps" title="Adobe Photoshop"><span aria-hidden="true">Ps</span><span class="visually-hidden">Adobe Photoshop</span></li>
-            <li class="skill-app skill-app--ai" title="Adobe Illustrator"><span aria-hidden="true">Ai</span><span class="visually-hidden">Adobe Illustrator</span></li>
-            <li class="skill-app skill-app--ae" title="Adobe After Effects"><span aria-hidden="true">Ae</span><span class="visually-hidden">Adobe After Effects</span></li>
-            <li class="skill-app skill-app--figma" title="Figma">
-              <svg width="22" height="32" viewBox="0 0 38 57" aria-hidden="true">
-                <path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
-                <path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
-                <path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
-                <path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
-                <path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
-              </svg>
-              <span class="visually-hidden">Figma</span>
-            </li>
-          </ul>
+            <h3 class="skill-group-title">Design</h3>
+            <ul class="skill-apps">
+              <li class="skill-app skill-app--ps" title="Adobe Photoshop"><span aria-hidden="true">Ps</span><span class="visually-hidden">Adobe Photoshop</span></li>
+              <li class="skill-app skill-app--ai" title="Adobe Illustrator"><span aria-hidden="true">Ai</span><span class="visually-hidden">Adobe Illustrator</span></li>
+              <li class="skill-app skill-app--ae" title="Adobe After Effects"><span aria-hidden="true">Ae</span><span class="visually-hidden">Adobe After Effects</span></li>
+              <li class="skill-app skill-app--figma" title="Figma">
+                <svg width="22" height="32" viewBox="0 0 38 57" aria-hidden="true">
+                  <path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
+                  <path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
+                  <path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
+                  <path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
+                  <path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
+                </svg>
+                <span class="visually-hidden">Figma</span>
+              </li>
+            </ul>
+          </div>
         </section>
       </div>
 
       <!-- To-do list + code card -->
       <div class="profile-two-col profile-two-col--bottom">
         <section class="todo-card" aria-labelledby="profile-todo-title">
+          <span class="profile-tape profile-tape--todo" aria-hidden="true"></span>
           <h2 class="todo-title" id="profile-todo-title">To-Do list</h2>
+          <!-- The first two are done and locked. The rest can be ticked by
+               visitors; js/main.js keeps their ticks in their own browser. -->
           <ul class="todo-list">
-            <li class="todo-item is-done"><span class="todo-check" aria-hidden="true"></span><span class="todo-text">ค้นหาความชอบ และสายงานที่ใช่</span><span class="visually-hidden">(ทำแล้ว)</span></li>
-            <li class="todo-item is-done"><span class="todo-check" aria-hidden="true"></span><span class="todo-text">เรียนรู้ และฝึกทักษะ</span><span class="visually-hidden">(ทำแล้ว)</span></li>
-            <li class="todo-item"><span class="todo-check" aria-hidden="true"></span><span class="todo-text">เก็บประสบการณ์จากการฝึกงาน</span></li>
-            <li class="todo-item"><span class="todo-check" aria-hidden="true"></span><span class="todo-text">สร้างงานที่สามารถแก้ปัญหาได้จริง</span></li>
-            <li class="todo-item"><span class="todo-check" aria-hidden="true"></span><span class="todo-text">ก้าวสู่สายงาน</span></li>
+            <li class="todo-item">
+              <label class="todo-label is-locked">
+                <input class="todo-input" type="checkbox" checked disabled />
+                <span class="todo-check" aria-hidden="true"></span>
+                <span class="todo-text">ค้นหาความชอบ และสายงานที่ใช่</span>
+              </label>
+            </li>
+            <li class="todo-item">
+              <label class="todo-label is-locked">
+                <input class="todo-input" type="checkbox" checked disabled />
+                <span class="todo-check" aria-hidden="true"></span>
+                <span class="todo-text">เรียนรู้ และฝึกทักษะ</span>
+              </label>
+            </li>
+            <li class="todo-item">
+              <label class="todo-label">
+                <input class="todo-input" type="checkbox" data-todo="internship" />
+                <span class="todo-check" aria-hidden="true"></span>
+                <span class="todo-text">เก็บประสบการณ์จากการฝึกงาน</span>
+              </label>
+            </li>
+            <li class="todo-item">
+              <label class="todo-label">
+                <input class="todo-input" type="checkbox" data-todo="real-work" />
+                <span class="todo-check" aria-hidden="true"></span>
+                <span class="todo-text">สร้างงานที่สามารถแก้ปัญหาได้จริง</span>
+              </label>
+            </li>
+            <li class="todo-item">
+              <label class="todo-label">
+                <input class="todo-input" type="checkbox" data-todo="career" />
+                <span class="todo-check" aria-hidden="true"></span>
+                <span class="todo-text">ก้าวสู่สายงาน</span>
+              </label>
+            </li>
             <li class="todo-item todo-item--blank" aria-hidden="true"></li>
           </ul>
         </section>
