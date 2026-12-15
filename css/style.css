@@ -102,6 +102,19 @@ body::before {
   transform: translateX(-2px);
 }
 
+/* Back link sits above the case study title, below the top bar */
+.case-back {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-back {
+    animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
