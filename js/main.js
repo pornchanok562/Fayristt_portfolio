@@ -153,6 +153,9 @@ document.addEventListener("DOMContentLoaded", () => {
       ".journey-scroll",
       ".case-figure",
       ".case-feature-card",
+      ".case-interview-question",
+      ".case-interview-card",
+      ".case-illustration-placeholder",
     ].join(",");
 
     const candidates = Array.from(document.querySelectorAll(selector));

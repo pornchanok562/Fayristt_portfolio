@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glaigan ( ใกล้กัน ) — Fayristt</title>
+  <meta name="description" content="Glaigan case study: a hyperlocal social app that lets people talk with neighbors within 2 km to ask for help, find local events and share recommendations, without needing to be friends first." />
+  <meta name="theme-color" content="#b3245b" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="information/pic/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="information/pic/icons/apple-touch-icon.png" />
+  <!-- Link preview (LINE, LinkedIn, email). After the site is online, change og:image to the full address, e.g. https://your-site/information/pic/og-image.png -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fayristt" />
+  <meta property="og:title" content="Glaigan (ใกล้กัน) — Fayristt" />
+  <meta property="og:description" content="Glaigan case study: a hyperlocal social app that lets people talk with neighbors within 2 km to ask for help, find local events and share recommendations, without needing to be friends first." />
+  <meta property="og:image" content="information/pic/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-case-study page-glaigan">
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <div class="top-nav-left">
+      <a href="project.html" class="back-btn" aria-label="Back to Projects">
+        <span aria-hidden="true">&larr;</span>
+        <span>Back</span>
+      </a>
+      <a href="index.html" class="brand" aria-label="Fayristt Home">
+        <svg
+          class="brand-star"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 2.4C12.5 2.4 12.95 2.68 13.17 3.13L15.32 7.49C15.5 7.85 15.85 8.1 16.25 8.16L21.06 8.86C21.56 8.93 21.96 9.28 22.11 9.76C22.27 10.23 22.14 10.75 21.78 11.1L18.3 14.49C18.01 14.77 17.88 15.18 17.95 15.57L18.77 20.36C18.86 20.85 18.65 21.35 18.25 21.64C17.85 21.93 17.31 21.97 16.87 21.74L12.57 19.48C12.21 19.29 11.79 19.29 11.43 19.48L7.13 21.74C6.69 21.97 6.15 21.93 5.75 21.64C5.35 21.35 5.14 20.85 5.23 20.36L6.05 15.57C6.12 15.18 5.99 14.77 5.7 14.49L2.22 11.1C1.86 10.75 1.73 10.23 1.89 9.76C2.04 9.28 2.44 8.93 2.94 8.86L7.75 8.16C8.15 8.1 8.5 7.85 8.68 7.49L10.83 3.13C11.05 2.68 11.5 2.4 12 2.4Z"
+            fill="#FF9CE3"
+            stroke="#F472D0"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="brand-name">Fayristt</span>
+      </a>
+    </div>
+
+    <nav class="top-links" aria-label="External links">
+      <!-- Placeholder links: update href when ready -->
+      <a href="#" class="top-link" data-link="linkedin" aria-label="LinkedIn">
+        <svg class="top-link-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.1M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg>
+        <span class="top-link-text">LinkedIn</span>
+      </a>
+      <a href="#" class="top-link" data-link="email" aria-label="Email">
+        <svg class="top-link-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        <span class="top-link-text">Email</span>
+      </a>
+      <a href="#" class="top-link" data-link="resume" aria-label="Resume">
+        <svg class="top-link-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+        <span class="top-link-text">Resume</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Content: Glaigan Case Study -->
+  <main class="case-main">
+    <article class="case-container">
+      <!-- Hero Header -->
+      <header class="case-hero">
+        <h1 class="case-title">Glaigan ( ใกล้กัน )</h1>
+        <p class="case-tagline">&ldquo;Where you are, meets what&rsquo;s around.&rdquo;</p>
+
+        <div class="case-hero-media">
+          <!-- TODO: export the cover image (Rectangle 110 in Figma, 802 x 395) and put it here as an <img class="case-hero-video"> -->
+          <div class="case-illustration-placeholder case-illustration-placeholder--hero">รอรูปปกจาก Figma</div>
+        </div>
+      </header>
+
+      <!-- Overview -->
+      <section class="case-section" aria-labelledby="sec-overview">
+        <h2 class="case-section-heading" id="sec-overview">Overview</h2>
+        <p class="case-lead">
+          Glaigan is a <strong>hyperlocal social app</strong> that lets people communicate with others within 2 km of them. Neighbors can ask for help, join local events, share recommendations and get nearby updates, without needing to be friends first.
+        </p>
+
+        <div class="case-meta-box">
+          <div class="case-meta-item">
+            <h3 class="case-meta-label">My role</h3>
+            <p class="case-meta-value">Product Designer</p>
+          </div>
+          <div class="case-meta-item">
+            <h3 class="case-meta-label">Timeline</h3>
+            <p class="case-meta-value">Jan &ndash; May 2024 + Dec 2026; Re-design</p>
+          </div>
+          <div class="case-meta-item">
+            <h3 class="case-meta-label">Team</h3>
+            <p class="case-meta-value">First Pornchanok<br />Pimmy Wilaiwan<br />Yoyo Pattamapon<br />Fluke Techin<br />Palm Methipat</p>
+          </div>
+          <div class="case-meta-item">
+            <h3 class="case-meta-label">License</h3>
+            <p class="case-meta-value">Hatch Incubation Gen 9<br />( Name team : Seven )</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problem Statement -->
+      <section class="case-section" aria-labelledby="sec-problem">
+        <h2 class="case-section-heading" id="sec-problem">Problem statement</h2>
+        <div class="case-two-col">
+          <div class="case-col-text">
+            <p class="case-body">
+              Students who have just moved to a new area need help and information from the people around them, but the platforms they use are built for consuming content, not for talking to neighbors. As a result, their questions often go unanswered and they feel disconnected from the place they live.
+            </p>
+          </div>
+          <div class="case-col-media">
+            <figure class="case-figure">
+              <img
+                src="information/Glaigan/Problem.webp"
+                alt="Sketch of the problem: a student who just moved in asks where the market, laundry and bus are, but posts on content-first platforms get no replies"
+                class="case-img"
+                loading="lazy"
+                width="1097"
+                height="868"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- User Research & Discovery -->
+      <section class="case-section" aria-labelledby="sec-research">
+        <h2 class="case-section-heading" id="sec-research">User Research &amp; Discovery</h2>
+
+        <!-- 01 Insights -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">01</span>
+            <h3 class="case-sub-title">Insights</h3>
+          </div>
+          <figure class="case-figure">
+            <img
+              src="information/Glaigan/Insight.webp"
+              alt="90-9-1 Rule (Jakob Nielsen): 90% are passive users who read but don't engage, 9% interact occasionally but fade away, only 1% are truly active users. 61% of social media posts get no responses. Source: 2006, Nielsen, associationsnow by Joe Rominiecki"
+              class="case-img"
+              loading="lazy"
+              width="1920"
+              height="1080"
+            />
+          </figure>
+        </div>
+
+        <!-- 02 User interview -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">02</span>
+            <h3 class="case-sub-title">User interview</h3>
+          </div>
+          <p class="case-body case-interview-intro">From 19 students interviewed, and 6 small local shops</p>
+          <!-- TODO: export "image 6" from Figma (821 x 178) and put it here -->
+          <div class="case-illustration-placeholder case-illustration-placeholder--strip">รอรูปจาก Figma</div>
+
+          <blockquote class="case-interview-question">
+            <p>&ldquo;Do you feel that the local information you currently receive is complete, or are there any gaps and pain points?&rdquo;</p>
+          </blockquote>
+
+          <ul class="case-interview-grid">
+            <li class="case-interview-card">
+              <h4 class="case-interview-title">Hard-to-Find Campus Events</h4>
+              <p>Students easily miss out on university activities unless they actively follow specific channels.</p>
+            </li>
+            <li class="case-interview-card">
+              <h4 class="case-interview-title">Delayed Updates</h4>
+              <p>Local news and daily events often appear on feeds days after they have already happened.</p>
+            </li>
+            <li class="case-interview-card">
+              <h4 class="case-interview-title">Biased Restaurant Reviews</h4>
+              <p>Most local food reviews only highlight the positives; users want honest feedback that includes the downsides as well.</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 03 Competitive Positioning Map -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">03</span>
+            <h3 class="case-sub-title">Competitive Positioning Map</h3>
+          </div>
+          <figure class="case-figure">
+            <img
+              src="information/Glaigan/Competitor.webp"
+              alt="Competitive positioning map. Vertical axis: location based content. Horizontal axis: support engagement between users. Glaigan sits top right, high on both. Google Maps is high on location but low on engagement; Facebook Groups, Instagram, LINE, Facebook and Pantip sit lower on location. For business: not just show ads that people scroll past."
+              class="case-img"
+              loading="lazy"
+              width="1775"
+              height="1080"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- Define & Research Synthesis -->
+      <section class="case-section" aria-labelledby="sec-define">
+        <h2 class="case-section-heading" id="sec-define">Define &amp; Research synthesis</h2>
+
+        <!-- 01 Persona -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">01</span>
+            <h3 class="case-sub-title">Persona</h3>
+          </div>
+          <div class="persona-card">
+            <div class="persona-profile">
+              <div class="persona-avatar-wrap">
+                <p class="persona-heading"><span class="persona-heading-name">Boss</span><span class="persona-heading-role">Puriyawut</span></p>
+                <img src="information/Glaigan/Boss_avatar.webp" alt="Illustration of Boss, a first-year student holding his phone" class="persona-avatar" loading="lazy" width="720" height="955" />
+              </div>
+              <div class="persona-meta"><ul class="persona-tags"><li>Newcomer</li><li>Budget-savvy</li><li>Local explorer</li></ul>
+              <dl class="persona-facts"><div class="persona-fact"><dt>Age</dt><dd>19</dd></div><div class="persona-fact"><dt>Gender</dt><dd>Male</dd></div><div class="persona-fact"><dt>Study</dt><dd>First-year</dd></div><div class="persona-fact"><dt>From</dt><dd>Samut Sakhon</dd></div><div class="persona-fact"><dt>Income</dt><dd>Under 5,000 THB/mo</dd></div><div class="persona-fact"><dt>Devices</dt><dd>Smartphone</dd></div></dl></div>
+            </div>
+            <div class="persona-col">
+              <h4 class="persona-block-title">Needs and goals</h4>
+              <ul class="persona-list"><li>Simple, local, easy-to-use app</li><li>Talk to nearby people, no friendship needed</li><li>Real-time updates: events, news, shops</li><li>Good food and useful places on a budget</li></ul>
+              <h4 class="persona-block-title">Motivation</h4>
+              <ul class="persona-list"><li>Get to know the area quickly</li><li>Quick answers from people who live here</li><li>Save money with nearby deals</li><li>Feel part of a community</li></ul>
+              <h4 class="persona-block-title">Pain points</h4>
+              <ul class="persona-list"><li>Asks online for help, gets no reply</li><li>Knows no one nearby to ask</li><li>Info is scattered and often outdated</li><li>Feels awkward talking to strangers</li><li>No room for trial and error on a budget</li></ul>
+            </div>
+            <div class="persona-col">
+              <h4 class="persona-block-title">Where he looks for answers</h4>
+              <ul class="persona-chips"><li>Instagram</li><li>TikTok</li><li>Facebook</li><li>LINE</li><li>Google Maps</li><li>Reviews</li></ul>
+              <h4 class="persona-block-title">Everyday</h4>
+              <ul class="persona-list"><li>Scrolls social media for hours each day</li><li>Searches Google Maps and reviews for food and routes</li><li>Asks friends or seniors about places and routes</li><li>Posts questions in online groups and waits for replies</li><li>Walks or takes short trips around campus for meals</li></ul>
+              <blockquote class="persona-quote">
+                <p class="persona-quote-label">In his words</p>
+                <p class="persona-quote-text">&ldquo;I just moved here and don&rsquo;t know anyone nearby. I want to ask people around me and know what&rsquo;s happening, without the hassle.&rdquo;</p>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 User Journey Map -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">02</span>
+            <h3 class="case-sub-title">User Journey Map</h3>
+          </div>
+          <div class="journey-scroll" tabindex="0" role="region" aria-label="User journey map: Boss">
+            <table class="journey-table">
+              <caption class="visually-hidden">User journey map: Boss, a newcomer looking for local information</caption>
+              <thead><tr><td></td><th scope="col">1. Before the problem</th><th scope="col">2. The problem appears</th><th scope="col">3. Still stuck</th><th scope="col">4. Looking for a fix</th><th scope="col">5. Solved, but not ideal</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Situation</th><td>Just moved to a new area and doesn&rsquo;t know the neighbourhood yet.</td><td>Needs something nearby, like food or transport, but doesn&rsquo;t know where to look.</td><td>Posts in Facebook groups asking for recommendations.</td><td>Checks Google Maps and reviews to compare nearby options.</td><td>Finds an answer, but only after a long search.</td></tr>
+                <tr><th scope="row">Action</th><td>Browses Instagram and TikTok for local content.</td><td>Searches Google Maps and the web.</td><td>Asks a question in Facebook Groups or on Instagram.</td><td>Asks friends and checks Google Maps again.</td><td>Saves the place and shares it with others.</td></tr>
+                <tr><th scope="row">Thinking</th><td>I don&rsquo;t know where anything is here yet.</td><td>Where do I even start looking?</td><td>Will anyone answer my question?</td><td>Which place is actually good?</td><td>Next time I&rsquo;ll know where to go.</td></tr>
+                <tr><th scope="row">Emotion</th><td>Curious, a bit lost</td><td>Confused, worried</td><td>Frustrated, waiting</td><td>Hopeful, unsure</td><td>Relieved, but tired</td></tr>
+                <tr><th scope="row">Touchpoint</th><td>Instagram, TikTok, Facebook, LINE</td><td>Google Maps, websites</td><td>Facebook Groups, Instagram, Pantip</td><td>Google Maps, friends&rsquo; tips</td><td>Google Maps, LINE</td></tr>
+                <tr><th scope="row">Pain point</th><td>Information is scattered across many apps.</td><td>Hard to tell which information is still current.</td><td>63.16% of posts get no reply.</td><td>Reviews are mixed and hard to judge quickly.</td><td>It took a long time, and I quit midway.</td></tr>
+                <tr><th scope="row">Opportunity</th><td>Help newcomers get to know the area quickly.</td><td>One place for trusted local answers.</td><td>Answers from nearby neighbours, not random posts.</td><td>Clear reviews from people who live close by.</td><td>Save and share local tips with the community.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Business Model -->
+      <section class="case-section" aria-labelledby="sec-business">
+        <h2 class="case-section-heading" id="sec-business">Business Model</h2>
+        <figure class="case-figure">
+          <img
+            src="information/Glaigan/Business_Model.webp"
+            alt="Glaigan Business Model Canvas: key partners, key activities, key resources, value propositions, customer relationships, channels, customer segments, cost structure and revenue streams"
+            class="case-img"
+            loading="lazy"
+            width="1920"
+            height="1080"
+          />
+        </figure>
+      </section>
+
+      <!-- Ideate -->
+      <section class="case-section" aria-labelledby="sec-ideate">
+        <h2 class="case-section-heading" id="sec-ideate">Ideate</h2>
+
+        <!-- 01 Function Requirements -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">01</span>
+            <h3 class="case-sub-title">Function Requirements</h3>
+          </div>
+          <!-- TODO: export "image 8" from Figma (823 x 429) and put it here -->
+          <div class="case-illustration-placeholder">รอรูปจาก Figma</div>
+        </div>
+
+        <!-- 02 User Flow (in progress) -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">02</span>
+            <h3 class="case-sub-title">User Flow</h3>
+          </div>
+          <div class="case-illustration-placeholder case-wip">กำลังจัดทำ</div>
+        </div>
+      </section>
+
+      <!-- Prototyping (in progress) -->
+      <section class="case-section" aria-labelledby="sec-prototype">
+        <h2 class="case-section-heading" id="sec-prototype">Prototyping</h2>
+        <div class="case-illustration-placeholder case-wip">กำลังจัดทำ</div>
+      </section>
+
+      <!-- UI Design & Design System (in progress) -->
+      <section class="case-section" aria-labelledby="sec-design">
+        <h2 class="case-section-heading" id="sec-design">UI Design &amp; Design System</h2>
+        <div class="case-illustration-placeholder case-wip">กำลังจัดทำ</div>
+      </section>
+    </article>
+  </main>
+
+  <!-- Bottom Floating Dock Navigation -->
+  <nav class="bottom-dock" aria-label="Primary navigation">
+    <a href="project.html" class="dock-item is-active" data-page="project">
+      <span class="dock-icon-wrap">
+        <img
+          src="information/pic/navbar/Folder_Close.png"
+          data-default-src="information/pic/navbar/Folder_Close.png"
+          data-active-src="information/pic/navbar/Folder_Open.png"
+          alt="Project"
+          class="dock-icon"
+        />
+      </span>
+      <span class="dock-label">Project</span>
+    </a>
+
+    <a href="#" class="dock-item" data-page="graphic">
+      <span class="dock-icon-wrap">
+        <img
+          src="information/pic/navbar/Graphic.png"
+          alt="Graphic"
+          class="dock-icon"
+        />
+      </span>
+      <span class="dock-label">Graphic</span>
+    </a>
+
+    <a href="#" class="dock-item" data-page="profile">
+      <span class="dock-icon-wrap">
+        <img
+          src="information/pic/navbar/Profile.png"
+          alt="Profile"
+          class="dock-icon dock-icon--profile"
+        />
+      </span>
+      <span class="dock-label">Profile</span>
+    </a>
+  </nav>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

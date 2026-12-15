@@ -874,6 +874,124 @@ body::before {
 }
 
 /* =========================================
+   Case Study: Glaigan (pink theme + extra blocks)
+   ========================================= */
+.page-glaigan {
+  --glaigan-primary: #b3245b;
+  --glaigan-pink: #ff8fab;
+  --glaigan-pink-soft: #fde4ec;
+}
+
+.page-glaigan .case-section-heading,
+.page-glaigan .case-step-num {
+  color: var(--glaigan-primary);
+}
+
+.page-glaigan .case-section-heading::before {
+  background-color: var(--glaigan-pink);
+}
+
+.page-glaigan .persona-heading-role {
+  color: #24694a;
+}
+
+.page-glaigan .persona-tags li,
+.page-glaigan .journey-table thead th {
+  background: var(--glaigan-pink);
+}
+
+.page-glaigan .persona-chips li {
+  background: var(--glaigan-pink-soft);
+}
+
+.page-glaigan .persona-quote {
+  background: var(--glaigan-pink);
+}
+
+.page-glaigan .journey-scroll:focus-visible {
+  outline-color: var(--glaigan-primary);
+}
+
+/* Image slots still waiting for an export, and sections still in progress */
+.case-illustration-placeholder--hero {
+  aspect-ratio: 802 / 395;
+  min-height: 180px;
+  border: 0;
+  border-radius: 0;
+}
+
+.case-illustration-placeholder--strip {
+  aspect-ratio: 821 / 178;
+  min-height: 90px;
+  margin-top: 14px;
+}
+
+.case-wip {
+  aspect-ratio: auto;
+  min-height: 160px;
+  background: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* User interview */
+.case-interview-intro {
+  font-weight: 600;
+  color: #1f242c;
+}
+
+.case-interview-question {
+  margin: 26px 0 18px;
+  padding: 4px 0 4px 18px;
+  border-left: 5px solid var(--glaigan-pink, #ff8fab);
+}
+
+.case-interview-question p {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #1f242c;
+  max-width: 62ch;
+}
+
+.case-interview-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.case-interview-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  padding: 20px 22px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #4b5563;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.case-interview-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+}
+
+.case-interview-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--glaigan-primary, #1f242c);
+  margin-bottom: 8px;
+}
+
+@media (max-width: 760px) {
+  .case-interview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
    Bottom Floating Dock Navigation
    ========================================= */
 .bottom-dock {
