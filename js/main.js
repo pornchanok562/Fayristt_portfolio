@@ -134,6 +134,145 @@ document.addEventListener("DOMContentLoaded", () => {
     scratchCanvas.addEventListener("pointercancel", stopScratching);
   }
 
+  // Profile page: enter the code scratched off the ID card on the landing
+  // page. The right code flips the card over to the jackpot side.
+  const codeCard = document.querySelector(".code-card");
+  if (codeCard) {
+    // Same digits as printed under the scratch area on IDCARD.png (2-0-2-7)
+    const CORRECT_CODE = "2027";
+    const form = codeCard.querySelector(".code-face--front");
+    const back = codeCard.querySelector(".code-face--back");
+    const digits = Array.from(codeCard.querySelectorAll(".code-digit"));
+    const message = codeCard.querySelector(".code-message");
+    const flipBackBtn = codeCard.querySelector(".code-flip-back");
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const setMessage = (text) => {
+      if (message) message.textContent = text;
+    };
+
+    const fillFrom = (startIndex, text) => {
+      const chars = text.replace(/\D/g, "").split("");
+      let i = startIndex;
+      chars.forEach((ch) => {
+        if (i < digits.length) {
+          digits[i].value = ch;
+          i += 1;
+        }
+      });
+      const next = Math.min(i, digits.length - 1);
+      digits[next].focus();
+      digits[next].select();
+    };
+
+    digits.forEach((input, index) => {
+      input.addEventListener("input", () => {
+        const value = input.value.replace(/\D/g, "");
+        if (value.length > 1) {
+          fillFrom(index, value);
+        } else {
+          input.value = value;
+          if (value && index < digits.length - 1) digits[index + 1].focus();
+        }
+        setMessage("");
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && index > 0) {
+          digits[index - 1].focus();
+          digits[index - 1].value = "";
+          e.preventDefault();
+        } else if (e.key === "ArrowLeft" && index > 0) {
+          digits[index - 1].focus();
+        } else if (e.key === "ArrowRight" && index < digits.length - 1) {
+          digits[index + 1].focus();
+        }
+      });
+
+      input.addEventListener("focus", () => input.select());
+
+      input.addEventListener("paste", (e) => {
+        const text = (e.clipboardData || window.clipboardData).getData("text");
+        if (!text) return;
+        e.preventDefault();
+        fillFrom(index, text);
+        setMessage("");
+      });
+    });
+
+    const burstStars = () => {
+      if (reduceMotion) return;
+      const burst = document.createElement("div");
+      burst.className = "jackpot-burst";
+      for (let i = 0; i < 14; i += 1) {
+        const star = document.createElement("span");
+        star.className = "jackpot-star";
+        const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
+        const distance = 140 + Math.random() * 90;
+        star.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+        star.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+        star.style.setProperty("--rot", `${Math.round(Math.random() * 360)}deg`);
+        star.style.animationDelay = `${550 + Math.random() * 150}ms`;
+        if (i % 3 === 0) star.style.backgroundColor = "#ffd84d";
+        if (i % 3 === 1) star.style.backgroundColor = "#7cc8f2";
+        burst.appendChild(star);
+      }
+      codeCard.appendChild(burst);
+      window.setTimeout(() => burst.remove(), 2000);
+    };
+
+    const flip = (toBack) => {
+      codeCard.classList.toggle("is-flipped", toBack);
+      form.inert = toBack;
+      form.setAttribute("aria-hidden", String(toBack));
+      back.inert = !toBack;
+      back.setAttribute("aria-hidden", String(!toBack));
+    };
+    back.inert = true;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = digits.map((d) => d.value).join("");
+      if (code.length < digits.length) {
+        setMessage("กรอกให้ครบ 4 หลักก่อนนะ");
+        const empty = digits.find((d) => !d.value);
+        if (empty) empty.focus();
+        return;
+      }
+      if (code !== CORRECT_CODE) {
+        setMessage("โค้ดยังไม่ถูก ลองกลับไปขูดบัตรหน้าแรกดูอีกทีนะ");
+        codeCard.classList.remove("is-wrong");
+        void codeCard.offsetWidth; // restart the shake
+        codeCard.classList.add("is-wrong");
+        digits[0].focus();
+        return;
+      }
+      setMessage("");
+      codeCard.classList.remove("is-wrong");
+      flip(true);
+      burstStars();
+      if (flipBackBtn) {
+        window.setTimeout(() => flipBackBtn.focus({ preventScroll: true }), 700);
+      }
+    });
+
+    codeCard.addEventListener("animationend", (e) => {
+      if (e.animationName === "codeShake") codeCard.classList.remove("is-wrong");
+    });
+
+    if (flipBackBtn) {
+      flipBackBtn.addEventListener("click", () => {
+        flip(false);
+        digits.forEach((d) => {
+          d.value = "";
+        });
+        window.setTimeout(() => digits[0].focus({ preventScroll: true }), 500);
+      });
+    }
+  }
+
   // Fade content in as it scrolls into view
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -159,6 +298,10 @@ document.addEventListener("DOMContentLoaded", () => {
       ".interview-stat",
       ".feature-compare",
       ".case-illustration-placeholder",
+      ".profile-about",
+      ".profile-block",
+      ".todo-card",
+      ".code-card",
     ].join(",");
 
     const candidates = Array.from(document.querySelectorAll(selector));
