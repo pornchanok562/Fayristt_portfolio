@@ -991,6 +991,246 @@ body::before {
   }
 }
 
+/* Glaigan: Insights (90-9-1 rule + 61% chart) */
+.insight-panel {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  padding: 34px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.insight-block--rule {
+  padding-right: 34px;
+  border-right: 2px solid #fbd3db;
+}
+
+.insight-block--stat {
+  padding-left: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.insight-title {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #1f242c;
+  margin-bottom: 22px;
+  letter-spacing: -0.01em;
+}
+
+.insight-title strong {
+  font-weight: 700;
+}
+
+.insight-rule-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.insight-rule {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.insight-rule p {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: #1f242c;
+}
+
+.insight-badge {
+  flex-shrink: 0;
+  width: 116px;
+  height: 76px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #1f242c;
+}
+
+.insight-badge small {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.insight-badge--90 {
+  background: #fdd5da;
+}
+
+.insight-badge--9 {
+  background: #f2879f;
+}
+
+.insight-badge--1 {
+  background: #722639;
+  color: #ffffff;
+}
+
+.insight-hl {
+  font-style: normal;
+  font-weight: 700;
+  color: #ec6b8c;
+}
+
+.insight-pie {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(#ee7090 0 61%, #f3f3f3 61% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 14px;
+  margin-bottom: 18px;
+}
+
+.insight-pie-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f242c;
+}
+
+.insight-stat-text {
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: #1f242c;
+  max-width: 16em;
+}
+
+.insight-source {
+  margin-top: 22px;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #4b5563;
+}
+
+/* Glaigan: interview stats */
+.interview-stats {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.interview-stat {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.interview-stat-num {
+  flex-shrink: 0;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #b3245b;
+  letter-spacing: -0.02em;
+}
+
+.interview-stat-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #1f242c;
+}
+
+.interview-post {
+  flex-shrink: 0;
+  width: 132px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fafafa;
+}
+
+.interview-post-line {
+  height: 7px;
+  border-radius: 999px;
+  background: #e5e7eb;
+}
+
+.interview-post-line--short {
+  width: 60%;
+}
+
+.interview-post-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.interview-post-zero {
+  margin-left: auto;
+  color: #ec6b8c;
+}
+
+@media (max-width: 760px) {
+  .insight-panel {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
+
+  .insight-block--rule {
+    padding-right: 0;
+    border-right: 0;
+    padding-bottom: 26px;
+    border-bottom: 2px solid #fbd3db;
+  }
+
+  .insight-block--stat {
+    padding-left: 0;
+    padding-top: 26px;
+  }
+
+  .insight-title {
+    font-size: 1.25rem;
+  }
+
+  .insight-badge {
+    width: 88px;
+    height: 64px;
+    font-size: 1.35rem;
+  }
+
+  .insight-rule {
+    gap: 14px;
+  }
+
+  .insight-rule p {
+    font-size: 0.95rem;
+  }
+
+  .interview-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* =========================================
    Bottom Floating Dock Navigation
    ========================================= */
