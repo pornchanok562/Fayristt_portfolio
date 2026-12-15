@@ -189,6 +189,36 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Dock icon swap helper for active state (used when sub-pages are connected)
+  // "All projects" link on case study pages: hide while scrolling down,
+  // bring it back as soon as the reader scrolls up a little.
+  const caseBack = document.querySelector(".case-back");
+  if (caseBack) {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      if (y < 120) {
+        caseBack.classList.remove("is-hidden");
+      } else if (y > lastY + 6) {
+        caseBack.classList.add("is-hidden");
+      } else if (y < lastY - 6) {
+        caseBack.classList.remove("is-hidden");
+      }
+      if (Math.abs(y - lastY) > 6 || y < 120) lastY = y;
+      ticking = false;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+  }
+
   const dockItems = document.querySelectorAll(".dock-item");
   dockItems.forEach((item) => {
     const img = item.querySelector(".dock-icon");

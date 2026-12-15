@@ -107,6 +107,30 @@ body::before {
   display: flex;
   justify-content: flex-start;
   margin-bottom: 18px;
+  /* Stays just under the top bar; js/main.js hides it while scrolling down */
+  position: sticky;
+  top: 70px;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.case-back .back-btn {
+  pointer-events: auto;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.3s ease, opacity 0.3s ease;
+}
+
+.case-back.is-hidden .back-btn {
+  opacity: 0;
+  transform: translateY(-14px);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .case-back {
+    top: 64px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
