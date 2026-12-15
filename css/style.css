@@ -1231,6 +1231,113 @@ body::before {
   }
 }
 
+/* Glaigan: feature comparison table (ver.2024 vs ver.2026) */
+.feature-compare {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  padding: 14px;
+}
+
+.feature-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #1f242c;
+  text-align: center;
+}
+
+.feature-table thead th {
+  background: #4a4a4a;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 16px 12px;
+  border-radius: 6px 6px 0 0;
+}
+
+.feature-table thead th.feature-col-new {
+  background: #f07291;
+}
+
+.feature-table tbody th,
+.feature-table tbody td {
+  border: 1px solid #e5e7eb;
+  padding: 14px 14px;
+  vertical-align: middle;
+}
+
+.feature-table tbody th {
+  font-weight: 600;
+}
+
+.feature-table tbody td:last-child {
+  background: #fff6f8;
+}
+
+@media (max-width: 640px) {
+  .feature-compare {
+    padding: 10px;
+  }
+
+  .feature-table,
+  .feature-table tbody,
+  .feature-table tr,
+  .feature-table th,
+  .feature-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .feature-table thead {
+    display: none;
+  }
+
+  .feature-table tbody tr {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .feature-table tbody tr + tr {
+    margin-top: 12px;
+  }
+
+  .feature-table tbody th {
+    background: #4a4a4a;
+    color: #ffffff;
+    border: 0;
+    padding: 10px 14px;
+  }
+
+  .feature-table tbody td {
+    border: 0;
+    padding: 10px 14px;
+  }
+
+  .feature-table tbody td + td {
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .feature-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #6b7280;
+    margin-bottom: 2px;
+  }
+
+  .feature-table td:last-child::before {
+    color: #d4507a;
+  }
+}
+
 /* =========================================
    Bottom Floating Dock Navigation
    ========================================= */

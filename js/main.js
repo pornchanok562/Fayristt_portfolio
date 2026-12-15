@@ -157,6 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ".case-interview-card",
       ".insight-panel",
       ".interview-stat",
+      ".feature-compare",
       ".case-illustration-placeholder",
     ].join(",");
 
