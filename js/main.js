@@ -222,7 +222,19 @@ document.addEventListener("DOMContentLoaded", () => {
       return a;
     });
     toc.append(tocTitle, tocList);
-    caseMain.prepend(toc);
+
+    // Wide screens: a fixed panel on the far left holds the "All projects"
+    // link and the contents, while the case study stays centred.
+    const side = document.createElement("aside");
+    side.className = "case-side";
+    const pageBack = document.querySelector(".case-back .back-btn");
+    if (pageBack) {
+      const sideBack = pageBack.cloneNode(true);
+      sideBack.classList.add("case-side-back");
+      side.appendChild(sideBack);
+    }
+    side.appendChild(toc);
+    caseMain.prepend(side);
     caseMain.classList.add("has-toc");
 
     const sections = sectionHeadings.map(
