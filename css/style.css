@@ -1377,6 +1377,107 @@ body::before {
 }
 
 /* =========================================
+   Case Study: reading progress + table of contents (built by js/main.js)
+   ========================================= */
+.read-progress {
+  position: fixed;
+  top: 58px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 101;
+  pointer-events: none;
+}
+
+.read-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--progress-color, #f97316);
+  transform: scaleX(0);
+  transform-origin: left center;
+  border-radius: 0 999px 999px 0;
+}
+
+.page-glaigan {
+  --progress-color: #ec6b8c;
+  --toc-active: #b3245b;
+}
+
+.case-section {
+  scroll-margin-top: 84px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.case-toc {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .case-main.has-toc {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 920px);
+    justify-content: center;
+    column-gap: 48px;
+  }
+
+  .case-toc {
+    display: block;
+    position: sticky;
+    top: 92px;
+    align-self: start;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+
+  .case-toc-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin-bottom: 12px;
+  }
+
+  .case-toc-list {
+    list-style: none;
+    border-left: 2px solid #e5e7eb;
+  }
+
+  .case-toc-link {
+    display: block;
+    margin-left: -2px;
+    padding: 7px 0 7px 14px;
+    border-left: 2px solid transparent;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .case-toc-link:hover {
+    color: #4b5563;
+  }
+
+  .case-toc-link.is-active {
+    color: var(--toc-active, #1f242c);
+    font-weight: 600;
+    border-left-color: var(--toc-active, #f97316);
+  }
+}
+
+@media (max-width: 640px) {
+  .read-progress {
+    top: 54px;
+  }
+}
+
+/* =========================================
    Bottom Floating Dock Navigation
    ========================================= */
 .bottom-dock {

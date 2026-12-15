@@ -189,6 +189,79 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Dock icon swap helper for active state (used when sub-pages are connected)
+  // Case study pages: reading progress bar (all screens) and a table of
+  // contents on the left (wide screens), both built from the section headings.
+  const caseMain = document.querySelector(".case-main");
+  const sectionHeadings = Array.from(
+    document.querySelectorAll(".case-section-heading[id]")
+  );
+  if (caseMain && sectionHeadings.length) {
+    const progress = document.createElement("div");
+    progress.className = "read-progress";
+    progress.setAttribute("aria-hidden", "true");
+    progress.innerHTML = '<div class="read-progress-bar"></div>';
+    document.body.appendChild(progress);
+    const progressBar = progress.firstElementChild;
+
+    const toc = document.createElement("nav");
+    toc.className = "case-toc";
+    toc.setAttribute("aria-label", "On this page");
+    const tocTitle = document.createElement("p");
+    tocTitle.className = "case-toc-title";
+    tocTitle.textContent = "On this page";
+    const tocList = document.createElement("ol");
+    tocList.className = "case-toc-list";
+    const tocLinks = sectionHeadings.map((heading) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.className = "case-toc-link";
+      a.href = `#${heading.id}`;
+      a.textContent = heading.textContent.trim();
+      li.appendChild(a);
+      tocList.appendChild(li);
+      return a;
+    });
+    toc.append(tocTitle, tocList);
+    caseMain.prepend(toc);
+    caseMain.classList.add("has-toc");
+
+    const sections = sectionHeadings.map(
+      (heading) => heading.closest(".case-section") || heading
+    );
+
+    const updateReading = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+
+      let current = 0;
+      sections.forEach((section, i) => {
+        if (section.getBoundingClientRect().top <= 140) current = i;
+      });
+      if (ratio > 0.995) current = sections.length - 1;
+      tocLinks.forEach((link, i) => {
+        const active = i === current;
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    let readingTick = false;
+    const onReadingScroll = () => {
+      if (readingTick) return;
+      readingTick = true;
+      window.requestAnimationFrame(() => {
+        updateReading();
+        readingTick = false;
+      });
+    };
+    window.addEventListener("scroll", onReadingScroll, { passive: true });
+    window.addEventListener("resize", onReadingScroll);
+    updateReading();
+  }
+
   // "All projects" link on case study pages: hide while scrolling down,
   // bring it back as soon as the reader scrolls up a little.
   const caseBack = document.querySelector(".case-back");
