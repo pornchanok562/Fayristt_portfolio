@@ -563,7 +563,7 @@ body::before {
   width: 100%;
   aspect-ratio: 16 / 10;
   border-radius: 14px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.3);
   border: 1px dashed rgba(0, 0, 0, 0.16);
   display: flex;
   align-items: center;
@@ -622,7 +622,7 @@ body::before {
 }
 
 .case-feature-card {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.3);
   border: 1.5px dashed rgba(0, 0, 0, 0.18);
   border-radius: 14px;
   padding: 20px 22px;
@@ -669,7 +669,7 @@ body::before {
 }
 
 .persona-card {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.3);
   border: 1px solid rgba(0, 0, 0, 0.05);
   border-radius: 16px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
@@ -1005,7 +1005,7 @@ body::before {
 }
 
 .case-interview-card {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.3);
   border: 1px solid rgba(0, 0, 0, 0.05);
   border-radius: 14px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
@@ -1036,7 +1036,7 @@ body::before {
 
 /* Glaigan: Insights (90-9-1 rule + 61% chart) */
 .insight-panel {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.3);
   border: 1px solid rgba(0, 0, 0, 0.05);
   border-radius: 16px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
@@ -1171,7 +1171,7 @@ body::before {
 }
 
 .interview-stat {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.3);
   border: 1px solid rgba(0, 0, 0, 0.05);
   border-radius: 14px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
@@ -1276,7 +1276,7 @@ body::before {
 
 /* Glaigan: feature comparison table (ver.2024 vs ver.2026) */
 .feature-compare {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.3);
   border: 1px solid rgba(0, 0, 0, 0.05);
   border-radius: 16px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
