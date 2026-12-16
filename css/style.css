@@ -4651,8 +4651,17 @@ article.project-card {
   color: var(--ink);
 }
 
+.pp-ut-role {
+  margin-top: 26px;
+}
+
+.pp-ut-grid--two {
+  grid-template-columns: 1fr 2fr;
+}
+
 @media (max-width: 760px) {
-  .pp-ut-grid {
+  .pp-ut-grid,
+  .pp-ut-grid--two {
     grid-template-columns: 1fr;
   }
 }
