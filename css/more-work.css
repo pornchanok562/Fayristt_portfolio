@@ -742,11 +742,26 @@ body.mw-locked {
     padding: 70px 12px 12px;
   }
 
+  /* Counter in the middle, work buttons on either side of it */
   .mw-modal-bar {
     top: 12px;
     left: 12px;
     right: 12px;
+    height: 44px;
     z-index: 2;
+    justify-content: center;
+  }
+
+  /* Close sits inside the card, top right */
+  .mw-modal-close {
+    position: absolute;
+    top: 68px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   }
 
   .mw-modal-panel {
@@ -830,7 +845,7 @@ body.mw-locked {
   }
 
   .mw-modal-media {
-    padding: 16px 52px;
+    padding: 54px 52px 12px;
   }
 
   .mw-modal-thumbs {
@@ -855,7 +870,7 @@ body.mw-locked {
   }
 
   .mw-work-next {
-    left: 64px;
+    right: 12px;
   }
 
   .mw-work-arrow {
@@ -869,7 +884,7 @@ body.mw-locked {
   }
 
   .mw-modal-count {
-    padding-left: 112px;
+    text-align: center;
   }
 
   .mw-img-nav {
