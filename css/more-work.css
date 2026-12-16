@@ -563,36 +563,44 @@
   color: #215a8a;
 }
 
-.mw-modal-org {
-  margin: 8px 0 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: #4b5563;
-}
-
 .mw-modal-facts {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 10px 14px;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
   margin: 20px 0 0;
   padding: 16px 0;
   border-top: 1px dashed rgba(0, 0, 0, 0.18);
   border-bottom: 1px dashed rgba(0, 0, 0, 0.18);
-  font-size: 0.88rem;
 }
 
-.mw-modal-facts dt {
-  color: #6b7280;
+.mw-fact--wide {
+  grid-column: 1 / -1;
 }
 
-.mw-modal-facts dd {
-  margin: 0;
+.mw-fact dt,
+.mw-modal-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b0328e;
+}
+
+.mw-fact dd {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
   font-weight: 500;
   color: #1f2937;
 }
 
-.mw-modal-desc {
+.mw-modal-label {
   margin: 18px 0 0;
+  font-family: var(--font-sans);
+}
+
+.mw-modal-desc {
+  margin: 6px 0 0;
   font-size: 0.94rem;
   line-height: 1.7;
   color: #374151;

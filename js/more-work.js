@@ -137,7 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
     next: modal.querySelector(".mw-modal-next"),
     shelf: modal.querySelector(".mw-modal-shelf"),
     title: modal.querySelector(".mw-modal-title"),
-    org: modal.querySelector(".mw-modal-org"),
     facts: modal.querySelector(".mw-modal-facts"),
     desc: modal.querySelector(".mw-modal-desc"),
     close: modal.querySelector(".mw-modal-close"),
@@ -186,18 +185,26 @@ document.addEventListener("DOMContentLoaded", () => {
     el.count.innerHTML = `${pos + 1} / ${list.length} <small>· ${shelfName}</small>`;
     el.shelf.textContent = shelfName;
     el.title.textContent = title;
-    el.org.innerHTML = work.org || "";
-    el.org.hidden = !work.org;
     el.desc.innerHTML = descNode ? descNode.innerHTML : "";
 
+    // Labelled details: who it was for, the event, then year, role and tools
     el.facts.innerHTML = "";
-    [["Year", work.year], ["Role", work.role], ["Tools", work.tools]].forEach(([k, v]) => {
+    [
+      ["Made for", work.org, true],
+      ["Event", work.event, true],
+      ["Year", work.year, false],
+      ["Role", work.role, false],
+      ["Tools", work.tools, true],
+    ].forEach(([k, v, wide]) => {
       if (!v) return;
+      const row = document.createElement("div");
+      row.className = wide ? "mw-fact mw-fact--wide" : "mw-fact";
       const dt = document.createElement("dt");
       dt.textContent = k;
       const dd = document.createElement("dd");
-      dd.textContent = v;
-      el.facts.append(dt, dd);
+      dd.innerHTML = v;
+      row.append(dt, dd);
+      el.facts.appendChild(row);
     });
 
     el.media.innerHTML = "";
