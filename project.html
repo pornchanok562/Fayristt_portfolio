@@ -25,6 +25,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/cards.css" />
 </head>
 <body class="page-project">
   <!-- Top Navigation Bar -->
@@ -72,15 +73,19 @@
     <div class="project-container">
       <h1 class="page-title">Project</h1>
 
-      <!-- Section: UX / UI design -->
+      <!-- Section: UX Research & Design -->
       <section class="project-section" aria-labelledby="section-uxui">
-        <h2 class="section-label" id="section-uxui">UX / UI design</h2>
+        <h2 class="section-label" id="section-uxui">UX Research &amp; Design</h2>
         <div class="project-grid">
           <article class="project-card">
             <div class="project-cover project-cover--mock" aria-label="PeterPlan cover placeholder"></div>
             <div class="project-info">
               <h3 class="project-title">PeterPlan</h3>
-              <p class="project-subtitle">Software Engineering Subject</p>
+              <p class="project-subtitle">A course-planning platform that helps university students find courses and plan their timetable.</p>
+              <ul class="project-tags" aria-label="My role">
+                <li class="project-tag">UX/UI</li>
+                <li class="project-tag">BA</li>
+              </ul>
             </div>
           </article>
 
@@ -88,7 +93,12 @@
             <div class="project-cover project-cover--mock" aria-label="Glaigan cover placeholder"></div>
             <div class="project-info">
               <h3 class="project-title">Glaigan</h3>
-              <p class="project-subtitle">The Hatch Incubation Program 2026, KMUTT</p>
+              <p class="project-subtitle">A hyperlocal social app for asking and helping neighbors within 2 km, no friend request needed.</p>
+              <ul class="project-tags" aria-label="My role">
+                <li class="project-tag">Product Designer</li>
+                <li class="project-tag">UX Research</li>
+                <li class="project-tag">Budget Planning</li>
+              </ul>
             </div>
           </a>
 
@@ -105,7 +115,11 @@
             </div>
             <div class="project-info">
               <h3 class="project-title">Kongkrai</h3>
-              <p class="project-subtitle">Web Programming Subject</p>
+              <p class="project-subtitle">A food queue website for canteen stalls: order online, watch your queue, pick up on time.</p>
+              <ul class="project-tags" aria-label="My role">
+                <li class="project-tag">UX/UI</li>
+                <li class="project-tag">Front-End</li>
+              </ul>
             </div>
           </a>
         </div>
@@ -115,11 +129,18 @@
       <section class="project-section" aria-labelledby="section-data">
         <h2 class="section-label" id="section-data">Data</h2>
         <div class="project-grid">
-          <article class="project-card">
-            <div class="project-cover project-cover--mock" aria-label="Data analyst cover placeholder"></div>
+          <!-- In progress: the card shows a note when clicked (js/card-status.js). Put the cover clip inside .project-cover later. -->
+          <article class="project-card project-card--wip" data-wip tabindex="0" role="button" aria-describedby="tedx-wip-note">
+            <div class="project-cover project-cover--mock" aria-label="TEDxBangkok Youth 2026 cover, coming soon">
+              <span class="project-status"><span class="project-status-dot" aria-hidden="true"></span>In progress</span>
+            </div>
             <div class="project-info">
-              <h3 class="project-title">Data analyst</h3>
-              <p class="project-subtitle">TEDxBangkok Youth 2026</p>
+              <h3 class="project-title">TEDxBangkok Youth 2026: A Year in Data</h3>
+              <p class="project-subtitle">Facebook and Instagram insights for the Communications team, from weekly reports to a year-end summary.</p>
+              <ul class="project-tags" aria-label="My role">
+                <li class="project-tag">Data Analyst</li>
+              </ul>
+              <p class="project-wip-note" id="tedx-wip-note" aria-live="polite">Still in the works. I&rsquo;m putting the full-year data together, so this one is coming soon.</p>
             </div>
           </article>
 
@@ -174,5 +195,6 @@
   </nav>
 
   <script src="js/main.js"></script>
+  <script src="js/card-status.js"></script>
 </body>
 </html>
