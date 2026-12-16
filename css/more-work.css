@@ -522,6 +522,16 @@
   object-fit: contain;
 }
 
+/* On desktop the details sit in the right column; the sheet wrapper
+   only matters on phones */
+.mw-sheet {
+  display: contents;
+}
+
+.mw-sheet-handle {
+  display: none;
+}
+
 /* Previous / next work: outside the white card, on the dark backdrop */
 .mw-work-nav {
   flex: none;
@@ -740,18 +750,81 @@ body.mw-locked {
   }
 
   .mw-modal-panel {
-    display: flex;
-    flex-direction: column;
+    display: block;
+    position: relative;
     max-height: none;
     border-radius: 20px;
-    overflow-x: hidden;
+  }
+
+  /* The image fills the top of the card */
+  .mw-modal-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 58%;
+  }
+
+  /* The details are a sheet that peeks under the image. Scrolling up lifts
+     it until it covers 75% of the card, then its text scrolls inside. */
+  .mw-sheet {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    pointer-events: none;
+  }
+
+  .mw-sheet::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mw-sheet::before {
+    content: "";
+    display: block;
+    height: 58%;
+  }
+
+  .mw-sheet .mw-modal-info {
+    position: relative;
+    height: 75%;
+    box-sizing: border-box;
+    overflow: hidden;
+    pointer-events: auto;
+    border-radius: 20px 20px 0 0;
+    background: #ffffff;
+    box-shadow: 0 -10px 28px rgba(17, 24, 39, 0.14);
+  }
+
+  .mw-sheet.is-raised .mw-modal-info {
     overflow-y: auto;
     overscroll-behavior: contain;
   }
 
-  .mw-modal-stage {
+  .mw-sheet-handle {
+    display: block;
+    align-self: center;
     flex: none;
-    height: min(58vh, 460px);
+    width: 64px;
+    height: 20px;
+    margin: -12px 0 2px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .mw-sheet-handle::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 5px;
+    margin: 0 auto;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.18);
   }
 
   .mw-modal-media {
@@ -811,10 +884,7 @@ body.mw-locked {
   }
 
   .mw-modal-info {
-    flex: none;
-    overflow: visible;
-    padding: 20px 20px 26px;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 18px 20px 26px;
   }
 
   .mw-modal-title {
@@ -827,6 +897,10 @@ body.mw-locked {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mw-sheet {
+    scroll-behavior: auto;
+  }
+
   .mw-item,
   .mw-media,
   .mw-slides img,

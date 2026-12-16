@@ -142,7 +142,34 @@ document.addEventListener("DOMContentLoaded", () => {
     facts: modal.querySelector(".mw-modal-facts"),
     desc: modal.querySelector(".mw-modal-desc"),
     close: modal.querySelector(".mw-modal-close"),
+    info: modal.querySelector(".mw-modal-info"),
+    sheet: modal.querySelector(".mw-sheet"),
+    handle: modal.querySelector(".mw-sheet-handle"),
   };
+
+  // Phones: the details sheet rises as you scroll, then its text scrolls
+  // inside once it is fully up. On desktop the sheet does not scroll at all.
+  const sheetMax = () => (el.sheet ? el.sheet.scrollHeight - el.sheet.clientHeight : 0);
+  const syncSheet = () => {
+    if (!el.sheet) return;
+    const max = sheetMax();
+    el.sheet.classList.toggle("is-raised", max > 0 && el.sheet.scrollTop >= max - 2);
+  };
+  const resetSheet = () => {
+    if (!el.sheet) return;
+    el.sheet.scrollTop = 0;
+    el.info.scrollTop = 0;
+    syncSheet();
+  };
+  if (el.sheet) el.sheet.addEventListener("scroll", syncSheet, { passive: true });
+  if (el.handle) {
+    el.handle.addEventListener("click", () => {
+      const max = sheetMax();
+      const up = el.sheet.scrollTop < max - 2;
+      if (!up) el.info.scrollTop = 0;
+      el.sheet.scrollTo({ top: up ? max : 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
 
   let list = [];
   let pos = 0;
@@ -272,6 +299,8 @@ document.addEventListener("DOMContentLoaded", () => {
       pick(0);
     }
 
+    resetSheet();
+
     const many = list.length > 1;
     el.prev.hidden = !many;
     el.next.hidden = !many;
@@ -285,6 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
     render();
     modal.showModal();
     setModalState(true);
+    resetSheet();
     el.close.focus();
   };
 
