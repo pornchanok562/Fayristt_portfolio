@@ -4616,6 +4616,53 @@ article.project-card {
   margin-bottom: 14px;
 }
 
+/* Usability test: before / after pairs */
+.pp-ba-list {
+  list-style: none;
+  display: grid;
+  gap: 22px;
+  margin-top: 16px;
+}
+
+.pp-ba-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: 0 10px 22px rgba(24, 59, 96, 0.07);
+}
+
+.pp-ba-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #eceef1;
+  color: #4b5563;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pp-ba-label--after {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.pp-ba-img {
+  aspect-ratio: 4 / 3;
+}
+
+.pp-ba-caption {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #374151;
+}
+
 /* Use case */
 .pp-usecase {
   display: grid;
