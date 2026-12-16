@@ -2889,22 +2889,6 @@ p, li, dd, td {
   --toc-active: #b3245b;
 }
 
-/* Two soft colour glows behind every page (Profile has its own) */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(520px 420px at 88% 6%, rgba(255, 200, 238, 0.5), rgba(255, 200, 238, 0) 70%),
-    radial-gradient(620px 520px at 4% 92%, rgba(191, 227, 251, 0.55), rgba(191, 227, 251, 0) 70%);
-}
-
-.page-profile::after {
-  display: none;
-}
-
 /* Reusable bit of washi tape (used through ::before) */
 .project-card::before,
 .id-card-wrapper::before,
@@ -3766,4 +3750,152 @@ article.project-card {
   .case-feature-card + .case-feature-card {
     rotate: 0deg;
   }
+}
+
+/* ---------- Profile: work experience cards that open ---------- */
+.exp-card {
+  cursor: pointer;
+}
+
+.exp-head {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0 40px 0 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.exp-head:focus-visible {
+  outline: 2px solid var(--profile-pink);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+.exp-date,
+.exp-org,
+.exp-role {
+  display: block;
+}
+
+/* Little round "+" that turns into "×" when the card is open */
+.exp-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border-radius: 50%;
+  background-color: #fdebf7;
+  transition: transform 0.4s var(--soft-pop), background-color 0.25s ease;
+}
+
+.exp-toggle::before,
+.exp-toggle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  margin: -1px 0 0 -6px;
+  border-radius: 2px;
+  background-color: #e255b8;
+}
+
+.exp-toggle::after {
+  transform: rotate(90deg);
+}
+
+.exp-item.is-open .exp-toggle {
+  transform: rotate(135deg);
+  background-color: #e255b8;
+}
+
+.exp-item.is-open .exp-toggle::before,
+.exp-item.is-open .exp-toggle::after {
+  background-color: #ffffff;
+}
+
+.exp-item.is-open .exp-card {
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(24, 59, 96, 0.1);
+}
+
+.exp-points {
+  list-style: none;
+}
+
+.exp-points li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #4b525c;
+}
+
+.exp-points li:first-child {
+  margin-top: 12px;
+}
+
+.exp-points li + li {
+  margin-top: 6px;
+}
+
+.exp-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ff9ce3;
+}
+
+/* Folded by default once js/main.js is running (without JS everything shows) */
+.exp-list--js .exp-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--soft-ease);
+}
+
+.exp-list--js .exp-points {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.exp-list--js .exp-item.is-open .exp-detail {
+  grid-template-rows: 1fr;
+}
+
+.exp-list--js .exp-item.is-open .exp-points {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+
+/* ---------- Profile: skills ---------- */
+.skill-diamonds {
+  row-gap: 34px;
+}
+
+.skill-diamond span {
+  font-size: 0.8rem;
+}
+
+.skill-app--powerbi {
+  background-color: #fff8de;
+  border: 2px solid #f2c811;
+}
+
+.skill-app--github {
+  background-color: #24292f;
+  border: 2px solid #24292f;
 }

@@ -306,6 +306,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Profile page: tap a work experience card to see what the job was about,
+  // tap again to fold it. Only one card is open at a time.
+  const expList = document.querySelector(".exp-list");
+  if (expList) {
+    const expItems = Array.from(expList.querySelectorAll(".exp-item"));
+    expList.classList.add("exp-list--js");
+
+    const setOpen = (item, open) => {
+      item.classList.toggle("is-open", open);
+      const head = item.querySelector(".exp-head");
+      if (head) head.setAttribute("aria-expanded", String(open));
+    };
+
+    expItems.forEach((item) => {
+      const card = item.querySelector(".exp-card");
+      if (!card) return;
+      card.addEventListener("click", () => {
+        const willOpen = !item.classList.contains("is-open");
+        expItems.forEach((other) => setOpen(other, false));
+        setOpen(item, willOpen);
+      });
+    });
+  }
+
   // Fade content in as it scrolls into view
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
