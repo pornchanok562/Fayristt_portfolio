@@ -504,9 +504,9 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  const dockItems = document.querySelectorAll(".dock-item");
+  const dockItems = document.querySelectorAll(".main-nav-item");
   dockItems.forEach((item) => {
-    const img = item.querySelector(".dock-icon");
+    const img = item.querySelector(".main-nav-icon");
     if (!img) return;
 
     const activeSrc = img.getAttribute("data-active-src");
@@ -516,6 +516,14 @@ document.addEventListener("DOMContentLoaded", () => {
       img.src = activeSrc;
     } else if (defaultSrc) {
       img.src = defaultSrc;
+    }
+
+    // Folder opens while the pointer is on it
+    if (activeSrc && defaultSrc && !item.classList.contains("is-active")) {
+      item.addEventListener("mouseenter", () => { img.src = activeSrc; });
+      item.addEventListener("mouseleave", () => { img.src = defaultSrc; });
+      item.addEventListener("focus", () => { img.src = activeSrc; });
+      item.addEventListener("blur", () => { img.src = defaultSrc; });
     }
   });
 });
