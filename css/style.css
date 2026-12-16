@@ -3899,3 +3899,126 @@ article.project-card {
   background-color: #24292f;
   border: 2px solid #24292f;
 }
+
+/* ---------- Profile: tool names under each logo ---------- */
+.skill-apps {
+  gap: 18px 14px;
+}
+
+.skill-tool {
+  width: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-tool:hover .skill-app {
+  transform: translateY(-6px) rotate(-6deg);
+}
+
+.skill-tool-name {
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--profile-navy);
+}
+
+/* ---------- Profile: chevron in place of the "+" ---------- */
+.exp-toggle::before {
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -6px 0 0 -4px;
+  border-radius: 1px;
+  background-color: transparent;
+  border-right: 2px solid #e255b8;
+  border-bottom: 2px solid #e255b8;
+  transform: rotate(45deg);
+}
+
+.exp-toggle::after {
+  display: none;
+}
+
+.exp-item.is-open .exp-toggle {
+  transform: rotate(180deg);
+}
+
+.exp-item.is-open .exp-toggle::before {
+  background-color: transparent;
+  border-color: #ffffff;
+}
+
+/* ---------- Case studies: no box around project details ---------- */
+.case-meta-box {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 20px 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid rgba(31, 36, 44, 0.12);
+  border-bottom: 1px solid rgba(31, 36, 44, 0.12);
+  border-radius: 0;
+}
+
+.case-meta-item {
+  padding: 0 20px;
+  border-left: 1px solid rgba(31, 36, 44, 0.1);
+}
+
+.case-meta-item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+/* ---------- Case studies: images without a frame ---------- */
+.case-hero-media,
+.case-figure {
+  padding: 0;
+  background: none;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.case-hero-media::before,
+.case-figure::before {
+  display: none;
+}
+
+.case-figure:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.case-img,
+.case-hero-video {
+  border-radius: 16px;
+  border: 1px solid rgba(31, 36, 44, 0.08);
+}
+
+.case-illustration-placeholder--hero {
+  border: 2px dashed color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 16px;
+}
+
+@media (max-width: 768px) {
+  .case-meta-box {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+  }
+
+  .case-meta-item,
+  .case-meta-item:first-child {
+    padding: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .case-hero-media {
+    padding: 0;
+  }
+}
