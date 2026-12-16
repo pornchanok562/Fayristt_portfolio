@@ -726,36 +726,40 @@ body.mw-locked {
     max-width: 82vw;
   }
 
+  /* On a phone the pop up is the same white card as on desktop,
+     floating on the dimmed page, and the whole card scrolls */
   .mw-modal {
-    padding: 0;
+    padding: 70px 12px 12px;
   }
 
   .mw-modal-bar {
-    top: 10px;
-    left: 14px;
-    right: 14px;
+    top: 12px;
+    left: 12px;
+    right: 12px;
     z-index: 2;
   }
 
   .mw-modal-panel {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 55%) minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     max-height: none;
-    border-radius: 0;
-    background: #111827;
+    border-radius: 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .mw-modal-stage {
-    background: #111827;
-    padding-top: 60px;
+    flex: none;
+    height: min(58vh, 460px);
   }
 
   .mw-modal-media {
-    padding: 8px 52px;
+    padding: 16px 52px;
   }
 
   .mw-modal-thumbs {
-    padding-bottom: 10px;
+    padding: 0 14px 12px;
   }
 
   .mw-modal-thumbs button {
@@ -766,17 +770,17 @@ body.mw-locked {
   /* On a phone the work buttons move up beside the counter */
   .mw-work-nav {
     position: absolute;
-    top: 10px;
+    top: 12px;
     z-index: 3;
     width: auto;
   }
 
   .mw-work-prev {
-    left: 14px;
+    left: 12px;
   }
 
   .mw-work-next {
-    left: 66px;
+    left: 64px;
   }
 
   .mw-work-arrow {
@@ -807,9 +811,10 @@ body.mw-locked {
   }
 
   .mw-modal-info {
-    border-radius: 20px 20px 0 0;
-    background: #ffffff;
-    padding: 22px 20px 26px;
+    flex: none;
+    overflow: visible;
+    padding: 20px 20px 26px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
   }
 
   .mw-modal-title {
