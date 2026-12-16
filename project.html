@@ -129,10 +129,19 @@
       <section class="project-section" aria-labelledby="section-data">
         <h2 class="section-label" id="section-data">Data</h2>
         <div class="project-grid">
-          <!-- In progress: the card shows a note when clicked (js/card-status.js). Put the cover clip inside .project-cover later. -->
+          <!-- In progress: clicking pauses the cover clip and shows "Still in the works." over it (js/card-status.js) -->
           <article class="project-card project-card--wip" data-wip tabindex="0" role="button" aria-describedby="tedx-wip-note">
-            <div class="project-cover project-cover--mock" aria-label="TEDxBangkok Youth 2026 cover, coming soon">
+            <div class="project-cover">
+              <video
+                class="project-cover-media"
+                src="information/TEDx/Cover01_TEDx.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+              ></video>
               <span class="project-status"><span class="project-status-dot" aria-hidden="true"></span>In progress</span>
+              <p class="project-wip-note" id="tedx-wip-note" aria-live="polite">Still in the works.</p>
             </div>
             <div class="project-info">
               <h3 class="project-title">TEDxBangkok Youth 2026: A Year in Data</h3>
@@ -140,7 +149,6 @@
               <ul class="project-tags" aria-label="My role">
                 <li class="project-tag">Data Analyst</li>
               </ul>
-              <p class="project-wip-note" id="tedx-wip-note" aria-live="polite">Still in the works. I&rsquo;m putting the full-year data together, so this one is coming soon.</p>
             </div>
           </article>
 
