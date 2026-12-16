@@ -4366,3 +4366,32 @@ article.project-card {
     padding: 8px 12px 8px 11px;
   }
 }
+
+/* =========================================
+   Desktop: top bar lines up with each page's content column
+   (background still runs edge to edge; mobile keeps its own padding)
+   ========================================= */
+@media (min-width: 641px) {
+  .top-nav {
+    --nav-col: 1080px;
+    --nav-gutter: 36px;
+    padding-inline: max(var(--nav-gutter), calc((100% - var(--nav-col)) / 2));
+  }
+
+  .page-profile .top-nav {
+    --nav-col: 1020px;
+  }
+
+  .page-case-study .top-nav {
+    --nav-col: 920px;
+    --nav-gutter: 32px;
+  }
+
+}
+
+/* Wide screens: case studies narrow their column to leave room for the side panel */
+@media (min-width: 1200px) {
+  .page-case-study .top-nav {
+    --nav-col: min(920px, calc(100vw - 480px));
+  }
+}
