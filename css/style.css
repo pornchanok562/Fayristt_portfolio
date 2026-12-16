@@ -3952,28 +3952,6 @@ article.project-card {
   border-color: #ffffff;
 }
 
-/* ---------- Case studies: no box around project details ---------- */
-.case-meta-box {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  padding: 20px 0;
-  background: none;
-  border: 0;
-  border-top: 1px solid rgba(31, 36, 44, 0.12);
-  border-bottom: 1px solid rgba(31, 36, 44, 0.12);
-  border-radius: 0;
-}
-
-.case-meta-item {
-  padding: 0 20px;
-  border-left: 1px solid rgba(31, 36, 44, 0.1);
-}
-
-.case-meta-item:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
 /* ---------- Case studies: images without a frame ---------- */
 .case-hero-media,
 .case-figure {
@@ -4002,19 +3980,6 @@ article.project-card {
 .case-illustration-placeholder--hero {
   border: 2px dashed color-mix(in srgb, var(--accent) 35%, transparent);
   border-radius: 16px;
-}
-
-@media (max-width: 768px) {
-  .case-meta-box {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 20px;
-  }
-
-  .case-meta-item,
-  .case-meta-item:first-child {
-    padding: 0;
-    border-left: 0;
-  }
 }
 
 @media (max-width: 640px) {
