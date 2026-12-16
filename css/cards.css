@@ -59,9 +59,9 @@ article.project-card--wip {
   font-family: var(--font-sans);
   font-size: 0.74rem;
   font-weight: 600;
-  color: #7a4b00;
-  background: #fff4d6;
-  border: 1px solid rgba(224, 150, 0, 0.35);
+  color: #1d6b35;
+  background: #e4f6e9;
+  border: 1px solid rgba(46, 160, 67, 0.35);
   border-radius: 999px;
   padding: 6px 11px 6px 9px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
@@ -71,15 +71,15 @@ article.project-card--wip {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #f2a900;
-  box-shadow: 0 0 0 0 rgba(242, 169, 0, 0.55);
+  background: #2ea043;
+  box-shadow: 0 0 0 0 rgba(46, 160, 67, 0.55);
   animation: wip-pulse 1.8s ease-out infinite;
 }
 
 @keyframes wip-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(242, 169, 0, 0.55); }
-  70%  { box-shadow: 0 0 0 7px rgba(242, 169, 0, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(242, 169, 0, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(46, 160, 67, 0.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(46, 160, 67, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 160, 67, 0); }
 }
 
 /* "Still in the works." shown over the cover when the card is clicked */
@@ -130,5 +130,41 @@ article.project-card--wip {
   }
   .project-wip-note {
     transition: none;
+  }
+}
+
+/* =========================================
+   Project cards stand upright; they only tilt
+   a little on hover, and press down on click.
+   ========================================= */
+.project-card,
+.project-card:nth-child(even) {
+  rotate: 0deg;
+}
+
+.project-card:hover {
+  rotate: -1.2deg;
+}
+
+.project-card:nth-child(even):hover {
+  rotate: 1.2deg;
+}
+
+.project-card:active {
+  transform: translateY(-2px) scale(0.98);
+  transition-duration: 0.12s;
+}
+
+@media (max-width: 640px) {
+  .project-card,
+  .project-card:nth-child(even) {
+    rotate: 0deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover,
+  .project-card:nth-child(even):hover {
+    rotate: 0deg;
   }
 }
