@@ -168,3 +168,8 @@ article.project-card--wip {
     rotate: 0deg;
   }
 }
+
+/* "In progress" badge on a card that still links to its page (PeterPlan) */
+.project-cover--status {
+  position: relative;
+}

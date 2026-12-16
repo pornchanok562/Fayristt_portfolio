@@ -4385,6 +4385,28 @@ article.project-card {
   color: var(--accent-ink);
 }
 
+/* "In progress" pill under the tagline */
+.pp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(46, 160, 67, 0.35);
+  background: #e4f6e9;
+  color: #1d6b35;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.pp-status .project-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2ea043;
+}
+
 /* Text still waiting for real content */
 .pp-mock {
   display: inline-block;
