@@ -133,8 +133,10 @@ document.addEventListener("DOMContentLoaded", () => {
     count: modal.querySelector(".mw-modal-count"),
     media: modal.querySelector(".mw-modal-media"),
     thumbs: modal.querySelector(".mw-modal-thumbs"),
-    prev: modal.querySelector(".mw-modal-prev"),
-    next: modal.querySelector(".mw-modal-next"),
+    prev: modal.querySelector(".mw-work-prev"),
+    next: modal.querySelector(".mw-work-next"),
+    imgPrev: modal.querySelector(".mw-img-prev"),
+    imgNext: modal.querySelector(".mw-img-next"),
     shelf: modal.querySelector(".mw-modal-shelf"),
     title: modal.querySelector(".mw-modal-title"),
     facts: modal.querySelector(".mw-modal-facts"),
@@ -145,6 +147,17 @@ document.addEventListener("DOMContentLoaded", () => {
   let list = [];
   let pos = 0;
   let opener = null;
+
+  // Images (or clips) inside the open piece
+  let cur = 0;
+  let total = 0;
+  let go = () => {};
+
+  // Show only the arrow that has an image on its side
+  const syncImgNav = () => {
+    el.imgPrev.hidden = total < 2 || cur <= 0;
+    el.imgNext.hidden = total < 2 || cur >= total - 1;
+  };
 
   const setModalState = (open) => {
     modalOpen = open;
@@ -166,9 +179,11 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const markThumb = (i) => {
+    cur = i;
     Array.from(el.thumbs.children).forEach((b, k) =>
       b.setAttribute("aria-pressed", k === i ? "true" : "false")
     );
+    syncImgNav();
   };
 
   const render = () => {
@@ -209,6 +224,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     el.media.innerHTML = "";
     el.thumbs.innerHTML = "";
+    cur = 0;
+    total = work.media.length;
+    el.imgPrev.setAttribute("aria-label", work.kind === "video" ? "Previous clip" : "Previous image");
+    el.imgNext.setAttribute("aria-label", work.kind === "video" ? "Next clip" : "Next image");
 
     if (work.kind === "video") {
       const v = document.createElement("video");
@@ -218,19 +237,19 @@ document.addEventListener("DOMContentLoaded", () => {
       v.setAttribute("aria-label", alt);
       el.media.appendChild(v);
       const seq = playSequence(v, work.media, () => markThumb(seq ? seq.current : 0));
-      seq.load(0);
-      if (!reduceMotion) v.play().catch(() => {});
+      go = (i) => {
+        seq.load(i);
+        markThumb(i);
+        v.play().catch(() => {});
+      };
       if (work.media.length > 1) {
         work.media.forEach((clip, i) => {
-          el.thumbs.appendChild(
-            thumbButton(`Clip ${i + 1}`, clip.poster, i === 0, () => {
-              seq.load(i);
-              markThumb(i);
-              v.play().catch(() => {});
-            })
-          );
+          el.thumbs.appendChild(thumbButton(`Clip ${i + 1}`, clip.poster, i === 0, () => go(i)));
         });
       }
+      seq.load(0);
+      markThumb(0);
+      if (!reduceMotion) v.play().catch(() => {});
     } else {
       const big = document.createElement("img");
       big.alt = alt;
@@ -242,6 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
         big.height = m.h;
         markThumb(i);
       };
+      go = pick;
       if (work.media.length > 1) {
         work.media.forEach((m, i) => {
           el.thumbs.appendChild(
@@ -283,6 +303,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   el.prev.addEventListener("click", () => step(-1));
   el.next.addEventListener("click", () => step(1));
+  // If the pressed arrow hides at the first or last image, keep focus on the other one
+  const stepImg = (d, self, other) => {
+    const i = cur + d;
+    if (i < 0 || i >= total) return;
+    go(i);
+    if (self.hidden && !other.hidden) other.focus();
+  };
+  el.imgPrev.addEventListener("click", () => stepImg(-1, el.imgPrev, el.imgNext));
+  el.imgNext.addEventListener("click", () => stepImg(1, el.imgNext, el.imgPrev));
   el.close.addEventListener("click", () => modal.close());
 
   modal.addEventListener("keydown", (e) => {

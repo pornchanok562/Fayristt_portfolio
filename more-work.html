@@ -238,12 +238,18 @@
       <span class="mw-modal-count" aria-live="polite"></span>
       <button type="button" class="mw-modal-close" aria-label="Close">&#x2715;</button>
     </div>
+    <button type="button" class="mw-work-nav mw-work-prev" aria-label="Previous work">
+      <span class="mw-work-arrow" aria-hidden="true">&#x2190;</span>
+      <span class="mw-work-label">Previous<br>work</span>
+    </button>
     <div class="mw-modal-panel">
       <div class="mw-modal-stage">
-        <div class="mw-modal-media"></div>
+        <div class="mw-modal-view">
+          <div class="mw-modal-media"></div>
+          <button type="button" class="mw-img-nav mw-img-prev" aria-label="Previous image" hidden>&#x2039;</button>
+          <button type="button" class="mw-img-nav mw-img-next" aria-label="Next image" hidden>&#x203A;</button>
+        </div>
         <div class="mw-modal-thumbs" role="group" aria-label="Images in this piece"></div>
-        <button type="button" class="mw-modal-nav mw-modal-prev" aria-label="Previous piece">&#x2190;</button>
-        <button type="button" class="mw-modal-nav mw-modal-next" aria-label="Next piece">&#x2192;</button>
       </div>
       <div class="mw-modal-info">
         <span class="mw-modal-shelf"></span>
@@ -251,9 +257,13 @@
         <dl class="mw-modal-facts"></dl>
         <h3 class="mw-modal-label">About this work</h3>
         <p class="mw-modal-desc"></p>
-        <p class="mw-modal-hint">Use &#x2190; &#x2192; keys for the next piece on this shelf</p>
+        <p class="mw-modal-hint">Use &#x2190; &#x2192; keys for the previous or next work on this shelf</p>
       </div>
     </div>
+    <button type="button" class="mw-work-nav mw-work-next" aria-label="Next work">
+      <span class="mw-work-arrow" aria-hidden="true">&#x2192;</span>
+      <span class="mw-work-label">Next<br>work</span>
+    </button>
   </dialog>
 
   <script src="js/main.js"></script>
