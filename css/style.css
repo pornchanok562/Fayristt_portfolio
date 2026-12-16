@@ -3248,8 +3248,8 @@ article.project-card {
 }
 
 .case-meta-box {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), var(--accent-wash));
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: #f6f6f6;
+  border: 1px solid rgba(0, 0, 0, 0.05);
   border-radius: 22px;
   box-shadow: none;
 }
