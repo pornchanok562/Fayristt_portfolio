@@ -162,12 +162,39 @@ document.addEventListener("DOMContentLoaded", () => {
     syncSheet();
   };
   if (el.sheet) el.sheet.addEventListener("scroll", syncSheet, { passive: true });
+
+  // Once the text is back at its top, scrolling down again lowers the sheet
+  // to where it started (some phones won't pass the scroll on by themselves)
+  const lowerSheet = () => {
+    el.info.scrollTop = 0;
+    el.sheet.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+  if (el.sheet) {
+    let startY = null;
+    el.info.addEventListener("touchstart", (e) => {
+      const raised = el.sheet.classList.contains("is-raised");
+      startY = raised && el.info.scrollTop <= 0 ? e.touches[0].clientY : null;
+    }, { passive: true });
+    el.info.addEventListener("touchend", (e) => {
+      if (startY === null) return;
+      const moved = e.changedTouches[0].clientY - startY;
+      startY = null;
+      if (moved > 40 && el.info.scrollTop <= 0) lowerSheet();
+    }, { passive: true });
+    el.info.addEventListener("wheel", (e) => {
+      if (e.deltaY < 0 && el.sheet.classList.contains("is-raised") && el.info.scrollTop <= 0) {
+        lowerSheet();
+      }
+    }, { passive: true });
+  }
   if (el.handle) {
     el.handle.addEventListener("click", () => {
       const max = sheetMax();
-      const up = el.sheet.scrollTop < max - 2;
-      if (!up) el.info.scrollTop = 0;
-      el.sheet.scrollTo({ top: up ? max : 0, behavior: reduceMotion ? "auto" : "smooth" });
+      if (el.sheet.scrollTop < max - 2) {
+        el.sheet.scrollTo({ top: max, behavior: reduceMotion ? "auto" : "smooth" });
+      } else {
+        lowerSheet();
+      }
     });
   }
 
