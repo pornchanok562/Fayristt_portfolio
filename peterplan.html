@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PeterPlan — Fayristt</title>
+  <meta name="description" content="PeterPlan case study: a course-planning platform that gathers course details, real student reviews and a timetable simulator in one place for KMUTT students." />
+  <meta name="theme-color" content="#215a8a" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="information/pic/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="information/pic/icons/apple-touch-icon.png" />
+  <!-- Link preview (LINE, LinkedIn, email). After the site is online, change og:image to the full address, e.g. https://your-site/information/pic/og-image.png -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fayristt" />
+  <meta property="og:title" content="PeterPlan — Fayristt" />
+  <meta property="og:description" content="PeterPlan case study: a course-planning platform that gathers course details, real student reviews and a timetable simulator in one place for KMUTT students." />
+  <meta property="og:image" content="information/pic/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-case-study page-peterplan">
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <div class="top-nav-left">
+      <a href="index.html" class="brand" aria-label="Fayristt Home">
+        <svg
+          class="brand-star"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 2.4C12.5 2.4 12.95 2.68 13.17 3.13L15.32 7.49C15.5 7.85 15.85 8.1 16.25 8.16L21.06 8.86C21.56 8.93 21.96 9.28 22.11 9.76C22.27 10.23 22.14 10.75 21.78 11.1L18.3 14.49C18.01 14.77 17.88 15.18 17.95 15.57L18.77 20.36C18.86 20.85 18.65 21.35 18.25 21.64C17.85 21.93 17.31 21.97 16.87 21.74L12.57 19.48C12.21 19.29 11.79 19.29 11.43 19.48L7.13 21.74C6.69 21.97 6.15 21.93 5.75 21.64C5.35 21.35 5.14 20.85 5.23 20.36L6.05 15.57C6.12 15.18 5.99 14.77 5.7 14.49L2.22 11.1C1.86 10.75 1.73 10.23 1.89 9.76C2.04 9.28 2.44 8.93 2.94 8.86L7.75 8.16C8.15 8.1 8.5 7.85 8.68 7.49L10.83 3.13C11.05 2.68 11.5 2.4 12 2.4Z"
+            fill="#FF9CE3"
+            stroke="#F472D0"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="brand-name">Fayristt</span>
+      </a>
+    </div>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="project.html" class="main-nav-item is-active" data-page="project">
+        <span class="main-nav-icon-wrap"><img src="information/pic/navbar/Folder_Open.png" data-default-src="information/pic/navbar/Folder_Close.png" data-active-src="information/pic/navbar/Folder_Open.png" alt="" class="main-nav-icon" /></span>
+        <span class="main-nav-label">Project</span>
+      </a>
+      <a href="#" class="main-nav-item" data-page="graphic">
+        <span class="main-nav-icon-wrap"><img src="information/pic/navbar/Graphic.png" alt="" class="main-nav-icon" /></span>
+        <span class="main-nav-label">More Work</span>
+      </a>
+      <a href="profile.html" class="main-nav-item" data-page="profile">
+        <span class="main-nav-icon-wrap"><img src="information/pic/navbar/Profile.png" alt="" class="main-nav-icon main-nav-icon--profile" /></span>
+        <span class="main-nav-label">Profile</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Content: PeterPlan Case Study
+       Main source: the team's "Final Document" deck in Canva (Group 4 KongKoi).
+       Anything marked with class "pp-mock" or "case-illustration-placeholder" is a mock waiting for real content. -->
+  <main class="case-main">
+    <article class="case-container">
+      <div class="case-back">
+        <a href="project.html" class="back-btn" aria-label="All projects">
+          <span aria-hidden="true">&larr;</span>
+          <span>All projects</span>
+        </a>
+      </div>
+
+      <!-- Hero Header -->
+      <header class="case-hero">
+        <h1 class="case-title">PeterPlan</h1>
+        <p class="case-tagline">&ldquo;Find the right course. Plan the right timetable.&rdquo;</p>
+
+        <div class="case-hero-media">
+          <!-- TODO: cover image or video (for example the PETERPLAN cover slide or a UI mockup) as <img class="case-hero-video"> -->
+          <div class="case-illustration-placeholder case-illustration-placeholder--hero">Cover image coming soon</div>
+        </div>
+      </header>
+
+      <!-- Overview -->
+      <section class="case-section" aria-labelledby="sec-overview">
+        <h2 class="case-section-heading" id="sec-overview">Overview</h2>
+        <p class="case-lead">
+          PeterPlan is a <strong>course-planning platform</strong> for undergraduate students at KMUTT. It brings course details, real student reviews and a timetable simulator into one place, so students can choose courses that fit their interests and plan their semester before they register.
+        </p>
+
+        <div class="case-meta-box">
+          <div class="case-meta-item">
+            <h3 class="case-meta-label">My role</h3>
+            <p class="case-meta-value">Lead UX/UI Designer<br />Business Analyst</p>
+          </div>
+          <div class="case-meta-item">
+            <h3 class="case-meta-label">Timeline</h3>
+            <p class="case-meta-value"><span class="pp-mock">Month &ndash; Month, 2026</span></p>
+          </div>
+          <div class="case-meta-item">
+            <h3 class="case-meta-label">Team</h3>
+            <p class="case-meta-value">Group 4 &ldquo;KongKoi&rdquo;<br /><span class="pp-mock">Team member names</span></p>
+          </div>
+          <div class="case-meta-item">
+            <h3 class="case-meta-label">Context &amp; Tools</h3>
+            <p class="case-meta-value">Software Engineering course project<br /><span class="pp-mock">Figma, Canva, Google Forms</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problem Statement -->
+      <section class="case-section" aria-labelledby="sec-problem">
+        <h2 class="case-section-heading" id="sec-problem">Problem statement</h2>
+        <div class="case-two-col">
+          <div class="case-col-text">
+            <h3 class="case-subheading">Course registration today</h3>
+            <p class="case-body">
+              Course information is <strong>scattered</strong> across many sources, with no single place to look it up. Taking a course from another faculty or department means coordinating across offices. Students also <strong>lack what they need to decide</strong>: free elective details are often out of date, and there are no reviews from people who have actually taken the course.
+            </p>
+          </div>
+          <div class="case-col-media">
+            <div class="pp-target">
+              <p class="pp-target-label">Target users</p>
+              <p class="pp-target-value">Undergraduate students at KMUTT</p>
+              <p class="pp-target-note">About 17,000 students</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-subsection">
+          <h3 class="case-sub-title case-sub-title--center">Impact on students</h3>
+          <ul class="case-interview-grid">
+            <li class="case-interview-card">
+              <h4 class="case-interview-title">Wasted time</h4>
+              <p>Hours go into digging through scattered course information every semester.</p>
+            </li>
+            <li class="case-interview-card">
+              <h4 class="case-interview-title">Missed opportunities</h4>
+              <p>Students miss courses that match their skills and career goals.</p>
+            </li>
+            <li class="case-interview-card">
+              <h4 class="case-interview-title">Confusion</h4>
+              <p>Incomplete course information leads to wrong study plans and dropped courses.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Stakeholders -->
+      <section class="case-section" aria-labelledby="sec-stakeholders">
+        <h2 class="case-section-heading" id="sec-stakeholders">Stakeholders</h2>
+        <p class="case-body">As the BA, I mapped who uses, decides, funds, runs and regulates the system, then ranked them by power and interest.</p>
+        <div class="feature-compare pp-table-wrap">
+          <table class="feature-table pp-table">
+            <caption class="visually-hidden">PeterPlan stakeholders by role</caption>
+            <thead><tr><th scope="col">Type</th><th scope="col">Who</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">End user</th><td data-label="Who">KMUTT undergraduate students</td></tr>
+              <tr><th scope="row">Decision maker</th><td data-label="Who">Academic advisors, Computer Center</td></tr>
+              <tr><th scope="row">Sponsor</th><td data-label="Who">EDS, Registrar&rsquo;s Office</td></tr>
+              <tr><th scope="row">Operator / maintainer</th><td data-label="Who">Computer Center staff, EDS</td></tr>
+              <tr><th scope="row">Regulator</th><td data-label="Who">KMUTT information security policy</td></tr>
+              <tr><th scope="row">The team</th><td data-label="Who">Our team, KongKoi</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="case-subsection">
+          <h3 class="case-sub-title case-sub-title--center">Power &times; Interest</h3>
+          <!-- TODO: export the Power x Interest matrix from the Canva deck -->
+          <div class="case-illustration-placeholder">Power &times; Interest matrix image</div>
+        </div>
+      </section>
+
+      <!-- User Research -->
+      <section class="case-section" aria-labelledby="sec-research">
+        <h2 class="case-section-heading" id="sec-research">User Research</h2>
+
+        <!-- 01 Survey -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">01</span>
+            <h3 class="case-sub-title">Survey</h3>
+          </div>
+          <div class="interview-stats">
+            <div class="interview-stat">
+              <p class="interview-stat-num">144</p>
+              <p class="interview-stat-text">students answered our <strong>Google Forms</strong> survey.</p>
+            </div>
+            <div class="interview-stat">
+              <p class="interview-stat-num">5</p>
+              <p class="interview-stat-text">students joined <strong>in-depth interviews</strong>.</p>
+            </div>
+          </div>
+
+          <div class="pp-survey">
+            <div class="pp-survey-card">
+              <h4 class="pp-survey-title">Year of study</h4>
+              <ul class="pp-bars">
+                <li class="pp-bar" style="--v: 37.5"><span class="pp-bar-label">Year 2</span><span class="pp-bar-track"><span class="pp-bar-fill"></span></span><span class="pp-bar-value">37.5%</span></li>
+                <li class="pp-bar" style="--v: 29.9"><span class="pp-bar-label">Year 3</span><span class="pp-bar-track"><span class="pp-bar-fill"></span></span><span class="pp-bar-value">29.9%</span></li>
+                <li class="pp-bar" style="--v: 21.5"><span class="pp-bar-label">Year 1</span><span class="pp-bar-track"><span class="pp-bar-fill"></span></span><span class="pp-bar-value">21.5%</span></li>
+                <li class="pp-bar" style="--v: 9.7"><span class="pp-bar-label">Year 4</span><span class="pp-bar-track"><span class="pp-bar-fill"></span></span><span class="pp-bar-value">9.7%</span></li>
+                <li class="pp-bar" style="--v: 1.4"><span class="pp-bar-label">Graduated</span><span class="pp-bar-track"><span class="pp-bar-fill"></span></span><span class="pp-bar-value">1.4%</span></li>
+              </ul>
+            </div>
+            <div class="pp-survey-card">
+              <h4 class="pp-survey-title">Faculty</h4>
+              <ul class="pp-bars">
+                <li class="pp-bar" style="--v: 42.4"><span class="pp-bar-label">Engineering</span><span class="pp-bar-track"><span class="pp-bar-fill"></span></span><span class="pp-bar-value">42.4%</span></li>
+                <li class="pp-bar" style="--v: 41.7"><span class="pp-bar-label">Science</span><span class="pp-bar-track"><span class="pp-bar-fill"></span></span><span class="pp-bar-value">41.7%</span></li>
+                <li class="pp-bar" style="--v: 9"><span class="pp-bar-label">Industrial Education</span><span class="pp-bar-track"><span class="pp-bar-fill"></span></span><span class="pp-bar-value">9%</span></li>
+                <li class="pp-bar" style="--v: 3.5"><span class="pp-bar-label">Architecture</span><span class="pp-bar-track"><span class="pp-bar-fill"></span></span><span class="pp-bar-value">3.5%</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 Interviews -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">02</span>
+            <h3 class="case-sub-title">What students told us</h3>
+          </div>
+          <p class="case-body case-interview-intro">Key findings from 5 student interviews</p>
+          <ul class="case-interview-grid">
+            <li class="case-interview-card">
+              <h4 class="case-interview-title">Reviews come first</h4>
+              <p>Before every course, students look for reviews from seniors, ask in the KMUTT Community Facebook group, or search Google and university sites.</p>
+            </li>
+            <li class="case-interview-card">
+              <h4 class="case-interview-title">Free electives feel like too much work</h4>
+              <p>Taking a free elective from another department takes long and has complex conditions, so many students give up on it.</p>
+            </li>
+            <li class="case-interview-card">
+              <h4 class="case-interview-title">Comparing is manual</h4>
+              <p>Course details are spread out, so comparing two or more courses means researching each one separately and putting it together by hand.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Define & Research Synthesis -->
+      <section class="case-section" aria-labelledby="sec-define">
+        <h2 class="case-section-heading" id="sec-define">Define &amp; Research synthesis</h2>
+
+        <!-- 01 Personas -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">01</span>
+            <h3 class="case-sub-title">Persona 1: GEN/LNG elective</h3>
+          </div>
+          <div class="persona-card">
+            <div class="persona-profile">
+              <div class="persona-avatar-wrap">
+                <p class="persona-heading"><span class="persona-heading-name">Pan</span><span class="persona-heading-role">Third-year student</span></p>
+                <!-- TODO: persona illustration (720 x 955, like the Glaigan and KongKrai avatars) -->
+                <div class="case-illustration-placeholder pp-avatar-placeholder">Avatar</div>
+              </div>
+              <div class="persona-meta"><ul class="persona-tags"><li>Picky about electives</li><li>Reads reviews</li><li>Hates dropping courses</li></ul>
+              <dl class="persona-facts"><div class="persona-fact"><dt>Name</dt><dd>Pan</dd></div><div class="persona-fact"><dt>Age</dt><dd>20</dd></div><div class="persona-fact"><dt>Gender</dt><dd>Male</dd></div><div class="persona-fact"><dt>Study</dt><dd>Third-year university student</dd></div></dl></div>
+            </div>
+            <div class="persona-col">
+              <h4 class="persona-block-title">Needs and goals</h4>
+              <ul class="persona-list"><li>A list of open courses with details</li><li>Registration criteria for each course</li><li>A way to plan his timetable</li><li>Finish all credits in his curriculum without wrong picks or drops</li></ul>
+              <h4 class="persona-block-title">Motivation</h4>
+              <ul class="persona-list"><li>Feel sure he will graduate on time</li><li>Spend less time hunting for course info</li><li>Avoid courses that don&rsquo;t match what he wants</li><li>Study what he really wants to learn</li></ul>
+              <h4 class="persona-block-title">Pain points</h4>
+              <ul class="persona-list"><li>Information is scattered and out of date</li><li>No reviews for the courses he likes</li><li>Searching for open sections takes time</li><li>Finds out too late that a course isn&rsquo;t what he expected</li></ul>
+            </div>
+            <div class="persona-col">
+              <h4 class="persona-block-title">Where he looks</h4>
+              <ul class="persona-chips"><li>Facebook</li><li>LINE OpenChat</li><li>Seniors</li><li>Friends</li><li>University site</li></ul>
+              <h4 class="persona-block-title">Everyday activities</h4>
+              <ul class="persona-list"><li>Looks up courses on Facebook, LINE OpenChat and through seniors&rsquo; reviews</li><li>Lays his required courses next to GEN/LNG options to check for clashing sections</li><li>Registers, then attends the courses he picked</li></ul>
+              <blockquote class="persona-quote">
+                <p class="persona-quote-label">In his words</p>
+                <p class="persona-quote-text">&ldquo;I want to take GEN/LNG courses I&rsquo;m actually interested in, without wasting a semester on one that doesn&rsquo;t match what I expected.&rdquo;</p>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+        <div class="case-subsection">
+          <h3 class="case-sub-title case-sub-title--center">Persona 2: Out-of-department free elective</h3>
+          <div class="persona-card">
+            <div class="persona-profile">
+              <div class="persona-avatar-wrap">
+                <p class="persona-heading"><span class="persona-heading-name">Pete</span><span class="persona-heading-role">Third-year student</span></p>
+                <!-- TODO: persona illustration (720 x 955) -->
+                <div class="case-illustration-placeholder pp-avatar-placeholder">Avatar</div>
+              </div>
+              <div class="persona-meta"><ul class="persona-tags"><li>Curious</li><li>Cross-faculty</li><li>Tired of paperwork</li></ul>
+              <dl class="persona-facts"><div class="persona-fact"><dt>Name</dt><dd>Pete</dd></div><div class="persona-fact"><dt>Age</dt><dd>20</dd></div><div class="persona-fact"><dt>Gender</dt><dd>Male</dd></div><div class="persona-fact"><dt>Study</dt><dd>Third-year university student</dd></div></dl></div>
+            </div>
+            <div class="persona-col">
+              <h4 class="persona-block-title">Needs and goals</h4>
+              <ul class="persona-list"><li>A list of open courses with details</li><li>Registration criteria for each course</li><li>A way to plan his timetable</li><li>An easy way to request a course outside his department</li><li>Finish all credits without wrong picks or drops</li></ul>
+              <h4 class="persona-block-title">Motivation</h4>
+              <ul class="persona-list"><li>Feel sure he will graduate on time</li><li>Spend less time hunting for course info</li><li>Skip repeated paperwork</li><li>Study what he really wants to learn</li></ul>
+              <h4 class="persona-block-title">Pain points</h4>
+              <ul class="persona-list"><li>Reads curriculum documents from many faculties</li><li>Checks prerequisites on his own</li><li>No reviews for the courses he likes</li><li>Has to contact offices and request the course himself</li></ul>
+            </div>
+            <div class="persona-col">
+              <h4 class="persona-block-title">Where he looks</h4>
+              <ul class="persona-chips"><li>Curriculum documents</li><li>Department sites</li><li>Seniors</li><li>Lecturers</li><li>Department staff</li></ul>
+              <h4 class="persona-block-title">Everyday activities</h4>
+              <ul class="persona-list"><li>Reads course lists from other faculties</li><li>Checks prerequisites of courses he likes</li><li>Compares his required timetable with free electives</li><li>Follows up on his request until it is approved</li></ul>
+              <blockquote class="persona-quote">
+                <p class="persona-quote-label">In his words</p>
+                <p class="persona-quote-text">&ldquo;I want to take a free elective from another department without spending ages finding which courses I can take and waiting on the request.&rdquo;</p>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 User Journey Maps -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">02</span>
+            <h3 class="case-sub-title">User Journey Map 1: Choosing an elective</h3>
+          </div>
+          <div class="journey-scroll" tabindex="0" role="region" aria-label="User journey map: choosing an elective">
+            <table class="journey-table">
+              <caption class="visually-hidden">User journey map 1: choosing an elective that matches his interests</caption>
+              <thead><tr><td></td><th scope="col">1. Awareness</th><th scope="col">2. Consideration</th><th scope="col">3. Decision</th><th scope="col">4. Retention</th></tr></thead>
+              <tbody><tr><th scope="row">Goal</th><td>Find interesting courses for next term</td><td>Compare and see which course fits</td><td>Pick a course that fits and can be registered</td><td>Choose next term&rsquo;s courses more easily</td></tr><tr><th scope="row">Touchpoint</th><td>Facebook, LINE OpenChat, friends, university site</td><td>Course sites, reviews from friends, seniors, lecturers</td><td>Course sites, university registration system</td><td>Friends, LINE groups, university site, past courses</td></tr><tr><th scope="row">Feeling</th><td>Curious</td><td>Confused</td><td>Fairly confident</td><td>Inconvenienced</td></tr><tr><th scope="row">Question</th><td>&ldquo;What&rsquo;s interesting next term?&rdquo;</td><td>&ldquo;What does it cover? Is it hard?&rdquo;</td><td>&ldquo;Is this really what I want to learn?&rdquo;</td><td>&ldquo;Where do I look again next term?&rdquo;</td></tr><tr><th scope="row">Pain point</th><td>Course info is spread across channels</td><td>Many sites and friends to compare</td><td>Fear of a wrong fit or a clash</td><td>Searching again every term</td></tr><tr><th scope="row">Opportunity</th><td>All courses in one system</td><td>Filters, course details and real reviews</td><td>Summary of time, credits and reviews</td><td>Save courses and get suggestions</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="case-subsection">
+          <h3 class="case-sub-title case-sub-title--center">User Journey Map 2: Free elective outside the department</h3>
+          <div class="journey-scroll" tabindex="0" role="region" aria-label="User journey map: free elective outside the department">
+            <table class="journey-table">
+              <caption class="visually-hidden">User journey map 2: registering for a free elective from another department</caption>
+              <thead><tr><td></td><th scope="col">1. Awareness</th><th scope="col">2. Consideration</th><th scope="col">3. Decision</th><th scope="col">4. Retention</th></tr></thead>
+              <tbody><tr><th scope="row">Goal</th><td>Learn there is a course he likes in another department</td><td>Check if he can take it and how</td><td>Get the request approved</td><td>Remember the steps for next time</td></tr><tr><th scope="row">Touchpoint</th><td>Facebook, LINE OpenChat, friends, university site</td><td>University and department sites, lecturers, staff</td><td>Lecturers, staff, Registrar&rsquo;s Office, forms</td><td>Past experience, friends, student groups</td></tr><tr><th scope="row">Feeling</th><td>Interested</td><td>Unsure, worried</td><td>Overwhelmed</td><td>Not confident</td></tr><tr><th scope="row">Question</th><td>&ldquo;Can I study another department&rsquo;s course?&rdquo;</td><td>&ldquo;Who do I ask to take it?&rdquo;</td><td>&ldquo;Which documents do I need?&rdquo;</td><td>&ldquo;Who did I contact last time?&rdquo;</td></tr><tr><th scope="row">Pain point</th><td>Doesn&rsquo;t know which courses are open to him</td><td>Rules and steps are spread out</td><td>Many steps and documents</td><td>Has to ask everyone again</td></tr><tr><th scope="row">Opportunity</th><td>Searchable courses from every department</td><td>Show rules, contacts, steps and documents</td><td>A roadmap of what to prepare and where to go</td><td>Save what he used before</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Requirements -->
+      <section class="case-section" aria-labelledby="sec-requirements">
+        <h2 class="case-section-heading" id="sec-requirements">Requirements</h2>
+
+        <!-- 01 Traceability -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">01</span>
+            <h3 class="case-sub-title">From user needs to features</h3>
+          </div>
+          <p class="case-body">Every feature traces back to a need we heard in research.</p>
+          <div class="feature-compare pp-table-wrap">
+            <table class="feature-table pp-table">
+              <caption class="visually-hidden">Traceability from user needs to PeterPlan features</caption>
+              <thead><tr><th scope="col">Users need&hellip;</th><th scope="col" class="feature-col-new">Feature</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Trustworthy reviews of a course, in one place</th><td data-label="Feature">Course reviews &amp; ratings</td></tr>
+                <tr><th scope="row">One place to search all course information</th><td data-label="Feature">Course search &amp; information hub</td></tr>
+                <tr><th scope="row">To plan their own timetable and try courses in it</th><td data-label="Feature">Timetable simulator</td></tr>
+                <tr><th scope="row">Details of the courses they are interested in</th><td data-label="Feature">Course details &amp; instructor info</td></tr>
+                <tr><th scope="row">To see their whole curriculum and total credits</th><td data-label="Feature">Curriculum plan by program structure</td></tr>
+                <tr><th scope="row">Steps, contacts and forms for out-of-department courses</th><td data-label="Feature">Out-of-department registration hub</td></tr>
+                <tr><th scope="row">Help finding what to take next</th><td data-label="Feature">Course recommendations (Ask AI)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 02 Non-functional -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">02</span>
+            <h3 class="case-sub-title">Non-functional requirements</h3>
+          </div>
+          <ul class="pp-nfr-grid">
+            <li class="pp-nfr-card">
+              <p class="pp-nfr-num">&lt; 2s</p>
+              <h4 class="pp-nfr-title">Performance</h4>
+              <p>Search and filter results within 2 seconds; study plans and reviews load within 3 seconds on 4G.</p>
+            </li>
+            <li class="pp-nfr-card">
+              <p class="pp-nfr-num">0 manuals</p>
+              <h4 class="pp-nfr-title">Usability</h4>
+              <p>Responsive on mobile, tablet and desktop, with plain course types so new users need no guide.</p>
+            </li>
+            <li class="pp-nfr-card">
+              <p class="pp-nfr-num">99%</p>
+              <h4 class="pp-nfr-title">Reliability</h4>
+              <p>At least 99% uptime a month, and 5,100 users at once (30% of about 17,000 students).</p>
+            </li>
+            <li class="pp-nfr-card">
+              <p class="pp-nfr-num">PDPA</p>
+              <h4 class="pp-nfr-title">Security</h4>
+              <p>HTTPS for all traffic, and reviewer identity kept apart from review content under Thailand&rsquo;s PDPA.</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 03 Constraints -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">03</span>
+            <h3 class="case-sub-title">Constraints</h3>
+          </div>
+          <ol class="pp-constraints">
+            <li>Collect and show personal data only as Thailand&rsquo;s PDPA allows.</li>
+            <li>Reviews come from students, so the system can&rsquo;t guarantee they are accurate.</li>
+            <li>Users sign in only through the university&rsquo;s SSO.</li>
+            <li>PeterPlan informs, simulates and helps plan. Real registration still happens in the university&rsquo;s own system.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- System Design -->
+      <section class="case-section" aria-labelledby="sec-system">
+        <h2 class="case-section-heading" id="sec-system">System design</h2>
+
+        <!-- 01 Context & Use case -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">01</span>
+            <h3 class="case-sub-title">Context &amp; Use case diagrams</h3>
+          </div>
+          <p class="case-body">PeterPlan sits between <strong>students</strong> and three university systems: <strong>KMUTT SSO</strong> for sign-in, the <strong>Registrar&rsquo;s Office</strong> and <strong>EDS</strong> for course, curriculum and timetable data.</p>
+          <div class="pp-figure-pair">
+            <!-- TODO: export Context Diagram and Use Case Diagram from the Canva deck -->
+            <div class="case-illustration-placeholder">Context Diagram</div>
+            <div class="case-illustration-placeholder">Use Case Diagram</div>
+          </div>
+        </div>
+
+        <!-- 02 Use case: Simulate class schedule -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">02</span>
+            <h3 class="case-sub-title">Use case: Simulate class schedule</h3>
+          </div>
+          <div class="pp-usecase">
+            <ol class="pp-steps">
+              <li>Student opens the timetable simulator.</li>
+              <li>The system loads required courses from the student&rsquo;s curriculum automatically.</li>
+              <li>Student searches for electives or free electives.</li>
+              <li>Student adds courses to the simulated timetable.</li>
+              <li>The system checks days and times for clashes.</li>
+              <li>The system shows the finished simulated timetable.</li>
+            </ol>
+            <div class="pp-usecase-side">
+              <div class="pp-usecase-note">
+                <h4 class="pp-usecase-note-title">If classes or exams clash</h4>
+                <p>The system warns the student and suggests another section.</p>
+              </div>
+              <div class="pp-usecase-note">
+                <h4 class="pp-usecase-note-title">If a course isn&rsquo;t found</h4>
+                <p>The system says it can&rsquo;t find it, or that it isn&rsquo;t open this term.</p>
+              </div>
+              <div class="pp-usecase-note">
+                <h4 class="pp-usecase-note-title">After</h4>
+                <p>The simulation never changes the student&rsquo;s real registration.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 Sequence diagrams -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">03</span>
+            <h3 class="case-sub-title">Sequence diagrams</h3>
+          </div>
+          <div class="pp-figure-pair">
+            <!-- TODO: export both sequence diagrams from the Canva deck -->
+            <div class="case-illustration-placeholder">Sequence: View curriculum &amp; total credits</div>
+            <div class="case-illustration-placeholder">Sequence: Search courses &amp; view details</div>
+          </div>
+        </div>
+
+        <!-- 04 Architecture -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">04</span>
+            <h3 class="case-sub-title">System architecture</h3>
+          </div>
+          <div class="case-feature-grid pp-arch-grid">
+            <div class="case-feature-card">
+              <h4 class="case-feature-title">Front-end</h4>
+              <p class="case-body">One web app with mobile and desktop UI. Students search, review and plan; admins post announcements and moderate reviews.</p>
+            </div>
+            <div class="case-feature-card">
+              <h4 class="case-feature-title">Back-end &amp; data</h4>
+              <p class="case-body">Services handle sign-in, roles and requests. PostgreSQL with pgvector stores users, courses, timetables, reviews, plans and announcements.</p>
+            </div>
+          </div>
+          <ul class="persona-chips pp-stack" aria-label="Technology stack">
+            <li>KMUTT SSO</li><li>PostgreSQL + pgvector</li><li>Thai text search</li><li>Embedding model</li><li>AWS CloudFront</li><li>S3</li><li>EC2</li><li>Load balancer</li><li>Docker</li><li>k3s</li><li>Redis</li><li>Prometheus</li><li>Grafana</li><li>Terraform</li>
+          </ul>
+          <!-- TODO: export the System Architecture diagram from the Canva deck -->
+          <div class="case-illustration-placeholder">System Architecture diagram</div>
+        </div>
+      </section>
+
+      <!-- User Flow -->
+      <section class="case-section" aria-labelledby="sec-flow">
+        <h2 class="case-section-heading" id="sec-flow">User Flow</h2>
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">01</span>
+            <h3 class="case-sub-title">Write a review</h3>
+          </div>
+          <p class="case-body">Tap Review on a course &rarr; write the review &rarr; confirm the post (or cancel) &rarr; the review appears on the course.</p>
+          <!-- TODO: export the Reviews Flow from the Canva deck -->
+          <div class="case-illustration-placeholder">Reviews Flow image</div>
+        </div>
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">02</span>
+            <h3 class="case-sub-title">Simulate a class schedule</h3>
+          </div>
+          <p class="case-body">Open the planner tab &rarr; add a course &rarr; see overlapping classes &rarr; pick a section &rarr; see the simulated timetable.</p>
+          <!-- TODO: export the Simulate Class Schedule Flow from the Canva deck -->
+          <div class="case-illustration-placeholder">Simulate Class Schedule Flow image</div>
+        </div>
+      </section>
+
+      <!-- UI Design (mock) -->
+      <section class="case-section" aria-labelledby="sec-design">
+        <h2 class="case-section-heading" id="sec-design">UI Design</h2>
+        <!-- TODO: UI screens for desktop and mobile (Figma export or the Web UI pages in the Canva deck) -->
+        <div class="pp-figure-pair">
+          <div class="case-illustration-placeholder">UI: Desktop</div>
+          <div class="case-illustration-placeholder">UI: Mobile</div>
+        </div>
+      </section>
+
+      <!-- What I learned
+           DRAFT written from the Canva document. Confirm or rewrite after the interview with First. -->
+      <section class="case-section reflect-section" aria-labelledby="sec-learned">
+        <h2 class="case-section-heading" id="sec-learned">What I learned</h2>
+        <ol class="reflect-grid">
+          <li class="reflect-card">
+            <span class="reflect-num">01</span>
+            <h3 class="reflect-title">Every feature should trace back to a need</h3>
+            <p class="reflect-text">Mapping each user need to a feature kept our scope honest and made it easy to say why a feature exists.</p>
+          </li>
+          <li class="reflect-card">
+            <span class="reflect-num">02</span>
+            <h3 class="reflect-title">Surveys show how many, interviews show why</h3>
+            <p class="reflect-text">144 answers showed the problem was common; 5 interviews explained why free electives feel like too much work.</p>
+          </li>
+          <li class="reflect-card">
+            <span class="reflect-num">03</span>
+            <h3 class="reflect-title">A BA writes for builders, not just users</h3>
+            <p class="reflect-text">Use cases and clear flows let the developers build without guessing what each screen should do.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- What I'd do next
+           DRAFT written from the Canva document. Confirm or rewrite after the interview with First. -->
+      <section class="case-section reflect-section reflect-section--next" aria-labelledby="sec-next">
+        <h2 class="case-section-heading" id="sec-next">What I&rsquo;d do next</h2>
+        <ol class="reflect-grid">
+          <li class="reflect-card">
+            <span class="reflect-num">01</span>
+            <h3 class="reflect-title">Test the timetable simulator with students</h3>
+            <p class="reflect-text">Watch real students plan a term to find where the flow slows them down.</p>
+          </li>
+          <li class="reflect-card">
+            <span class="reflect-num">02</span>
+            <h3 class="reflect-title">Design trust into reviews</h3>
+            <p class="reflect-text">Work out moderation and anonymity rules so students trust what they read.</p>
+          </li>
+          <li class="reflect-card">
+            <span class="reflect-num">03</span>
+            <h3 class="reflect-title">Talk to the Registrar and EDS early</h3>
+            <p class="reflect-text">The whole system depends on their course data, so access should be agreed first.</p>
+          </li>
+        </ol>
+      </section>
+    </article>
+  </main>
+
+
+  <script src="js/main.js"></script>
+</body>
+</html>
