@@ -4312,3 +4312,57 @@ article.project-card {
     font-size: 0.85rem;
   }
 }
+
+/* Contact as its own "Get in touch" strip, so it doesn't read as more tags (option C) */
+.profile-contact {
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1.5px dashed rgba(31, 78, 121, 0.25);
+}
+
+.profile-contact-title {
+  margin: 0 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--profile-navy, #1f4e79);
+}
+
+.contact-btn {
+  border-radius: 12px;
+  padding: 9px 14px 9px 13px;
+  box-shadow: 0 4px 0 rgba(31, 78, 121, 0.25);
+}
+
+.contact-btn:hover {
+  box-shadow: 0 6px 0 rgba(31, 78, 121, 0.25);
+}
+
+.contact-btn--resume {
+  box-shadow: 0 4px 0 #143553;
+}
+
+.contact-btn--resume:hover {
+  box-shadow: 0 6px 0 #143553;
+}
+
+.contact-arrow {
+  opacity: 0.8;
+  transition: transform 0.25s var(--soft-pop, ease);
+}
+
+.contact-btn:hover .contact-arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 480px) {
+  .profile-contact-title {
+    flex-basis: 100%;
+  }
+
+  .contact-btn {
+    padding: 8px 12px 8px 11px;
+  }
+}
