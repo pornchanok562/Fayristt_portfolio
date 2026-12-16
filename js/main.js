@@ -358,6 +358,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ".profile-block",
       ".todo-card",
       ".code-card",
+      ".reflect-card",
     ].join(",");
 
     const candidates = Array.from(document.querySelectorAll(selector));
