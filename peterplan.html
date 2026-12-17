@@ -453,8 +453,16 @@
               <div class="pp-ctx-entity pp-ctx-b2">KMUTT SSO</div>
             </div>
           </figure>
-          <!-- TODO: export the Use Case Diagram from the Canva deck -->
-          <div class="case-illustration-placeholder pp-usecase-img">Use Case Diagram</div>
+          <figure class="case-figure pp-usecase-img">
+            <img
+              src="information/Peterpan/UseCaseDiagram.png"
+              alt="PeterPlan use case diagram: students search courses, view details and reviews, write reviews, simulate a class schedule, view curriculum and credits, find request forms and ask AI for course planning; the Registrar, EDS and University SSO provide schedules, curriculum data and sign-in"
+              class="case-img"
+              loading="lazy"
+              width="1920"
+              height="1080"
+            />
+          </figure>
         </div>
 
         <!-- 02 Use case: Simulate class schedule -->
@@ -507,14 +515,13 @@
                 </div>
                 <div class="pp-arch-card pp-arch-actor">
                   <h4>Admin</h4>
-                  <p>Manages announcements and checks reviews</p>
+                  <p>Posts news and announcements, and manages reviews</p>
                 </div>
                 <div class="pp-arch-card pp-arch-source">
                   <h4>University data</h4>
                   <p>KMUTT course, curriculum and timetable data, fed into the database</p>
                 </div>
               </div>
-              <div class="pp-arch-links" aria-hidden="true"><span>&harr;</span><span>&harr;</span><span>&rarr;</span></div>
               <div class="pp-arch-core">
                 <p class="pp-arch-label pp-arch-label--accent">Internal system</p>
                 <div class="pp-arch-core-grid">
@@ -523,7 +530,7 @@
                     <p class="pp-arch-sub">Front-end</p>
                     <ul>
                       <li><strong>Students:</strong> search courses, write reviews, plan a timetable</li>
-                      <li><strong>Admins:</strong> post or remove announcements, check and manage posts</li>
+                      <li><strong>Admins:</strong> post news and landing-page announcements, manage reviews</li>
                     </ul>
                   </div>
                   <div class="pp-arch-join"><span aria-hidden="true">&harr;</span>Request<br>Response</div>
@@ -544,7 +551,6 @@
                   </div>
                 </div>
               </div>
-              <div class="pp-arch-links" aria-hidden="true"><span>&harr;</span><span>&harr;</span><span>&harr;</span><span>&larr;</span></div>
               <div class="pp-arch-col">
                 <p class="pp-arch-label">Infrastructure</p>
                 <div class="pp-arch-card pp-arch-infra">
@@ -593,7 +599,7 @@
             <span class="case-step-num">01</span>
             <h3 class="case-sub-title">The whole system at a glance</h3>
           </div>
-          <p class="case-body">Students and admins both sign in with KMUTT SSO, then each lands on their own set of tasks. The two flows below go deeper into the tasks students use most.</p>
+          <p class="case-body">Students and admins both sign in with KMUTT SSO, then each lands on their own set of tasks. The flow below goes deeper into one student task, writing a review.</p>
           <figure class="pp-map" aria-labelledby="pp-map-cap">
             <figcaption id="pp-map-cap" class="pp-diagram-cap">Task overview</figcaption>
             <div class="pp-map-role">
@@ -603,10 +609,10 @@
               <ul class="pp-map-tasks">
                 <li>Search courses &amp; view details</li>
                 <li class="pp-map-task--deep">Read &amp; write reviews <span>Flow 02</span></li>
-                <li class="pp-map-task--deep">Simulate a class schedule <span>Flow 03</span></li>
+                <li>Simulate a class schedule</li>
                 <li>See curriculum &amp; total credits</li>
                 <li>Out-of-department registration info</li>
-                <li>Ask AI for course recommendations</li>
+                <li>Get course recommendations</li>
               </ul>
             </div>
             <div class="pp-map-role">
@@ -614,8 +620,9 @@
               <div class="pp-map-start">Sign in with KMUTT SSO</div>
               <span class="pp-map-arrow" aria-hidden="true">&rarr;</span>
               <ul class="pp-map-tasks">
-                <li>Post or remove announcements</li>
-                <li>Check and manage reviews &amp; posts</li>
+                <li><strong>Post news</strong>, which shows up in students&rsquo; notifications</li>
+                <li><strong>Post a landing-page announcement</strong>, which shows on the landing page</li>
+                <li><strong>Manage reviews</strong></li>
               </ul>
             </div>
           </figure>
@@ -626,17 +633,16 @@
             <h3 class="case-sub-title">Write a review</h3>
           </div>
           <p class="case-body">Tap Review on a course &rarr; write the review &rarr; confirm the post (or cancel) &rarr; the review appears on the course.</p>
-          <!-- TODO: export the Reviews Flow from the Canva deck -->
-          <div class="case-illustration-placeholder">Reviews Flow image</div>
-        </div>
-        <div class="case-subsection">
-          <div class="case-sub-title-row">
-            <span class="case-step-num">03</span>
-            <h3 class="case-sub-title">Simulate a class schedule</h3>
-          </div>
-          <p class="case-body">Open the planner tab &rarr; add a course &rarr; see overlapping classes &rarr; pick a section &rarr; see the simulated timetable.</p>
-          <!-- TODO: export the Simulate Class Schedule Flow from the Canva deck -->
-          <div class="case-illustration-placeholder">Simulate Class Schedule Flow image</div>
+          <figure class="case-figure">
+            <img
+              src="information/Peterpan/UserFlow.png"
+              alt="Write a review user flow: press the review button on a course, write the review, decide whether to post, confirm or cancel the post, then the review appears on the course"
+              class="case-img"
+              loading="lazy"
+              width="1920"
+              height="1080"
+            />
+          </figure>
         </div>
       </section>
 

@@ -4993,8 +4993,9 @@ article.project-card {
 
 .pp-arch-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) 28px minmax(0, 2fr) 28px minmax(0, 1.2fr);
-  gap: 10px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr) minmax(0, 1.2fr);
+  column-gap: 40px;
+  row-gap: 14px;
   align-items: stretch;
 }
 
@@ -5055,14 +5056,44 @@ article.project-card {
   border-style: dashed;
 }
 
-.pp-arch-links {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  align-items: center;
-  font-size: 1.3rem;
+/* Each side card carries its own arrow, so arrows always line up with their card */
+.pp-arch-actor,
+.pp-arch-source,
+.pp-arch-infra {
+  position: relative;
+}
+
+.pp-arch-actor::after,
+.pp-arch-source::after,
+.pp-arch-infra::before {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 1.2rem;
   font-weight: 700;
+  line-height: 1;
   color: var(--accent);
+}
+
+.pp-arch-actor::after {
+  content: "\2194";
+  left: 100%;
+}
+
+.pp-arch-source::after {
+  content: "\2192";
+  left: 100%;
+}
+
+.pp-arch-infra::before {
+  content: "\2194";
+  right: 100%;
+}
+
+.pp-arch-infra:last-child::before {
+  content: "\2190";
 }
 
 .pp-arch-core {
@@ -5115,7 +5146,9 @@ article.project-card {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pp-arch-links {
+  .pp-arch-actor::after,
+  .pp-arch-source::after,
+  .pp-arch-infra::before {
     display: none;
   }
 
