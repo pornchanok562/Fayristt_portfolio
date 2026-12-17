@@ -160,7 +160,7 @@
       <!-- Stakeholders -->
       <section class="case-section" aria-labelledby="sec-stakeholders">
         <h2 class="case-section-heading" id="sec-stakeholders">Stakeholders</h2>
-        <p class="case-body">As the BA, I mapped who uses, decides, funds, runs and regulates the system, then ranked them by power and interest.</p>
+        <p class="case-body">As the BA, I mapped who uses, decides, funds, runs and regulates the system.</p>
         <div class="feature-compare pp-table-wrap">
           <table class="feature-table pp-table">
             <caption class="visually-hidden">PeterPlan stakeholders by role</caption>
@@ -174,11 +174,6 @@
               <tr><th scope="row">The team</th><td data-label="Who">Our team, KongKoi</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="case-subsection">
-          <h3 class="case-sub-title case-sub-title--center">Power &times; Interest</h3>
-          <!-- TODO: export the Power x Interest matrix from the Canva deck -->
-          <div class="case-illustration-placeholder">Power &times; Interest matrix image</div>
         </div>
       </section>
 
@@ -433,11 +428,33 @@
             <h3 class="case-sub-title">Context &amp; Use case diagrams</h3>
           </div>
           <p class="case-body">PeterPlan sits between <strong>students</strong> and three university systems: <strong>KMUTT SSO</strong> for sign-in, the <strong>Registrar&rsquo;s Office</strong> and <strong>EDS</strong> for course, curriculum and timetable data.</p>
-          <div class="pp-figure-pair">
-            <!-- TODO: export Context Diagram and Use Case Diagram from the Canva deck -->
-            <div class="case-illustration-placeholder">Context Diagram</div>
-            <div class="case-illustration-placeholder">Use Case Diagram</div>
-          </div>
+          <figure class="pp-ctx" aria-labelledby="pp-ctx-cap">
+            <figcaption id="pp-ctx-cap" class="pp-diagram-cap">Context diagram</figcaption>
+            <div class="pp-ctx-grid">
+              <div class="pp-ctx-entity pp-ctx-a1">Student</div>
+              <ul class="pp-ctx-lane pp-ctx-l1">
+                <li class="pp-ctx-flow pp-ctx-flow--left"><span class="pp-ctx-dir">PeterPlan &rarr; Student</span><span class="pp-ctx-text">Course info &amp; reviews</span><span class="pp-ctx-line" aria-hidden="true"></span></li>
+                <li class="pp-ctx-flow pp-ctx-flow--right"><span class="pp-ctx-dir">Student &rarr; PeterPlan</span><span class="pp-ctx-line" aria-hidden="true"></span><span class="pp-ctx-text">Course &amp; review search</span></li>
+              </ul>
+              <div class="pp-ctx-entity pp-ctx-a2">Registrar&rsquo;s Office, KMUTT</div>
+              <ul class="pp-ctx-lane pp-ctx-l2">
+                <li class="pp-ctx-flow pp-ctx-flow--right"><span class="pp-ctx-dir">Registrar&rsquo;s Office &rarr; PeterPlan</span><span class="pp-ctx-text">Timetables &amp; instructors</span><span class="pp-ctx-line" aria-hidden="true"></span></li>
+              </ul>
+              <div class="pp-ctx-system"><strong>PeterPlan</strong><span>Course planner system</span></div>
+              <ul class="pp-ctx-lane pp-ctx-l3">
+                <li class="pp-ctx-flow pp-ctx-flow--right"><span class="pp-ctx-dir">PeterPlan &rarr; EDS</span><span class="pp-ctx-text">All course data</span><span class="pp-ctx-line" aria-hidden="true"></span></li>
+                <li class="pp-ctx-flow pp-ctx-flow--left"><span class="pp-ctx-dir">EDS &rarr; PeterPlan</span><span class="pp-ctx-line" aria-hidden="true"></span><span class="pp-ctx-text">Course &amp; curriculum data</span></li>
+              </ul>
+              <div class="pp-ctx-entity pp-ctx-b1">EDS Department</div>
+              <ul class="pp-ctx-lane pp-ctx-l4">
+                <li class="pp-ctx-flow pp-ctx-flow--right"><span class="pp-ctx-dir">PeterPlan &rarr; KMUTT SSO</span><span class="pp-ctx-text">Sign-in request</span><span class="pp-ctx-line" aria-hidden="true"></span></li>
+                <li class="pp-ctx-flow pp-ctx-flow--left"><span class="pp-ctx-dir">KMUTT SSO &rarr; PeterPlan</span><span class="pp-ctx-line" aria-hidden="true"></span><span class="pp-ctx-text">Sign-in result</span></li>
+              </ul>
+              <div class="pp-ctx-entity pp-ctx-b2">KMUTT SSO</div>
+            </div>
+          </figure>
+          <!-- TODO: export the Use Case Diagram from the Canva deck -->
+          <div class="case-illustration-placeholder pp-usecase-img">Use Case Diagram</div>
         </div>
 
         <!-- 02 Use case: Simulate class schedule -->
@@ -472,40 +489,99 @@
           </div>
         </div>
 
-        <!-- 03 Sequence diagrams -->
+        <!-- 03 Architecture -->
         <div class="case-subsection">
           <div class="case-sub-title-row">
             <span class="case-step-num">03</span>
-            <h3 class="case-sub-title">Sequence diagrams</h3>
-          </div>
-          <div class="pp-figure-pair">
-            <!-- TODO: export both sequence diagrams from the Canva deck -->
-            <div class="case-illustration-placeholder">Sequence: View curriculum &amp; total credits</div>
-            <div class="case-illustration-placeholder">Sequence: Search courses &amp; view details</div>
-          </div>
-        </div>
-
-        <!-- 04 Architecture -->
-        <div class="case-subsection">
-          <div class="case-sub-title-row">
-            <span class="case-step-num">04</span>
             <h3 class="case-sub-title">System architecture</h3>
           </div>
-          <div class="case-feature-grid pp-arch-grid">
-            <div class="case-feature-card">
-              <h4 class="case-feature-title">Front-end</h4>
-              <p class="case-body">One web app with mobile and desktop UI. Students search, review and plan; admins post announcements and moderate reviews.</p>
+          <p class="case-body">One web app serves both students and admins. Back-end services sit on AWS and are run with containers, and every sign-in goes through KMUTT SSO.</p>
+          <figure class="pp-arch" aria-labelledby="pp-arch-cap">
+            <figcaption id="pp-arch-cap" class="pp-diagram-cap">System architecture</figcaption>
+            <div class="pp-arch-grid">
+              <div class="pp-arch-col">
+                <p class="pp-arch-label">Users</p>
+                <div class="pp-arch-card pp-arch-actor">
+                  <h4>Student</h4>
+                  <p>Searches courses and plans their studies</p>
+                </div>
+                <div class="pp-arch-card pp-arch-actor">
+                  <h4>Admin</h4>
+                  <p>Manages announcements and checks reviews</p>
+                </div>
+                <div class="pp-arch-card pp-arch-source">
+                  <h4>University data</h4>
+                  <p>KMUTT course, curriculum and timetable data, fed into the database</p>
+                </div>
+              </div>
+              <div class="pp-arch-links" aria-hidden="true"><span>&harr;</span><span>&harr;</span><span>&rarr;</span></div>
+              <div class="pp-arch-core">
+                <p class="pp-arch-label pp-arch-label--accent">Internal system</p>
+                <div class="pp-arch-core-grid">
+                  <div class="pp-arch-card pp-arch-fe">
+                    <h4>Web app</h4>
+                    <p class="pp-arch-sub">Front-end</p>
+                    <ul>
+                      <li><strong>Students:</strong> search courses, write reviews, plan a timetable</li>
+                      <li><strong>Admins:</strong> post or remove announcements, check and manage posts</li>
+                    </ul>
+                  </div>
+                  <div class="pp-arch-join"><span aria-hidden="true">&harr;</span>Request<br>Response</div>
+                  <div class="pp-arch-card pp-arch-be">
+                    <h4>Services</h4>
+                    <p class="pp-arch-sub">Back-end</p>
+                    <ul>
+                      <li>Handles sign-in and user permissions</li>
+                      <li>Processes each request and sends a response</li>
+                      <li>Connects to the database</li>
+                    </ul>
+                  </div>
+                  <div class="pp-arch-join pp-arch-join--down"><span aria-hidden="true">&#8597;</span>Read / Write</div>
+                  <div class="pp-arch-card pp-arch-db">
+                    <h4>Database</h4>
+                    <p class="pp-arch-sub">PostgreSQL + pgvector</p>
+                    <p>Stores users, courses, timetables, reviews, study plans and announcements</p>
+                  </div>
+                </div>
+              </div>
+              <div class="pp-arch-links" aria-hidden="true"><span>&harr;</span><span>&harr;</span><span>&harr;</span><span>&larr;</span></div>
+              <div class="pp-arch-col">
+                <p class="pp-arch-label">Infrastructure</p>
+                <div class="pp-arch-card pp-arch-infra">
+                  <h4>Tools</h4>
+                  <ul>
+                    <li><strong>Docker:</strong> builds the environment</li>
+                    <li><strong>k3s (Kubernetes):</strong> runs and manages containers</li>
+                    <li><strong>Redis:</strong> caches data to lighten the database</li>
+                    <li><strong>Prometheus:</strong> collects metrics</li>
+                    <li><strong>Grafana:</strong> shows performance dashboards</li>
+                    <li><strong>Terraform:</strong> builds infrastructure from code</li>
+                  </ul>
+                </div>
+                <div class="pp-arch-card pp-arch-infra">
+                  <h4>Shared services</h4>
+                  <ul>
+                    <li>Embedding model</li>
+                    <li>Thai text search</li>
+                    <li>Scheduler</li>
+                  </ul>
+                </div>
+                <div class="pp-arch-card pp-arch-infra">
+                  <h4>AWS services</h4>
+                  <ul>
+                    <li><strong>CloudFront:</strong> delivers and caches files</li>
+                    <li><strong>S3:</strong> object storage for files</li>
+                    <li><strong>NLB:</strong> load balancer that spreads traffic</li>
+                    <li><strong>EC2:</strong> virtual servers that run the system</li>
+                  </ul>
+                </div>
+                <div class="pp-arch-card pp-arch-infra">
+                  <h4>Authentication</h4>
+                  <ul><li>KMUTT SSO</li></ul>
+                </div>
+              </div>
             </div>
-            <div class="case-feature-card">
-              <h4 class="case-feature-title">Back-end &amp; data</h4>
-              <p class="case-body">Services handle sign-in, roles and requests. PostgreSQL with pgvector stores users, courses, timetables, reviews, plans and announcements.</p>
-            </div>
-          </div>
-          <ul class="persona-chips pp-stack" aria-label="Technology stack">
-            <li>KMUTT SSO</li><li>PostgreSQL + pgvector</li><li>Thai text search</li><li>Embedding model</li><li>AWS CloudFront</li><li>S3</li><li>EC2</li><li>Load balancer</li><li>Docker</li><li>k3s</li><li>Redis</li><li>Prometheus</li><li>Grafana</li><li>Terraform</li>
-          </ul>
-          <!-- TODO: export the System Architecture diagram from the Canva deck -->
-          <div class="case-illustration-placeholder">System Architecture diagram</div>
+          </figure>
         </div>
       </section>
 
@@ -515,6 +591,38 @@
         <div class="case-subsection">
           <div class="case-sub-title-row">
             <span class="case-step-num">01</span>
+            <h3 class="case-sub-title">The whole system at a glance</h3>
+          </div>
+          <p class="case-body">Students and admins both sign in with KMUTT SSO, then each lands on their own set of tasks. The two flows below go deeper into the tasks students use most.</p>
+          <figure class="pp-map" aria-labelledby="pp-map-cap">
+            <figcaption id="pp-map-cap" class="pp-diagram-cap">Task overview</figcaption>
+            <div class="pp-map-role">
+              <p class="pp-map-who">Student</p>
+              <div class="pp-map-start">Sign in with KMUTT SSO</div>
+              <span class="pp-map-arrow" aria-hidden="true">&rarr;</span>
+              <ul class="pp-map-tasks">
+                <li>Search courses &amp; view details</li>
+                <li class="pp-map-task--deep">Read &amp; write reviews <span>Flow 02</span></li>
+                <li class="pp-map-task--deep">Simulate a class schedule <span>Flow 03</span></li>
+                <li>See curriculum &amp; total credits</li>
+                <li>Out-of-department registration info</li>
+                <li>Ask AI for course recommendations</li>
+              </ul>
+            </div>
+            <div class="pp-map-role">
+              <p class="pp-map-who">Admin</p>
+              <div class="pp-map-start">Sign in with KMUTT SSO</div>
+              <span class="pp-map-arrow" aria-hidden="true">&rarr;</span>
+              <ul class="pp-map-tasks">
+                <li>Post or remove announcements</li>
+                <li>Check and manage reviews &amp; posts</li>
+              </ul>
+            </div>
+          </figure>
+        </div>
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">02</span>
             <h3 class="case-sub-title">Write a review</h3>
           </div>
           <p class="case-body">Tap Review on a course &rarr; write the review &rarr; confirm the post (or cancel) &rarr; the review appears on the course.</p>
@@ -523,7 +631,7 @@
         </div>
         <div class="case-subsection">
           <div class="case-sub-title-row">
-            <span class="case-step-num">02</span>
+            <span class="case-step-num">03</span>
             <h3 class="case-sub-title">Simulate a class schedule</h3>
           </div>
           <p class="case-body">Open the planner tab &rarr; add a course &rarr; see overlapping classes &rarr; pick a section &rarr; see the simulated timetable.</p>
@@ -570,9 +678,6 @@
         <ol class="pp-find-list">
           <li class="pp-find"><h4 class="pp-find-title">Color sent the wrong signal</h4><p>Required-course tags looked less &ldquo;required&rdquo; than electives, their red clashed with other red states, and time clashes and notifications didn&rsquo;t stand out clearly.</p></li>
           <li class="pp-find"><h4 class="pp-find-title">Users lost their place</h4><p>The menu didn&rsquo;t show which page was active, saved sections weren&rsquo;t clear, and some testers needed time to understand what to do first.</p></li>
-          <li class="pp-find"><h4 class="pp-find-title">AI picks needed a reason</h4><p>The #1 recommendation had fewer reviews than #2, ranks were styled differently, and words like &ldquo;the most&rdquo; in filters felt off.</p></li>
-          <li class="pp-find"><h4 class="pp-find-title">Small inconsistencies added up</h4><p>Mixed fonts, leftover placeholder text, a &ldquo;More&rdquo; menu holding only Delete, and a forgot-password button despite SSO login.</p></li>
-          <li class="pp-find"><h4 class="pp-find-title">Some screens felt crowded</h4><p>Completed courses were packed tightly, the + button was easy to miss (testers wanted to tap empty timetable slots), and some tab labels ran long.</p></li>
         </ol>
 
         <h4 class="case-sub-title pp-ut-heading">Before &amp; After</h4>
