@@ -851,6 +851,14 @@
   color: #374151;
 }
 
+/* Key phrases in a description, so a quick skim still gets the point */
+.mw-modal-desc strong {
+  font-weight: 600;
+  color: var(--mw-plum);
+  background: linear-gradient(transparent 58%, var(--mw-pink-soft) 58%);
+  padding: 0 1px;
+}
+
 .mw-modal-hint {
   margin: auto 0 0;
   padding-top: 24px;
