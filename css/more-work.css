@@ -544,8 +544,11 @@
   animation: mw-fade 0.25s ease;
 }
 
+/* Dark and blurred enough that the page's navbar never shows through */
 .mw-modal::backdrop {
-  background: rgba(17, 24, 39, 0.8);
+  background: rgba(17, 24, 39, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 @keyframes mw-fade {
@@ -904,7 +907,13 @@ body.mw-locked {
   /* On a phone the pop up is the same white card as on desktop,
      floating on the dimmed page, and the whole card scrolls */
   .mw-modal {
-    padding: 70px 12px 12px;
+    --mw-top: 70px;
+    padding: var(--mw-top) 12px 12px;
+  }
+
+  /* Only one work on this shelf: no work buttons up top, so start higher */
+  .mw-modal.is-single {
+    --mw-top: 16px;
   }
 
   /* Counter in the middle, work buttons on either side of it */
@@ -920,7 +929,7 @@ body.mw-locked {
   /* Close sits inside the card, top right */
   .mw-modal-close {
     position: absolute;
-    top: 68px;
+    top: calc(var(--mw-top) - 2px);
     right: 10px;
     width: 38px;
     height: 38px;
@@ -945,45 +954,41 @@ body.mw-locked {
     height: 58%;
   }
 
-  /* The details are a sheet that peeks under the image. Scrolling up lifts
-     it until it covers 75% of the card, then its text scrolls inside. */
+  /* The details are a sheet that peeks under the image. Drag or swipe it up
+     until it covers 75% of the card, then its text scrolls inside.
+     js/more-work.js moves it while a finger drags it. */
   .mw-sheet {
     display: block;
     position: absolute;
     inset: 0;
     z-index: 1;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scroll-snap-type: y mandatory;
-    scrollbar-width: none;
+    overflow: hidden;
     pointer-events: none;
   }
 
-  .mw-sheet::-webkit-scrollbar {
-    display: none;
-  }
-
-  .mw-sheet::before {
-    content: "";
-    display: block;
-    height: 58%;
-    scroll-snap-align: start;
-  }
-
   .mw-sheet .mw-modal-info {
-    position: relative;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
     height: 75%;
     box-sizing: border-box;
     overflow: hidden;
+    overscroll-behavior: contain;
     pointer-events: auto;
+    touch-action: none;
     border-radius: 20px 20px 0 0;
     background: #ffffff;
     box-shadow: 0 -10px 28px rgba(17, 24, 39, 0.14);
-    scroll-snap-align: end;
+    transform: translateY(44%);
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .mw-sheet.is-raised .mw-modal-info {
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    transform: none;
   }
 
   .mw-sheet-handle {
@@ -1048,8 +1053,24 @@ body.mw-locked {
     display: none;
   }
 
+  /* The counter sits inside the card, top left, so it never meets the navbar */
   .mw-modal-count {
-    text-align: center;
+    position: absolute;
+    top: calc(var(--mw-top) + 2px);
+    left: 12px;
+    max-width: calc(100% - 110px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(17, 24, 39, 0.72);
+    font-size: 0.78rem;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mw-modal-count:empty {
+    display: none;
   }
 
   .mw-img-nav {

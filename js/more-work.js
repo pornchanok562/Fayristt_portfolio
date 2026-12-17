@@ -214,55 +214,97 @@ document.addEventListener("DOMContentLoaded", () => {
     handle: modal.querySelector(".mw-sheet-handle"),
   };
 
-  // Phones: the details sheet rises as you scroll, then its text scrolls
-  // inside once it is fully up. On desktop the sheet does not scroll at all.
-  const sheetMax = () => (el.sheet ? el.sheet.scrollHeight - el.sheet.clientHeight : 0);
-  const syncSheet = () => {
+  // Phones: the details are a sheet that peeks under the image. Drag it (or
+  // swipe anywhere on it) up to read more; once it is up its text scrolls
+  // inside, and dragging down from the top of the text lowers it again.
+  // On desktop the sheet wrapper does nothing.
+  const sheetOn = () => el.sheet && getComputedStyle(el.sheet).display === "block";
+  let raised = false;
+  const setRaised = (r) => {
     if (!el.sheet) return;
-    const max = sheetMax();
-    el.sheet.classList.toggle("is-raised", max > 0 && el.sheet.scrollTop >= max - 2);
+    raised = r;
+    el.sheet.classList.toggle("is-raised", r);
+    el.info.style.transform = "";
+    el.info.style.transition = "";
+    if (!r) el.info.scrollTop = 0;
   };
   const resetSheet = () => {
     if (!el.sheet) return;
-    el.sheet.scrollTop = 0;
     el.info.scrollTop = 0;
-    syncSheet();
+    setRaised(false);
   };
-  if (el.sheet) el.sheet.addEventListener("scroll", syncSheet, { passive: true });
+  // How far down the sheet sits when it only peeks (matches the CSS: 44%)
+  const peekPx = () => el.info.offsetHeight * 0.44;
 
-  // Once the text is back at its top, scrolling down again lowers the sheet
-  // to where it started (some phones won't pass the scroll on by themselves)
-  const lowerSheet = () => {
-    el.info.scrollTop = 0;
-    el.sheet.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-  };
   if (el.sheet) {
     let startY = null;
+    let dragging = false;
+    let canDown = false;
+    let base = 0;
+    let lastY = 0;
+    let lastT = 0;
+    let speed = 0;
+    let curY = 0;
+
     el.info.addEventListener("touchstart", (e) => {
-      const raised = el.sheet.classList.contains("is-raised");
-      startY = raised && el.info.scrollTop <= 0 ? e.touches[0].clientY : null;
+      if (!sheetOn() || e.touches.length > 1) return;
+      startY = lastY = e.touches[0].clientY;
+      lastT = e.timeStamp;
+      speed = 0;
+      dragging = false;
+      canDown = raised && el.info.scrollTop <= 0;
+      base = raised ? 0 : peekPx();
+      curY = base;
     }, { passive: true });
-    el.info.addEventListener("touchend", (e) => {
+
+    el.info.addEventListener("touchmove", (e) => {
       if (startY === null) return;
-      const moved = e.changedTouches[0].clientY - startY;
-      startY = null;
-      if (moved > 40 && el.info.scrollTop <= 0) lowerSheet();
-    }, { passive: true });
-    el.info.addEventListener("wheel", (e) => {
-      if (e.deltaY < 0 && el.sheet.classList.contains("is-raised") && el.info.scrollTop <= 0) {
-        lowerSheet();
+      const y = e.touches[0].clientY;
+      const dy = y - startY;
+      if (!dragging) {
+        if (Math.abs(dy) < 6) return;
+        if (!raised || (canDown && dy > 0)) {
+          dragging = true;
+          el.info.style.transition = "none";
+        } else {
+          startY = null; // let the text scroll as usual
+          return;
+        }
       }
+      e.preventDefault();
+      const max = peekPx();
+      curY = Math.min(max, Math.max(0, base + dy));
+      el.info.style.transform = `translateY(${curY}px)`;
+      const dt = e.timeStamp - lastT;
+      if (dt > 0) speed = (y - lastY) / dt;
+      lastY = y;
+      lastT = e.timeStamp;
+    }, { passive: false });
+
+    const endDrag = () => {
+      if (startY === null) return;
+      startY = null;
+      if (!dragging) return;
+      dragging = false;
+      const max = peekPx();
+      let up;
+      if (speed < -0.35) up = true;
+      else if (speed > 0.35) up = false;
+      else up = curY < max * (raised ? 0.3 : 0.7);
+      setRaised(up);
+    };
+    el.info.addEventListener("touchend", endDrag, { passive: true });
+    el.info.addEventListener("touchcancel", endDrag, { passive: true });
+
+    // Mouse wheel or trackpad on a narrow window
+    el.info.addEventListener("wheel", (e) => {
+      if (!sheetOn()) return;
+      if (!raised && e.deltaY > 0) setRaised(true);
+      else if (raised && e.deltaY < 0 && el.info.scrollTop <= 0) setRaised(false);
     }, { passive: true });
   }
   if (el.handle) {
-    el.handle.addEventListener("click", () => {
-      const max = sheetMax();
-      if (el.sheet.scrollTop < max - 2) {
-        el.sheet.scrollTo({ top: max, behavior: reduceMotion ? "auto" : "smooth" });
-      } else {
-        lowerSheet();
-      }
-    });
+    el.handle.addEventListener("click", () => setRaised(!raised));
   }
 
   let list = [];
@@ -299,8 +341,16 @@ document.addEventListener("DOMContentLoaded", () => {
     return b;
   };
 
+  let shelfLabel = "";
+  // Counter: which image of this piece is showing, then the shelf name
+  const syncCount = () => {
+    const n = total > 1 ? `${cur + 1} / ${total} ` : "";
+    el.count.innerHTML = `${n}<small>${total > 1 ? "· " : ""}${shelfLabel}</small>`;
+  };
+
   const markThumb = (i) => {
     cur = i;
+    syncCount();
     Array.from(el.thumbs.children).forEach((b, k) =>
       b.setAttribute("aria-pressed", k === i ? "true" : "false")
     );
@@ -318,7 +368,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const alt = (figure.querySelector("img[alt]:not([alt=''])") || {}).alt ||
       (figure.querySelector("video") || {}).getAttribute?.("aria-label") || title;
 
-    el.count.innerHTML = `${pos + 1} / ${list.length} <small>· ${shelfName}</small>`;
+    shelfLabel = shelfName;
     el.shelf.textContent = shelfName;
     el.title.textContent = title;
     el.desc.innerHTML = descNode ? descNode.innerHTML : "";
@@ -398,6 +448,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const many = list.length > 1;
     el.prev.hidden = !many;
     el.next.hidden = !many;
+    // With one work on the shelf there are no work buttons up top,
+    // so on a phone the card can start higher
+    modal.classList.toggle("is-single", !many);
   };
 
   const open = (figure) => {
