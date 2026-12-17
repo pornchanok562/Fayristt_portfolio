@@ -324,6 +324,59 @@
   bottom: 12px;
 }
 
+/* Caption row: title on the left, "View details" button at the far right */
+.mw-wide-cap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mw-wide-text {
+  min-width: 0;
+}
+
+.mw-more {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--mw-pink);
+  border-radius: 999px;
+  background: var(--mw-pink-soft);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--mw-plum);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.25s var(--mw-ease);
+}
+
+.mw-more svg {
+  transition: transform 0.25s var(--mw-ease);
+}
+
+.mw-more:hover {
+  background: #fbd5ef;
+}
+
+.mw-more:hover svg {
+  transform: translateX(3px);
+}
+
+.mw-more:focus-visible {
+  outline: 3px solid var(--mw-navy);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .mw-more {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
+}
+
 /* Swipe left/right on the image; arrows for a mouse or keyboard */
 .mw-wide-stage {
   position: relative;
