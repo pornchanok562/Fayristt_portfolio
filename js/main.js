@@ -255,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
       if (code !== CORRECT_CODE) {
-        setMessage("โค้ดยังไม่ถูก ลองกลับไปขูดบัตรหน้าแรกดูอีกทีนะ");
+        setMessage("โค้ดยังไม่ถูก ลองกลับไปขูดตั๋วหน้าแรกดูอีกทีนะ");
         codeCard.classList.remove("is-wrong");
         void codeCard.offsetWidth; // restart the shake
         codeCard.classList.add("is-wrong");

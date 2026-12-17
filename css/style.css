@@ -6352,3 +6352,320 @@ article.project-card {
     width: 100%;
   }
 }
+
+/* =========================================
+   Space boarding pass theme, part 2 (Dec 17)
+   - Landing: shortcut buttons under the pass
+   - Profile: code card as a check-in ticket, jackpot side as an
+     approved boarding stamp
+   ========================================= */
+.landing-main {
+  flex-direction: column;
+  gap: 30px;
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.landing-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px 10px 12px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid #1d3557;
+  transition: transform 0.25s var(--soft-pop, ease), box-shadow 0.25s ease, background-color 0.2s ease;
+}
+
+.landing-btn--primary {
+  background: #1d3557;
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(29, 53, 87, 0.22);
+}
+
+.landing-btn--ghost {
+  background: rgba(255, 255, 255, 0.9);
+  color: #1d3557;
+}
+
+.landing-btn:hover {
+  transform: translateY(-3px) rotate(-1deg);
+}
+
+.landing-btn--primary:hover {
+  background: #e255b8;
+  border-color: #e255b8;
+  box-shadow: 0 12px 26px rgba(226, 85, 184, 0.3);
+}
+
+.landing-btn--ghost:hover {
+  background: #fff0fa;
+}
+
+.landing-btn:focus-visible {
+  outline: 2px solid #e255b8;
+  outline-offset: 3px;
+}
+
+.landing-btn-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.landing-btn-icon--profile {
+  border-radius: 8px;
+  background: #fff;
+}
+
+.landing-btn-arrow {
+  transition: transform 0.25s ease;
+}
+
+.landing-btn:hover .landing-btn-arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-actions {
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards;
+  }
+}
+
+@media (max-width: 720px) {
+  /* keep the floating blue star clear of the buttons */
+  .landing-main::after {
+    top: 10%;
+    bottom: auto;
+    right: 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .landing-btn {
+    justify-content: center;
+  }
+}
+
+/* ---------- Profile code card as a check-in ticket ---------- */
+.code-face {
+  justify-content: flex-start;
+  padding: 32px 48px 34px;
+}
+
+.code-face::before {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.code-face--front {
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(7, 14, 38, 0.88) 0%, rgba(7, 14, 38, 0.62) 55%, rgba(7, 14, 38, 0.86) 100%),
+    url("../information/MoreWork/01_SafeSpace/web/SafeSpace04.webp") 55% 40% / cover no-repeat,
+    #0b1530;
+}
+
+.code-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-family: var(--font-sans);
+}
+
+.code-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.code-brand-star {
+  width: 14px;
+  height: 14px;
+  background: #ff9ce3;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.code-kind {
+  padding: 4px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.code-face--front .code-title {
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(7, 14, 38, 0.6);
+}
+
+.code-label {
+  margin-top: 16px;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.code-face--front .code-inputs {
+  margin-top: 8px;
+  border: 1.5px dashed #f2a7d8;
+  border-radius: 14px;
+  background: #fffafd;
+}
+
+.code-face--front .code-digit {
+  color: #1d3557;
+  border-bottom-color: #1d3557;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.code-face--front .code-message {
+  color: #ffb3d1;
+}
+
+.code-face--front .code-btn {
+  border-radius: 999px;
+}
+
+.code-face--front .code-btn--ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.code-face--front .code-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.code-face--front .code-btn--primary {
+  background: #e255b8;
+  border-color: #e255b8;
+  color: #fff;
+}
+
+.code-face--front .code-btn--primary:hover {
+  background: #f472d0;
+  border-color: #f472d0;
+}
+
+/* Jackpot side: the light stub with an approved stamp */
+.code-face--back {
+  color: #1d3557;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 156, 227, 0.3), transparent 45%),
+    radial-gradient(circle at 10% 92%, rgba(124, 200, 242, 0.3), transparent 45%),
+    #fffafd;
+}
+
+.code-face--back::before {
+  border-color: rgba(29, 53, 87, 0.22);
+}
+
+.code-head--back .code-kind {
+  border-color: rgba(29, 53, 87, 0.3);
+  background: rgba(29, 53, 87, 0.05);
+}
+
+.code-face--back .jackpot-title {
+  margin-top: 6px;
+  color: #e255b8;
+  text-shadow: none;
+}
+
+.code-face--back .code-flip-back {
+  color: #4b5567;
+}
+
+.code-face--back .code-flip-back:hover {
+  background: rgba(29, 53, 87, 0.08);
+}
+
+.jackpot-stamp {
+  position: absolute;
+  right: 34px;
+  bottom: 30px;
+  padding: 8px 12px;
+  border: 3px double #e255b8;
+  border-radius: 10px;
+  color: #e255b8;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(-14deg);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.code-card.is-flipped .jackpot-stamp {
+  animation: stampIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s backwards;
+}
+
+@keyframes stampIn {
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(2.2);
+  }
+  to {
+    opacity: 0.85;
+    transform: rotate(-14deg) scale(1);
+  }
+}
+
+@media (max-width: 760px) {
+  .code-face {
+    padding: 30px 38px 30px;
+  }
+
+  .code-head {
+    margin-bottom: 14px;
+  }
+
+  .code-brand,
+  .code-kind {
+    white-space: nowrap;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .code-kind {
+    padding: 3px 9px;
+  }
+
+  .jackpot-stamp {
+    right: 22px;
+    bottom: 22px;
+    font-size: 0.6rem;
+  }
+}

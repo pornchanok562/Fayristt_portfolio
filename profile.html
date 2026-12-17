@@ -254,12 +254,17 @@
       <!-- Jackpot code card, centred on its own (To-Do list removed at their ask, Dec 17).
            Same width as when it sat in the right column next to the To-Do list. -->
       <div class="profile-jackpot">
-        <!-- Code card: enter the gate code scratched off the boarding pass on the landing page.
+        <!-- Code card (check-in ticket, same theme as the landing boarding pass): enter the gate code scratched off the pass on the landing page.
              The right code flips the card to the jackpot side. -->
         <section class="code-card" aria-labelledby="code-card-title">
           <div class="code-card-inner">
             <form class="code-face code-face--front" novalidate>
+              <div class="code-head" aria-hidden="true">
+                <span class="code-brand"><span class="code-brand-star"></span>Fayristt Space Lines</span>
+                <span class="code-kind">Check-in</span>
+              </div>
               <h2 class="code-title" id="code-card-title">กรอกโค้ดจากตั๋วหน้าแรก</h2>
+              <span class="code-label" aria-hidden="true">Gate code</span>
               <div class="code-inputs" role="group" aria-label="โค้ด 4 หลัก">
                 <input class="code-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" aria-label="หลักที่ 1" />
                 <input class="code-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" aria-label="หลักที่ 2" />
@@ -274,6 +279,11 @@
             </form>
 
             <div class="code-face code-face--back" aria-hidden="true">
+              <div class="code-head code-head--back" aria-hidden="true">
+                <span class="code-brand"><span class="code-brand-star"></span>Fayristt Space Lines</span>
+                <span class="code-kind">HMN → TCH</span>
+              </div>
+              <span class="jackpot-stamp" aria-hidden="true">Boarding<br />approved</span>
               <p class="jackpot-title">แจ็กพอตแตก!</p>
               <p class="jackpot-text">รับน้องคนนี้เข้าทีมวันนี้<br />แถมฟรีความตั้งใจเกินร้อย!</p>
               <button type="button" class="code-flip-back">↺ พลิกกลับ</button>
