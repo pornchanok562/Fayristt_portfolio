@@ -6498,19 +6498,20 @@ article.project-card {
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
-  border: 2px solid #1d3557;
+  border: 2px solid #e255b8;
   transition: transform 0.25s var(--soft-pop, ease), box-shadow 0.25s ease, background-color 0.2s ease;
 }
 
 .landing-btn--primary {
-  background: #1d3557;
+  background: #e255b8;
   color: #fff;
-  box-shadow: 0 10px 22px rgba(29, 53, 87, 0.22);
+  box-shadow: 0 10px 22px rgba(226, 85, 184, 0.28);
 }
 
 .landing-btn--ghost {
-  background: rgba(255, 255, 255, 0.9);
-  color: #1d3557;
+  background: #fff;
+  color: #c0399c;
+  border-color: #f2a7d8;
 }
 
 .landing-btn:hover {
@@ -6518,13 +6519,14 @@ article.project-card {
 }
 
 .landing-btn--primary:hover {
-  background: #e255b8;
-  border-color: #e255b8;
-  box-shadow: 0 12px 26px rgba(226, 85, 184, 0.3);
+  background: #cf3fa5;
+  border-color: #cf3fa5;
+  box-shadow: 0 12px 26px rgba(226, 85, 184, 0.36);
 }
 
 .landing-btn--ghost:hover {
   background: #fff0fa;
+  border-color: #e255b8;
 }
 
 .landing-btn:focus-visible {
