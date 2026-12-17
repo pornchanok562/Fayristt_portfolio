@@ -5865,3 +5865,46 @@ article.project-card {
     transition: none;
   }
 }
+
+/* "Coming soon" in case study sections still waiting for images (their ask, Dec 17) */
+.case-coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 150px;
+  padding: 28px 24px;
+  border-radius: 18px;
+  background: var(--accent-wash);
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  text-align: center;
+}
+
+.case-coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(24, 59, 96, 0.06);
+}
+
+.case-coming-soon-star {
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  clip-path: var(--star-shape);
+}
+
+.case-coming-soon-text {
+  margin: 0;
+  max-width: 42ch;
+  color: #6b7280;
+  font-size: 0.92rem;
+}
