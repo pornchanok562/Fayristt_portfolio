@@ -324,6 +324,77 @@
   bottom: 12px;
 }
 
+/* Swipe left/right on the image; arrows for a mouse or keyboard */
+.mw-wide-stage {
+  position: relative;
+}
+
+.mw-item--wide .mw-media {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mw-slide-nav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--mw-navy);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.92);
+  transition: opacity 0.25s ease, transform 0.25s var(--mw-ease);
+}
+
+.mw-slide-prev {
+  left: 12px;
+}
+
+.mw-slide-next {
+  right: 12px;
+}
+
+.mw-wide-stage:hover .mw-slide-nav,
+.mw-slide-nav:focus-visible {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.mw-slide-nav:hover {
+  background: #ffffff;
+}
+
+.mw-slide-nav:focus-visible {
+  outline: 3px solid var(--mw-navy);
+  outline-offset: 2px;
+}
+
+/* On touch screens the arrows stay small and always visible, swipe works too */
+@media (hover: none) {
+  .mw-slide-nav {
+    width: 32px;
+    height: 32px;
+    opacity: 0.85;
+    transform: translateY(-50%);
+  }
+
+  .mw-slide-prev {
+    left: 8px;
+  }
+
+  .mw-slide-next {
+    right: 8px;
+  }
+}
+
 .mw-item--wide .mw-item-title {
   font-size: 1rem;
 }

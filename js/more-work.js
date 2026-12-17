@@ -1,5 +1,6 @@
 // More Work page
 // - Cards with several images play a slideshow (about 3s each, fade, loop).
+//   Wide cards can also be swiped or stepped with arrows.
 // - Video cards play their clips one after another, then loop; the card
 //   resizes to each clip's own frame so nothing is cropped.
 // - Tapping a piece opens the pop up; ← → move along the same shelf.
@@ -37,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".mw-item--slides").forEach((figure) => {
     const imgs = Array.from(figure.querySelectorAll(".mw-slides img"));
     const dots = Array.from(figure.querySelectorAll(".mw-dots i"));
-    if (imgs.length < 2 || reduceMotion) return;
+    if (imgs.length < 2) return;
 
     let index = 0;
     let timer = null;
@@ -56,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const shouldRun = () =>
-      !hovered && !modalOpen && !document.hidden && (io ? visible.get(figure) : true);
+      !reduceMotion && !hovered && !modalOpen && !document.hidden && (io ? visible.get(figure) : true);
 
     const sync = () => {
       if (shouldRun()) {
@@ -67,9 +68,73 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
-    figure.addEventListener("mouseenter", () => { hovered = true; sync(); });
-    figure.addEventListener("mouseleave", () => { hovered = false; sync(); });
-    figure.addEventListener("focusin", () => { hovered = true; sync(); });
+    // Step by hand (swipe or arrow), then give the new image a full hold
+    const stepBy = (d) => {
+      show(index + d);
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+      sync();
+    };
+
+    // Wide cards: swipe or drag left/right, plus arrow buttons
+    if (figure.classList.contains("mw-item--wide")) {
+      const prev = figure.querySelector(".mw-slide-prev");
+      const next = figure.querySelector(".mw-slide-next");
+      if (prev) prev.addEventListener("click", () => stepBy(-1));
+      if (next) next.addEventListener("click", () => stepBy(1));
+
+      const media = figure.querySelector(".mw-media");
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+      let swiped = false;
+      media.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        tracking = true;
+        swiped = false;
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+      media.addEventListener("pointerup", (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          swiped = true;
+          stepBy(dx < 0 ? 1 : -1);
+        }
+      });
+      media.addEventListener("pointercancel", () => { tracking = false; });
+      media.addEventListener("dragstart", (e) => e.preventDefault());
+      // A swipe should not also open the pop up
+      figure.addEventListener(
+        "click",
+        (e) => {
+          if (swiped) {
+            swiped = false;
+            e.stopPropagation();
+            e.preventDefault();
+          }
+        },
+        true
+      );
+    }
+
+    // Pause while a mouse rests on the card or the keyboard is on it.
+    // Touch taps don't count, so a phone keeps playing after a swipe.
+    figure.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") { hovered = true; sync(); }
+    });
+    figure.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse") { hovered = false; sync(); }
+    });
+    figure.addEventListener("focusin", (e) => {
+      const t = e.target;
+      if (t.matches && t.matches(":focus-visible")) { hovered = true; sync(); }
+    });
     figure.addEventListener("focusout", () => { hovered = false; sync(); });
     document.addEventListener("visibilitychange", sync);
     document.addEventListener("mw:modal", sync);
