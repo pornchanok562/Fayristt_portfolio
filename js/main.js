@@ -249,13 +249,13 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const code = digits.map((d) => d.value).join("");
       if (code.length < digits.length) {
-        setMessage("กรอกให้ครบ 4 หลักก่อนนะ");
+        setMessage("Please enter all 4 digits first.");
         const empty = digits.find((d) => !d.value);
         if (empty) empty.focus();
         return;
       }
       if (code !== CORRECT_CODE) {
-        setMessage("โค้ดยังไม่ถูก ลองกลับไปขูดตั๋วหน้าแรกดูอีกทีนะ");
+        setMessage("Not quite. Scratch the pass on the home page and try again.");
         codeCard.classList.remove("is-wrong");
         void codeCard.offsetWidth; // restart the shake
         codeCard.classList.add("is-wrong");

@@ -6704,6 +6704,17 @@ article.project-card {
   text-shadow: none;
 }
 
+.code-face--back .jackpot-text-th {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #6b7488;
+}
+
+.code-face--back .jackpot-text-th + .code-flip-back {
+  margin-top: 12px;
+}
+
 .code-face--back .code-flip-back {
   color: #4b5567;
 }
@@ -6771,5 +6782,23 @@ article.project-card {
     right: 22px;
     bottom: 22px;
     font-size: 0.6rem;
+  }
+
+  .code-face--front .code-btn {
+    white-space: nowrap;
+    font-size: 0.85rem;
+    padding: 9px 16px;
+  }
+
+  .code-face--back .jackpot-text {
+    font-size: 0.98rem;
+  }
+
+  .code-face--back .jackpot-text br {
+    display: none;
+  }
+
+  .code-face--back .jackpot-text-th {
+    font-size: 0.78rem;
   }
 }
