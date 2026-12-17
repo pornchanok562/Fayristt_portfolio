@@ -625,9 +625,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const kick = () => clips.forEach(tryPlay);
-  ["touchstart", "click", "scroll"].forEach((type) =>
-    window.addEventListener(type, kick, { once: true, passive: true })
-  );
+  // iPhones only let a page start a clip inside a real tap (touchend or
+  // click), not on touchstart or scroll. Keep listening until every clip
+  // has started, then stop.
+  const gestures = ["touchend", "click", "keydown"];
+  const onGesture = () => {
+    kick();
+    if (clips.every((v) => !v.paused || v.dataset.held === "true")) {
+      gestures.forEach((t) => window.removeEventListener(t, onGesture, true));
+    }
+  };
+  gestures.forEach((t) => window.addEventListener(t, onGesture, true));
+  window.addEventListener("scroll", kick, { passive: true });
+  window.addEventListener("pageshow", kick);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) kick();
   });

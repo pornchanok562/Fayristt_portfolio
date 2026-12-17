@@ -304,7 +304,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
   }
   if (el.handle) {
-    el.handle.addEventListener("click", () => setRaised(!raised));
+    el.handle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setRaised(!raised);
+    });
+  }
+  // A plain tap anywhere on the lowered sheet also brings it up, so the
+  // details open even where a swipe doesn't register.
+  if (el.info) {
+    el.info.addEventListener("click", () => {
+      if (sheetOn() && !raised) setRaised(true);
+    });
   }
 
   let list = [];
