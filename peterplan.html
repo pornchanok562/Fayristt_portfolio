@@ -458,9 +458,15 @@
               <div class="pp-ctx-entity pp-ctx-b2">KMUTT SSO</div>
             </div>
           </figure>
-          <figure class="case-figure pp-usecase-img">
+          <!-- Phones: the diagram above as a picture, tap to see it full size -->
+          <button type="button" class="pp-diagram-shot" data-zoom="information/Peterpan/diagrams/context-diagram.webp" aria-label="Open the context diagram full size">
+            <img src="information/Peterpan/diagrams/context-diagram.webp" alt="Context diagram: PeterPlan sits in the middle. Students search courses and reviews and get course info and reviews back; the Registrar's Office sends timetables and instructors; EDS sends course and curriculum data; KMUTT SSO handles sign-in." loading="lazy" width="2242" height="510" />
+            <span class="pp-zoom-hint" aria-hidden="true">Tap to zoom</span>
+          </button>
+          <figure class="case-figure pp-usecase-img pp-zoomable">
             <img
               src="information/Peterpan/UseCaseDiagram.png"
+              data-zoom="information/Peterpan/UseCaseDiagram.png"
               alt="PeterPlan use case diagram: students search courses, view details and reviews, write reviews, simulate a class schedule, view curriculum and credits, find request forms and ask AI for course planning; the Registrar, EDS and University SSO provide schedules, curriculum data and sign-in"
               class="case-img"
               loading="lazy"
@@ -593,6 +599,11 @@
               </div>
             </div>
           </figure>
+          <!-- Phones: the diagram above as a picture, tap to see it full size -->
+          <button type="button" class="pp-diagram-shot" data-zoom="information/Peterpan/diagrams/system-architecture.webp" aria-label="Open the system architecture diagram full size">
+            <img src="information/Peterpan/diagrams/system-architecture.webp" alt="System architecture: students, admins and university data connect to an internal system where the web app (front-end) talks to services (back-end), which read and write a PostgreSQL + pgvector database. Infrastructure on the right: Docker, k3s, Redis, Prometheus, Grafana, Terraform, shared services, AWS (CloudFront, S3, NLB, EC2) and KMUTT SSO sign-in." loading="lazy" width="2242" height="1538" />
+            <span class="pp-zoom-hint" aria-hidden="true">Tap to zoom</span>
+          </button>
         </div>
       </section>
 
@@ -631,6 +642,11 @@
               </ul>
             </div>
           </figure>
+          <!-- Phones: the diagram above as a picture, tap to see it full size -->
+          <button type="button" class="pp-diagram-shot" data-zoom="information/Peterpan/diagrams/task-overview.webp" aria-label="Open the task overview diagram full size">
+            <img src="information/Peterpan/diagrams/task-overview.webp" alt="Task overview: students sign in with KMUTT SSO, then search courses, read and write reviews, simulate a class schedule, see curriculum and credits, find out-of-department registration info and get course recommendations. Admins sign in with KMUTT SSO, then post news, post landing-page announcements and manage reviews." loading="lazy" width="2242" height="742" />
+            <span class="pp-zoom-hint" aria-hidden="true">Tap to zoom</span>
+          </button>
         </div>
         <div class="case-subsection">
           <div class="case-sub-title-row">
@@ -638,9 +654,10 @@
             <h3 class="case-sub-title">Write a review</h3>
           </div>
           <p class="case-body">Tap Review on a course &rarr; write the review &rarr; confirm the post (or cancel) &rarr; the review appears on the course.</p>
-          <figure class="case-figure">
+          <figure class="case-figure pp-zoomable">
             <img
               src="information/Peterpan/UserFlow.png"
+              data-zoom="information/Peterpan/UserFlow.png"
               alt="Write a review user flow: press the review button on a course, write the review, decide whether to post, confirm or cancel the post, then the review appears on the course"
               class="case-img"
               loading="lazy"

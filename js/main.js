@@ -632,3 +632,68 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!document.hidden) kick();
   });
 });
+
+// Diagram zoom: anything with data-zoom (PeterPlan diagram pictures) opens
+// full size in a viewer. Tap the picture to zoom in and drag to move around;
+// tap again to fit it back to the screen.
+document.addEventListener("DOMContentLoaded", () => {
+  const triggers = document.querySelectorAll("[data-zoom]");
+  if (!triggers.length) return;
+
+  const dlg = document.createElement("dialog");
+  dlg.className = "zoom-dialog";
+  dlg.setAttribute("aria-label", "Diagram, full size");
+  dlg.innerHTML =
+    '<button type="button" class="zoom-close" aria-label="Close">&#x2715;</button>' +
+    '<div class="zoom-scroll"><img alt="" /></div>' +
+    '<p class="zoom-tip">Tap the picture to zoom in or out</p>';
+  document.body.appendChild(dlg);
+  const scroller = dlg.querySelector(".zoom-scroll");
+  const img = dlg.querySelector("img");
+  let opener = null;
+
+  const open = (src, alt, from) => {
+    opener = from;
+    dlg.classList.remove("is-zoomed");
+    img.src = src;
+    img.alt = alt || "";
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+    document.body.classList.add("zoom-locked");
+    scroller.scrollTo(0, 0);
+  };
+
+  triggers.forEach((el) => {
+    const src = el.getAttribute("data-zoom");
+    const pic = el.tagName === "IMG" ? el : el.querySelector("img");
+    el.addEventListener("click", () => open(src, pic ? pic.alt : "", el));
+  });
+
+  // Zoom in around the point that was tapped
+  img.addEventListener("click", (e) => {
+    const r = img.getBoundingClientRect();
+    const fx = (e.clientX - r.left) / r.width;
+    const fy = (e.clientY - r.top) / r.height;
+    const zoomed = dlg.classList.toggle("is-zoomed");
+    if (zoomed) {
+      requestAnimationFrame(() => {
+        const r2 = img.getBoundingClientRect();
+        scroller.scrollLeft += r2.left + r2.width * fx - scroller.clientWidth / 2;
+        scroller.scrollTop += r2.top + r2.height * fy - scroller.clientHeight / 2;
+      });
+    }
+  });
+
+  const close = () => {
+    if (dlg.open && typeof dlg.close === "function") dlg.close();
+    else dlg.removeAttribute("open");
+  };
+  dlg.querySelector(".zoom-close").addEventListener("click", close);
+  scroller.addEventListener("click", (e) => {
+    if (e.target === scroller) close();
+  });
+  dlg.addEventListener("close", () => {
+    document.body.classList.remove("zoom-locked");
+    if (opener) opener.focus();
+  });
+});

@@ -5456,8 +5456,8 @@ article.project-card {
 
 .pp-arch-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr) minmax(0, 1.2fr);
-  column-gap: 40px;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 2.4fr) minmax(0, 1.1fr);
+  column-gap: 30px;
   row-gap: 14px;
   align-items: stretch;
 }
@@ -5568,7 +5568,7 @@ article.project-card {
 
 .pp-arch-core-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 50px minmax(0, 1fr);
   grid-template-areas:
     "fe join be"
     ". . down"
@@ -6801,4 +6801,168 @@ article.project-card {
   .code-face--back .jackpot-text-th {
     font-size: 0.78rem;
   }
+}
+
+/* ---------- PeterPlan diagrams on phones ----------
+   The HTML diagrams are hard to read when they stack on a phone, so there
+   they swap for a picture of the desktop layout. Tapping any diagram
+   picture opens it full size (js/main.js, "Diagram zoom"). */
+.pp-diagram-shot {
+  display: none;
+  position: relative;
+  width: 100%;
+  margin: 18px 0 0;
+  padding: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  cursor: zoom-in;
+  font: inherit;
+}
+
+.pp-diagram-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Small "Tap to zoom" line under the picture, so it never covers the diagram */
+.pp-zoom-hint,
+.pp-zoomable::after {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: max-content;
+  margin: 8px auto 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft, #fde7cf);
+  color: #7c3d06;
+  font-size: 0.72rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.pp-zoom-hint::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.pp-zoomable {
+  position: relative;
+}
+
+.pp-zoomable img {
+  cursor: zoom-in;
+}
+
+.pp-zoomable::after {
+  content: "Tap to zoom";
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .page-peterplan figure.pp-ctx,
+  .page-peterplan figure.pp-arch,
+  .page-peterplan figure.pp-map {
+    display: none;
+  }
+
+  .pp-diagram-shot {
+    display: block;
+  }
+
+  .pp-zoomable::after {
+    display: flex;
+  }
+}
+
+/* Full-size viewer */
+.zoom-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.zoom-dialog::backdrop {
+  background: rgba(17, 24, 39, 0.94);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.zoom-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  display: flex;
+  padding: 64px 12px 56px;
+  box-sizing: border-box;
+}
+
+.zoom-scroll img {
+  display: block;
+  margin: auto;
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: zoom-in;
+}
+
+.zoom-dialog.is-zoomed .zoom-scroll img {
+  width: 260%;
+  max-width: none;
+  cursor: zoom-out;
+}
+
+.zoom-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.zoom-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 2;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+body.zoom-locked {
+  overflow: hidden;
 }
