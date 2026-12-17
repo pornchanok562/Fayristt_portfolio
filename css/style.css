@@ -222,7 +222,9 @@ body::before {
 }
 
 /* =========================================
-   Landing Page Main (ID Card)
+   Landing Page Main (Space boarding pass)
+   Replaced the ID card on Dec 17. The gate code under the scratch
+   area (2-0-2-7) is the code for the Profile page.
    ========================================= */
 .landing-main {
   flex: 1;
@@ -232,57 +234,322 @@ body::before {
   padding: 32px 24px 120px;
 }
 
-.id-card-wrapper {
+.pass-wrapper {
   position: relative;
   width: 100%;
-  max-width: 600px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  max-width: 780px;
   perspective: 1000px;
-  filter: drop-shadow(0 18px 34px rgba(24, 59, 96, 0.14));
+  filter: drop-shadow(0 18px 34px rgba(24, 59, 96, 0.16));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
-.id-card-img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 757 / 449;
+.pass-wrapper:hover {
+  filter: drop-shadow(0 24px 44px rgba(24, 59, 96, 0.22));
+}
+
+.pass {
+  --notch: 14px;
+  --pass-ink: #1d3557;
+  --pass-pink: #e255b8;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  min-height: 330px;
+  font-family: var(--font-sans);
+}
+
+.pass .pass-label {
   display: block;
-  user-select: none;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.72;
 }
 
-.id-card-wrapper:hover {
-  filter: drop-shadow(0 24px 44px rgba(24, 59, 96, 0.18));
+.pass dl,
+.pass dd,
+.pass p {
+  margin: 0;
 }
 
-/* Scratch-off area aligned to the white box on IDCARD.png */
-.scratch-box {
-  position: absolute;
-  left: 46.63%;
-  top: 67.26%;
-  width: 41.88%;
-  height: 18.93%;
+/* ---------- Main part: painting + route ---------- */
+.pass-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 26px 32px 28px;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(7, 14, 38, 0.55);
+  border-radius: 22px 0 0 22px;
+  background:
+    linear-gradient(100deg, rgba(7, 14, 38, 0.9) 0%, rgba(7, 14, 38, 0.66) 48%, rgba(7, 14, 38, 0.18) 100%),
+    url("../information/MoreWork/01_SafeSpace/web/SafeSpace01.webp") 62% 40% / cover no-repeat,
+    #0b1530;
+  -webkit-mask:
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
   overflow: hidden;
-  border-radius: 3px;
 }
 
-.scratch-caption {
+.pass-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pass-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.pass-brand span:not(.pass-brand-star) {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-top: 3px;
+}
+
+.pass-brand-star {
+  width: 18px;
+  height: 18px;
+  background: #ff9ce3;
+  clip-path: var(--star-shape, polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%));
+}
+
+.pass-kind {
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.pass-route {
+  display: grid;
+  grid-template-columns: auto minmax(60px, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.pass-port {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pass-port--to {
+  text-align: right;
+}
+
+.pass-code {
+  font-size: clamp(2rem, 5vw, 2.7rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+}
+
+.pass-city {
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.pass-path {
+  position: relative;
+  height: 28px;
+}
+
+.pass-path-line {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 13%;
-  text-align: center;
-  font-family: var(--font-sans);
-  font-size: clamp(0.45rem, 1.55vw, 0.68rem);
+  top: 50%;
+  border-top: 2px dashed rgba(255, 255, 255, 0.55);
+}
+
+.pass-path-line::before,
+.pass-path-line::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7cc8f2;
+}
+
+.pass-path-line::before {
+  left: -2px;
+}
+
+.pass-path-line::after {
+  right: -2px;
+  background: #ff9ce3;
+}
+
+.pass-rocket {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  margin-left: -11px;
+  transform: rotate(90deg);
+  filter: drop-shadow(0 0 6px rgba(255, 211, 110, 0.6));
+}
+
+.pass-rocket svg {
+  display: block;
+}
+
+.pass-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  margin-top: auto;
+}
+
+.pass-field--wide {
+  grid-column: 1 / -1;
+}
+
+.pass-field dd {
+  margin-top: 3px;
+  font-size: 0.92rem;
   font-weight: 500;
-  color: #374151;
-  letter-spacing: 0.01em;
+}
+
+.pass-field .pass-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* Small twinkling stars over the painting */
+.pass-twinkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0.8;
   pointer-events: none;
+}
+
+.pass-twinkle--1 {
+  top: 22%;
+  right: 12%;
+}
+
+.pass-twinkle--2 {
+  top: 58%;
+  right: 30%;
+  width: 7px;
+  height: 7px;
+}
+
+.pass-twinkle--3 {
+  bottom: 14%;
+  right: 8%;
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- Stub: gate code to scratch ---------- */
+.pass-stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 22px 22px;
+  color: var(--pass-ink);
+  border-radius: 0 22px 22px 0;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(255, 156, 227, 0.22), transparent 45%),
+    radial-gradient(circle at 10% 95%, rgba(124, 200, 242, 0.22), transparent 45%),
+    #fffafd;
+  -webkit-mask:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+}
+
+/* Tear line between the two parts */
+.pass-stub::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--notch) + 6px);
+  bottom: calc(var(--notch) + 6px);
+  border-left: 2px dashed rgba(29, 53, 87, 0.22);
+}
+
+.pass-stub-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.pass-stub-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pass-stub-fields dd {
+  margin-top: 3px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.pass-gate {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scratch-box {
+  position: relative;
+  height: 58px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1.5px dashed #f2a7d8;
+  background: #fff;
+}
+
+.scratch-code {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--pass-ink);
   user-select: none;
-  white-space: nowrap;
 }
 
 .scratch-canvas {
@@ -307,11 +574,11 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.92);
-  font-family: var(--font-sans);
-  font-size: clamp(0.6rem, 1.8vw, 0.82rem);
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  color: #4b5567;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   pointer-events: none;
   user-select: none;
   animation: scratchPromptLoop 2.2s ease-in-out infinite;
@@ -323,6 +590,37 @@ body::before {
   animation: none;
 }
 
+.scratch-caption {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #4b5567;
+}
+
+.scratch-caption a {
+  color: var(--pass-pink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pass-barcode {
+  display: block;
+  height: 36px;
+  margin-top: auto;
+  opacity: 0.85;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--pass-ink) 0 2px,
+    transparent 2px 4px,
+    var(--pass-ink) 4px 5px,
+    transparent 5px 8px,
+    var(--pass-ink) 8px 11px,
+    transparent 11px 12px,
+    var(--pass-ink) 12px 13px,
+    transparent 13px 16px
+  );
+}
+
 @keyframes scratchPromptLoop {
   0%,
   100% {
@@ -332,7 +630,130 @@ body::before {
   50% {
     opacity: 1;
     transform: scale(1.03);
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pass-rocket {
+    animation: passFly 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .pass-twinkle {
+    animation: passTwinkle 2.6s ease-in-out infinite;
+  }
+
+  .pass-twinkle--2 {
+    animation-delay: -0.9s;
+  }
+
+  .pass-twinkle--3 {
+    animation-delay: -1.7s;
+  }
+}
+
+@keyframes passFly {
+  0% {
+    left: 6%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    left: 94%;
+    opacity: 0;
+  }
+}
+
+@keyframes passTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+/* ---------- Phones: stub moves under the main part ---------- */
+@media (max-width: 680px) {
+  .pass {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .pass-main {
+    gap: 18px;
+    padding: 22px 20px 24px;
+    border-radius: 20px 20px 0 0;
+    background:
+      linear-gradient(180deg, rgba(7, 14, 38, 0.86) 0%, rgba(7, 14, 38, 0.55) 55%, rgba(7, 14, 38, 0.8) 100%),
+      url("../information/MoreWork/01_SafeSpace/web/SafeSpace01.webp") 38% 40% / cover no-repeat,
+      #0b1530;
+    -webkit-mask:
+      radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+  }
+
+  .pass-brand span:not(.pass-brand-star) {
+    display: none;
+  }
+
+  .pass-route {
+    gap: 12px;
+  }
+
+  .pass-stub {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-areas:
+      "title gate"
+      "fields gate"
+      "barcode barcode";
+    gap: 12px 18px;
+    padding: 22px 20px 20px;
+    border-radius: 0 0 20px 20px;
+    -webkit-mask:
+      radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+  }
+
+  .pass-stub::before {
+    top: 0;
+    bottom: auto;
+    left: calc(var(--notch) + 6px);
+    right: calc(var(--notch) + 6px);
+    border-left: 0;
+    border-top: 2px dashed rgba(29, 53, 87, 0.22);
+  }
+
+  .pass-stub-title {
+    grid-area: title;
+  }
+
+  .pass-stub-fields {
+    grid-area: fields;
+    align-self: end;
+  }
+
+  .pass-gate {
+    grid-area: gate;
+  }
+
+  .pass-barcode {
+    grid-area: barcode;
+    height: 30px;
   }
 }
 
@@ -2814,7 +3235,7 @@ p, li, dd, td {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .landing-main .id-card-wrapper {
+  .landing-main .pass-wrapper {
     animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
   }
 
@@ -2891,8 +3312,8 @@ p, li, dd, td {
 
 /* Reusable bit of washi tape (used through ::before) */
 .project-card::before,
-.id-card-wrapper::before,
-.id-card-wrapper::after,
+.pass-wrapper::before,
+.pass-wrapper::after,
 .case-hero-media::before,
 .case-figure::before,
 .persona-avatar-wrap::before {
@@ -2933,14 +3354,14 @@ p, li, dd, td {
   position: relative;
 }
 
-.id-card-wrapper::before {
+.pass-wrapper::before {
   top: -6px;
   left: -14px;
   transform: rotate(-32deg);
   background-color: var(--tape-pink);
 }
 
-.id-card-wrapper::after {
+.pass-wrapper::after {
   top: auto;
   bottom: 2px;
   right: -16px;
@@ -3010,8 +3431,8 @@ p, li, dd, td {
     right: 9%;
   }
 
-  .id-card-wrapper::before,
-  .id-card-wrapper::after {
+  .pass-wrapper::before,
+  .pass-wrapper::after {
     width: 70px;
     height: 20px;
   }

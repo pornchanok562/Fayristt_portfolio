@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Subtle 3D tilt interaction on the ID card
-  const cardWrapper = document.querySelector(".id-card-wrapper");
+  // Subtle 3D tilt interaction on the landing boarding pass
+  const cardWrapper = document.querySelector(".pass-wrapper");
   const scratchCanvas = document.querySelector(".scratch-canvas");
   let isScratching = false;
 
@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Scratch-off coating over the ID card code box
+  // Scratch-off coating over the gate code on the boarding pass
   if (scratchCanvas) {
     const ctx = scratchCanvas.getContext("2d", { willReadFrequently: true });
     const scratchPrompt = document.querySelector(".scratch-prompt");
@@ -43,15 +43,28 @@ document.addEventListener("DOMContentLoaded", () => {
       scratchCanvas.height = Math.round(rect.height);
 
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#6B6B6B";
-      ctx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+      // Silver foil with a few tiny stars, like a scratch card
+      const w = scratchCanvas.width;
+      const h = scratchCanvas.height;
+      const foil = ctx.createLinearGradient(0, 0, w, h);
+      foil.addColorStop(0, "#b8bfcc");
+      foil.addColorStop(0.45, "#e9edf3");
+      foil.addColorStop(0.55, "#cfd5df");
+      foil.addColorStop(1, "#9aa3b2");
+      ctx.fillStyle = foil;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      [[0.12, 0.28], [0.82, 0.22], [0.9, 0.78], [0.2, 0.8], [0.55, 0.12]].forEach(([fx, fy]) => {
+        ctx.beginPath();
+        ctx.arc(fx * w, fy * h, Math.max(1.2, h * 0.035), 0, Math.PI * 2);
+        ctx.fill();
+      });
     };
 
     initScratchLayer();
     window.addEventListener("resize", initScratchLayer);
-    const cardImg = document.querySelector(".id-card-img");
-    if (cardImg && !cardImg.complete) {
-      cardImg.addEventListener("load", initScratchLayer, { once: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(initScratchLayer);
     }
 
     const getPointerPos = (e) => {
@@ -134,11 +147,11 @@ document.addEventListener("DOMContentLoaded", () => {
     scratchCanvas.addEventListener("pointercancel", stopScratching);
   }
 
-  // Profile page: enter the code scratched off the ID card on the landing
+  // Profile page: enter the code scratched off the boarding pass on the landing
   // page. The right code flips the card over to the jackpot side.
   const codeCard = document.querySelector(".code-card");
   if (codeCard) {
-    // Same digits as printed under the scratch area on IDCARD.png (2-0-2-7)
+    // Same digits as the gate code under the scratch area on the landing boarding pass (2-0-2-7)
     const CORRECT_CODE = "2027";
     const form = codeCard.querySelector(".code-face--front");
     const back = codeCard.querySelector(".code-face--back");

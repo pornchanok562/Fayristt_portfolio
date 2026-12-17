@@ -66,22 +66,82 @@
     </nav>
   </header>
 
-  <!-- Main Content: Center ID Card -->
+  <!-- Main Content: Space boarding pass (replaced the ID card, Dec 17).
+       The gate code under the scratch area is the code for the Profile page. -->
   <main class="landing-main">
-    <div class="id-card-wrapper">
-      <img
-        src="information/pic/IDCARD.webp"
-        width="757"
-        height="449"
-        alt="Fayristt ID Card — Pornchanok Dithipeng, Human-Tech Connector"
-        class="id-card-img"
-        draggable="false"
-      />
-      <div class="scratch-box" aria-label="Scratch to reveal code">
-        <p class="scratch-caption">( Enter the code on profile page )</p>
-        <canvas class="scratch-canvas"></canvas>
-        <span class="scratch-prompt" aria-hidden="true">Scratch to reveal code</span>
-      </div>
+    <div class="pass-wrapper">
+      <article class="pass" aria-label="Fayristt boarding pass: Pornchanok Dithipeng, Human-Tech Connector, flying from Human to Tech">
+        <div class="pass-main">
+          <span class="pass-twinkle pass-twinkle--1" aria-hidden="true"></span>
+          <span class="pass-twinkle pass-twinkle--2" aria-hidden="true"></span>
+          <span class="pass-twinkle pass-twinkle--3" aria-hidden="true"></span>
+
+          <header class="pass-head">
+            <p class="pass-brand"><span class="pass-brand-star" aria-hidden="true"></span>Fayristt <span>Space Lines</span></p>
+            <p class="pass-kind">Boarding Pass</p>
+          </header>
+
+          <div class="pass-route">
+            <div class="pass-port">
+              <span class="pass-label">From</span>
+              <span class="pass-code">HMN</span>
+              <span class="pass-city">Human World</span>
+            </div>
+            <div class="pass-path" aria-hidden="true">
+              <span class="pass-path-line"></span>
+              <span class="pass-rocket">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2c3.3 2.2 5 5.6 5 9.6 0 1.5-.3 3-.8 4.4H7.8c-.5-1.4-.8-2.9-.8-4.4C7 7.6 8.7 4.2 12 2Z" fill="#fff"/><circle cx="12" cy="9.6" r="2" fill="#7cc8f2"/><path d="M7.6 13.2 4.5 16.4l3.6.4M16.4 13.2l3.1 3.2-3.6.4" fill="#ff9ce3"/><path d="M10 17h4l-.7 3.6h-2.6Z" fill="#ffd36e"/></svg>
+              </span>
+            </div>
+            <div class="pass-port pass-port--to">
+              <span class="pass-label">To</span>
+              <span class="pass-code">TCH</span>
+              <span class="pass-city">Tech World</span>
+            </div>
+          </div>
+
+          <dl class="pass-fields">
+            <div class="pass-field pass-field--wide">
+              <dt class="pass-label">Passenger</dt>
+              <dd class="pass-name">Pornchanok Dithipeng</dd>
+            </div>
+            <div class="pass-field">
+              <dt class="pass-label">Class</dt>
+              <dd>Human-Tech Connector</dd>
+            </div>
+            <div class="pass-field">
+              <dt class="pass-label">Crew</dt>
+              <dd>UX/UI Designer · Data Analyst</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="pass-stub">
+          <p class="pass-stub-title">Fayristt</p>
+          <dl class="pass-stub-fields">
+            <div>
+              <dt class="pass-label">Flight</dt>
+              <dd>FY 001</dd>
+            </div>
+            <div>
+              <dt class="pass-label">Seat</dt>
+              <dd>Window</dd>
+            </div>
+          </dl>
+
+          <div class="pass-gate">
+            <span class="pass-label">Gate code</span>
+            <div class="scratch-box" aria-label="Scratch to reveal the gate code">
+              <p class="scratch-code">2-0-2-7</p>
+              <canvas class="scratch-canvas"></canvas>
+              <span class="scratch-prompt" aria-hidden="true">Scratch me</span>
+            </div>
+            <p class="scratch-caption">Enter this code on the <a href="profile.html">Profile</a> page</p>
+          </div>
+
+          <span class="pass-barcode" aria-hidden="true"></span>
+        </div>
+      </article>
     </div>
   </main>
 
