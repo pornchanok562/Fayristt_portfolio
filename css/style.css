@@ -5192,3 +5192,96 @@ article.project-card {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* PeterPlan: task overview map */
+.pp-map {
+  margin: 18px 0 0;
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 24px rgba(24, 59, 96, 0.06);
+  display: grid;
+  gap: 14px;
+}
+
+.pp-map-role {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 150px) 24px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--accent-wash);
+}
+
+.pp-map-who {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent-ink);
+}
+
+.pp-map-start {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pp-map-arrow {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.pp-map-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.pp-map-tasks li {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text-main);
+}
+
+.pp-map-task--deep {
+  border: 2px solid var(--accent) !important;
+}
+
+.pp-map-task--deep span {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .pp-map {
+    padding: 16px;
+  }
+
+  .pp-map-role {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pp-map-arrow {
+    transform: rotate(90deg);
+  }
+}
