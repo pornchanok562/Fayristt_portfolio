@@ -295,6 +295,39 @@
   color: var(--mw-muted);
 }
 
+/* ---------- One wide piece that fills the shelf (Safe Space) ----------
+   The card is as wide as the shelf and as tall as the image's own shape,
+   so each wide painting shows whole, nothing cropped. */
+.mw-row--single {
+  overflow: visible;
+}
+
+.mw-item--wide {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 100%;
+}
+
+.mw-item--wide .mw-media {
+  height: auto;
+  aspect-ratio: var(--ar);
+  border-radius: 14px;
+  background: #0c1630;
+  box-shadow: 0 10px 28px rgba(12, 22, 48, 0.2);
+}
+
+.mw-item--wide .mw-open:hover .mw-media {
+  box-shadow: 0 16px 36px rgba(12, 22, 48, 0.28);
+}
+
+.mw-item--wide .mw-dots {
+  bottom: 12px;
+}
+
+.mw-item--wide .mw-item-title {
+  font-size: 1rem;
+}
+
 /* ---------- Coming-soon cards ---------- */
 .mw-ph {
   display: flex;

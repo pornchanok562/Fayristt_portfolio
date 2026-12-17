@@ -42,6 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let index = 0;
     let timer = null;
     let hovered = false;
+    // A card can ask for a longer hold per image, e.g. data-interval="3500"
+    const hold = Number(figure.dataset.interval) || SLIDE_MS;
 
     const show = (i) => {
       imgs[index].classList.remove("is-on");
@@ -58,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const sync = () => {
       if (shouldRun()) {
-        if (!timer) timer = window.setInterval(() => show(index + 1), SLIDE_MS);
+        if (!timer) timer = window.setInterval(() => show(index + 1), hold);
       } else if (timer) {
         window.clearInterval(timer);
         timer = null;
