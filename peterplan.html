@@ -646,13 +646,165 @@
         </div>
       </section>
 
-      <!-- UI Design (mock) -->
+      <!-- UI Design: shelves of fixed-size screens, each screen scrolls inside (their ask, Dec 17) -->
       <section class="case-section" aria-labelledby="sec-design">
         <h2 class="case-section-heading" id="sec-design">UI Design</h2>
-        <!-- TODO: UI screens for desktop and mobile (Figma export or the Web UI pages in the Canva deck) -->
-        <div class="pp-figure-pair">
-          <div class="case-illustration-placeholder">UI: Desktop</div>
-          <div class="case-illustration-placeholder">UI: Mobile</div>
+        <p class="case-body">The student side comes in mobile and desktop versions, and the admin tools are built for desktop.</p>
+
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">01</span>
+            <h3 class="case-sub-title">Mobile</h3>
+          </div>
+          <div class="pp-shelf-card">
+            <div class="pp-shelf-head">
+              <p class="pp-shelf-hint">Swipe sideways to browse, scroll inside a screen to see the whole page</p>
+              <div class="pp-shelf-nav">
+                <button type="button" class="pp-shelf-btn" data-dir="-1" aria-label="Previous mobile screens">&larr;</button>
+                <button type="button" class="pp-shelf-btn" data-dir="1" aria-label="Next mobile screens">&rarr;</button>
+              </div>
+            </div>
+            <ul class="pp-shelf" aria-label="Mobile screens" tabindex="0">
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Sign in with KMUTT screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Mobile/login%20%C2%B7%20Mobile%20391.png" alt="PeterPlan mobile screen: Sign in with KMUTT" loading="lazy" width="390" height="866" />
+                </div>
+                <p class="pp-shelf-cap">Sign in with KMUTT</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Landing page screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Mobile/Mobile_landing.png" alt="PeterPlan mobile screen: Landing page" loading="lazy" width="390" height="4446" />
+                </div>
+                <p class="pp-shelf-cap">Landing page</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Course library: pick a curriculum screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Mobile/Mobile_%E0%B8%84%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A7%E0%B8%B4%E0%B8%8A%E0%B8%B2.png" alt="PeterPlan mobile screen: Course library: pick a curriculum" loading="lazy" width="391" height="1432" />
+                </div>
+                <p class="pp-shelf-cap">Course library: pick a curriculum</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Course library by term screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Mobile/Mobile_%E0%B9%80%E0%B8%A5%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%AA%E0%B8%B9%E0%B8%95%E0%B8%A3%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7.png" alt="PeterPlan mobile screen: Course library by term" loading="lazy" width="391" height="2195" />
+                </div>
+                <p class="pp-shelf-cap">Course library by term</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Course details screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Mobile/Mobile_%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%AD%E0%B8%B5%E0%B8%A2%E0%B8%94%E0%B8%A7%E0%B8%B4%E0%B8%8A%E0%B8%B2.png" alt="PeterPlan mobile screen: Course details" loading="lazy" width="410" height="1465" />
+                </div>
+                <p class="pp-shelf-cap">Course details</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Course reviews screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Mobile/Mobile_%E0%B8%A3%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%A72.png" alt="PeterPlan mobile screen: Course reviews" loading="lazy" width="410" height="2122" />
+                </div>
+                <p class="pp-shelf-cap">Course reviews</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Write a review screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Mobile/Mobile_%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A3%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%A7.png" alt="PeterPlan mobile screen: Write a review" loading="lazy" width="433" height="866" />
+                </div>
+                <p class="pp-shelf-cap">Write a review</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Recommended for you screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Mobile/Mobile_%E0%B9%81%E0%B8%99%E0%B8%B0%E0%B8%99%E0%B8%B3%E0%B8%A7%E0%B8%B4%E0%B8%8A%E0%B8%B2%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99.png" alt="PeterPlan mobile screen: Recommended for you" loading="lazy" width="390" height="3761" />
+                </div>
+                <p class="pp-shelf-cap">Recommended for you</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Timetable planner screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Mobile/Mobile_%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%99.png" alt="PeterPlan mobile screen: Timetable planner" loading="lazy" width="390" height="847" />
+                </div>
+                <p class="pp-shelf-cap">Timetable planner</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Add a course screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Mobile/%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%20%C2%B7%20Mobile%20401.png" alt="PeterPlan mobile screen: Add a course" loading="lazy" width="391" height="1011" />
+                </div>
+                <p class="pp-shelf-cap">Add a course</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Pick a section screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Mobile/%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%20%C2%B7%20Mobile%20402.png" alt="PeterPlan mobile screen: Pick a section" loading="lazy" width="390" height="991" />
+                </div>
+                <p class="pp-shelf-cap">Pick a section</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Planned timetable screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Mobile/%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%20%C2%B7%20Mobile.png" alt="PeterPlan mobile screen: Planned timetable" loading="lazy" width="390" height="848" />
+                </div>
+                <p class="pp-shelf-cap">Planned timetable</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">02</span>
+            <h3 class="case-sub-title">Desktop</h3>
+          </div>
+          <div class="pp-shelf-card">
+            <div class="pp-shelf-head">
+              <p class="pp-shelf-hint">Swipe sideways to browse, scroll inside a screen to see the whole page</p>
+              <div class="pp-shelf-nav">
+                <button type="button" class="pp-shelf-btn" data-dir="-1" aria-label="Previous desktop screens">&larr;</button>
+                <button type="button" class="pp-shelf-btn" data-dir="1" aria-label="Next desktop screens">&rarr;</button>
+              </div>
+            </div>
+            <ul class="pp-shelf" aria-label="Desktop screens" tabindex="0">
+              <li class="pp-shelf-item pp-shelf-item--desktop">
+                <div class="pp-screen" tabindex="0" aria-label="Course library screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Desktop/%E0%B8%84%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A7%E0%B8%B4%E0%B8%8A%E0%B8%B2_%E0%B9%80%E0%B8%A5%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%AA%E0%B8%B9%E0%B8%95%E0%B8%A3%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A72.png" alt="PeterPlan desktop screen: Course library" loading="lazy" width="1440" height="1443" />
+                </div>
+                <p class="pp-shelf-cap">Course library</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--desktop">
+                <div class="pp-screen" tabindex="0" aria-label="Course details screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Desktop/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%AD%E0%B8%B5%E0%B8%A2%E0%B8%94%E0%B8%A7%E0%B8%B4%E0%B8%8A%E0%B8%B2.png" alt="PeterPlan desktop screen: Course details" loading="lazy" width="1440" height="1782" />
+                </div>
+                <p class="pp-shelf-cap">Course details</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--desktop">
+                <div class="pp-screen" tabindex="0" aria-label="Admin: post news screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Desktop/Admin.png" alt="PeterPlan desktop screen: Admin: post news" loading="lazy" width="1440" height="1241" />
+                </div>
+                <p class="pp-shelf-cap">Admin: post news</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--desktop">
+                <div class="pp-screen" tabindex="0" aria-label="Admin: landing-page announcement screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Desktop/Admin02.png" alt="PeterPlan desktop screen: Admin: landing-page announcement" loading="lazy" width="1440" height="1241" />
+                </div>
+                <p class="pp-shelf-cap">Admin: landing-page announcement</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--desktop">
+                <div class="pp-screen" tabindex="0" aria-label="Admin: manage reviews screen, scroll to see the whole page">
+                  <img src="information/Peterpan/UI/Desktop/Admin03.png" alt="PeterPlan desktop screen: Admin: manage reviews" loading="lazy" width="1440" height="1241" />
+                </div>
+                <p class="pp-shelf-cap">Admin: manage reviews</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">03</span>
+            <h3 class="case-sub-title">Design system</h3>
+          </div>
+          <div class="pp-ds-grid">
+            <figure class="case-figure">
+              <img src="information/Peterpan/UI/Colorskub.png" alt="PeterPlan color palette" class="case-img" loading="lazy" width="1218" height="626" />
+            </figure>
+            <figure class="case-figure">
+              <img src="information/Peterpan/UI/Typography.png" alt="PeterPlan typography scale" class="case-img" loading="lazy" width="856" height="920" />
+            </figure>
+            <figure class="case-figure pp-ds-wide">
+              <img src="information/Peterpan/UI/Component.png" alt="PeterPlan UI components" class="case-img" loading="lazy" width="1793" height="703" />
+            </figure>
+          </div>
         </div>
       </section>
 

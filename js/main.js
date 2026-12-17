@@ -527,3 +527,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+// PeterPlan UI shelves: arrow buttons move one screen at a time
+document.querySelectorAll(".pp-shelf-card").forEach((card) => {
+  const shelf = card.querySelector(".pp-shelf");
+  const buttons = card.querySelectorAll(".pp-shelf-btn");
+  if (!shelf || !buttons.length) return;
+
+  const step = () => {
+    const item = shelf.querySelector(".pp-shelf-item");
+    const gap = parseFloat(getComputedStyle(shelf).columnGap) || 0;
+    return item ? item.getBoundingClientRect().width + gap : shelf.clientWidth * 0.8;
+  };
+
+  const update = () => {
+    const max = shelf.scrollWidth - shelf.clientWidth - 2;
+    buttons.forEach((btn) => {
+      const dir = Number(btn.dataset.dir);
+      btn.disabled = dir < 0 ? shelf.scrollLeft <= 2 : shelf.scrollLeft >= max;
+    });
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      shelf.scrollBy({ left: Number(btn.dataset.dir) * step(), behavior: "smooth" });
+    });
+  });
+
+  shelf.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+});

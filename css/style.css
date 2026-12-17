@@ -5318,3 +5318,161 @@ article.project-card {
     transform: rotate(90deg);
   }
 }
+
+/* PeterPlan: UI shelves. Fixed-size screens in one card, swipe sideways, scroll inside each screen */
+.pp-shelf-card {
+  margin-top: 14px;
+  padding: 16px 0 10px;
+  border-radius: 24px;
+  background: var(--accent-wash);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.pp-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px 12px;
+}
+
+.pp-shelf-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.pp-shelf-nav {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pp-shelf-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: #fff;
+  color: var(--accent-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pp-shelf-btn:hover,
+.pp-shelf-btn:focus-visible {
+  background: var(--accent);
+  color: #fff;
+}
+
+.pp-shelf-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: #fff;
+  color: var(--accent-ink);
+}
+
+.pp-shelf {
+  list-style: none;
+  margin: 0;
+  padding: 4px 20px 14px;
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 20px;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 45%, transparent) transparent;
+}
+
+.pp-shelf:focus-visible,
+.pp-phone:focus-visible,
+.pp-screen:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.pp-shelf-item {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.pp-shelf-item--phone {
+  width: 220px;
+}
+
+.pp-shelf-item--desktop {
+  width: min(560px, 78vw);
+}
+
+.pp-phone,
+.pp-screen {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  background: #fff;
+  scrollbar-width: none;
+}
+
+.pp-phone::-webkit-scrollbar,
+.pp-screen::-webkit-scrollbar {
+  display: none;
+}
+
+.pp-phone {
+  aspect-ratio: 390 / 844;
+  border: 7px solid #1f2937;
+  border-radius: 30px;
+  box-shadow: 0 12px 26px rgba(24, 59, 96, 0.14);
+}
+
+.pp-screen {
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 14px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 12px 26px rgba(24, 59, 96, 0.12);
+}
+
+.pp-phone img,
+.pp-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pp-shelf-cap {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-main);
+}
+
+.pp-ds-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.pp-ds-wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+  .pp-shelf-hint {
+    font-size: 0.72rem;
+  }
+
+  .pp-shelf-item--phone {
+    width: 190px;
+  }
+
+  .pp-ds-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
