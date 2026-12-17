@@ -5835,3 +5835,33 @@ article.project-card {
     transform: none;
   }
 }
+
+/* Thin line between "Thanks for reading!" and "Want to see another one?" */
+.case-end-divider {
+  width: 100%;
+  height: 0;
+  margin: 28px 0 24px;
+  border: 0;
+  border-top: 1px solid rgba(31, 36, 44, 0.12);
+}
+
+.case-end-divider + .case-end-lead {
+  margin-top: 0;
+}
+
+/* Contents list fades out at the ending; the All projects link stays */
+.case-toc {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.case-toc.is-past-end {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-toc {
+    transition: none;
+  }
+}

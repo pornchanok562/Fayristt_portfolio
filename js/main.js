@@ -441,6 +441,10 @@ document.addEventListener("DOMContentLoaded", () => {
       (heading) => heading.closest(".case-section") || heading
     );
 
+    // Hide the contents list once the reader reaches the ending
+    // ("Want to see another one?"); the All projects link stays.
+    const caseEndLead = document.querySelector(".case-end-lead");
+
     const updateReading = () => {
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
@@ -452,6 +456,16 @@ document.addEventListener("DOMContentLoaded", () => {
         if (section.getBoundingClientRect().top <= 140) current = i;
       });
       if (ratio > 0.995) current = sections.length - 1;
+      if (caseEndLead) {
+        const reachedEnd =
+          caseEndLead.getBoundingClientRect().top <= window.innerHeight * 0.75;
+        toc.classList.toggle("is-past-end", reachedEnd);
+        toc.setAttribute("aria-hidden", reachedEnd ? "true" : "false");
+        tocLinks.forEach((link) => {
+          if (reachedEnd) link.setAttribute("tabindex", "-1");
+          else link.removeAttribute("tabindex");
+        });
+      }
       tocLinks.forEach((link, i) => {
         const active = i === current;
         link.classList.toggle("is-active", active);
