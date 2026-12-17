@@ -585,3 +585,50 @@ document.querySelectorAll(".pp-shelf-card").forEach((card) => {
   window.addEventListener("resize", update);
   update();
 });
+
+// Cover clips (All Projects cards, case study heroes and endings) should play
+// by themselves on phones too. iPhones only autoplay a clip that is muted and
+// inline, so set that in code as well, try again when the clip comes into
+// view, and once more on the first tap or scroll (iPhone Low Power Mode
+// blocks autoplay until the visitor touches the page; the poster shows until then).
+document.addEventListener("DOMContentLoaded", () => {
+  const clips = Array.from(document.querySelectorAll("video[autoplay]"));
+  if (!clips.length) return;
+
+  const tryPlay = (v) => {
+    if (!v.paused || v.dataset.held === "true") return;
+    if (v.closest(".project-card.is-showing-note")) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+
+  clips.forEach((v) => {
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+    v.addEventListener("loadeddata", () => tryPlay(v), { once: true });
+    tryPlay(v);
+  });
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) tryPlay(e.target);
+      });
+    }, { threshold: 0.2 });
+    clips.forEach((v) => io.observe(v));
+  }
+
+  const kick = () => clips.forEach(tryPlay);
+  ["touchstart", "click", "scroll"].forEach((type) =>
+    window.addEventListener(type, kick, { once: true, passive: true })
+  );
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) kick();
+  });
+});
