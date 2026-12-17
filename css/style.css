@@ -5908,3 +5908,26 @@ article.project-card {
   color: #6b7280;
   font-size: 0.92rem;
 }
+
+/* Profile: jackpot code card centred on its own (To-Do list removed, Dec 17).
+   Width matches its old right-hand column: (row - gap) x 1.08 / 2. */
+.profile-jackpot {
+  margin-top: 96px;
+  display: flex;
+  justify-content: center;
+}
+
+.profile-jackpot .code-card {
+  width: calc((100% - clamp(40px, 7vw, 88px)) * 0.54);
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .profile-jackpot {
+    margin-top: 64px;
+  }
+
+  .profile-jackpot .code-card {
+    width: 100%;
+  }
+}

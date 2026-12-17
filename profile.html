@@ -251,53 +251,9 @@
         </section>
       </div>
 
-      <!-- To-do list + code card -->
-      <div class="profile-two-col profile-two-col--bottom">
-        <section class="todo-card" aria-labelledby="profile-todo-title">
-          <span class="profile-tape profile-tape--todo" aria-hidden="true"></span>
-          <h2 class="todo-title" id="profile-todo-title">To-Do list</h2>
-          <!-- The first two are done and locked. The rest can be ticked by
-               visitors; js/main.js keeps their ticks in their own browser. -->
-          <ul class="todo-list">
-            <li class="todo-item">
-              <label class="todo-label is-locked">
-                <input class="todo-input" type="checkbox" checked disabled />
-                <span class="todo-check" aria-hidden="true"></span>
-                <span class="todo-text">ค้นหาความชอบ และสายงานที่ใช่</span>
-              </label>
-            </li>
-            <li class="todo-item">
-              <label class="todo-label is-locked">
-                <input class="todo-input" type="checkbox" checked disabled />
-                <span class="todo-check" aria-hidden="true"></span>
-                <span class="todo-text">เรียนรู้ และฝึกทักษะ</span>
-              </label>
-            </li>
-            <li class="todo-item">
-              <label class="todo-label">
-                <input class="todo-input" type="checkbox" data-todo="internship" />
-                <span class="todo-check" aria-hidden="true"></span>
-                <span class="todo-text">เก็บประสบการณ์จากการฝึกงาน</span>
-              </label>
-            </li>
-            <li class="todo-item">
-              <label class="todo-label">
-                <input class="todo-input" type="checkbox" data-todo="real-work" />
-                <span class="todo-check" aria-hidden="true"></span>
-                <span class="todo-text">สร้างงานที่สามารถแก้ปัญหาได้จริง</span>
-              </label>
-            </li>
-            <li class="todo-item">
-              <label class="todo-label">
-                <input class="todo-input" type="checkbox" data-todo="career" />
-                <span class="todo-check" aria-hidden="true"></span>
-                <span class="todo-text">ก้าวสู่สายงาน</span>
-              </label>
-            </li>
-            <li class="todo-item todo-item--blank" aria-hidden="true"></li>
-          </ul>
-        </section>
-
+      <!-- Jackpot code card, centred on its own (To-Do list removed at their ask, Dec 17).
+           Same width as when it sat in the right column next to the To-Do list. -->
+      <div class="profile-jackpot">
         <!-- Code card: enter the code scratched off the ID card on the landing page.
              The right code flips the card to the jackpot side. -->
         <section class="code-card" aria-labelledby="code-card-title">
