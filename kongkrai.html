@@ -310,68 +310,81 @@
         </figure>
       </section>
 
-      <!-- Prototype UI -->
+      <!-- Prototype UI: same shelf layout as the PeterPlan UI section (their ask, Dec 17) -->
       <section class="case-section" aria-labelledby="sec-prototype">
         <h2 class="case-section-heading" id="sec-prototype">Prototype UI</h2>
         <p class="case-body">Customers order and follow their queue on their phone, while the stall runs the whole queue from one desktop screen.</p>
 
-        <!-- 01 Customer -->
         <div class="case-subsection">
           <div class="case-sub-title-row">
             <span class="case-step-num">01</span>
-            <h3 class="case-sub-title">Customer &middot; Mobile</h3>
+            <h3 class="case-sub-title">Mobile</h3>
           </div>
-          <ol class="kk-flow" aria-label="Customer ordering flow">
-            <li class="kk-flow-step">
-              <a class="kk-phone" href="information/KongKrai/UI/feed.png" target="_blank" rel="noopener">
-                <img src="information/KongKrai/UI/feed.png" alt="KongKrai live queue list on mobile" loading="lazy" width="448" height="961" />
-              </a>
-              <p class="kk-flow-caption"><span class="kk-flow-num">1</span><span class="kk-flow-title">See the queue</span>Every order shows its queue number and status, so nobody has to ask the cook.</p>
-            </li>
-            <li class="kk-flow-step">
-              <a class="kk-phone" href="information/KongKrai/UI/menu.png" target="_blank" rel="noopener">
-                <img src="information/KongKrai/UI/menu.png" alt="KongKrai menu grouped by dish type" loading="lazy" width="448" height="964" />
-              </a>
-              <p class="kk-flow-caption"><span class="kk-flow-num">2</span><span class="kk-flow-title">Pick a dish</span>Dishes are grouped by type and added with one tap.</p>
-            </li>
-            <li class="kk-flow-step">
-              <a class="kk-phone" href="information/KongKrai/UI/order%20detail.png" target="_blank" rel="noopener">
-                <img src="information/KongKrai/UI/order%20detail.png" alt="KongKrai order review with notes and amounts" loading="lazy" width="448" height="964" />
-              </a>
-              <p class="kk-flow-caption"><span class="kk-flow-num">3</span><span class="kk-flow-title">Review the order</span>Add a note for each dish and change the amount before sending.</p>
-            </li>
-            <li class="kk-flow-step">
-              <a class="kk-phone" href="information/KongKrai/UI/confirm.png" target="_blank" rel="noopener">
-                <img src="information/KongKrai/UI/confirm.png" alt="KongKrai contact form with name and phone number" loading="lazy" width="448" height="964" />
-              </a>
-              <p class="kk-flow-caption"><span class="kk-flow-num">4</span><span class="kk-flow-title">Confirm the order</span>A name and phone number tie the dish to the person who ordered it.</p>
-            </li>
-            <li class="kk-flow-step">
-              <a class="kk-phone" href="information/KongKrai/UI/order%20quick%20detail%20-%20pending.png" target="_blank" rel="noopener">
-                <img src="information/KongKrai/UI/order%20quick%20detail%20-%20pending.png" alt="KongKrai order detail for queue A68, still pending" loading="lazy" width="448" height="964" />
-              </a>
-              <p class="kk-flow-caption"><span class="kk-flow-num">5</span><span class="kk-flow-title">Check my order</span>Tap a queue number to see what was ordered and where it stands.</p>
-            </li>
-          </ol>
+          <div class="pp-shelf-card">
+            <div class="pp-shelf-head">
+              <p class="pp-shelf-hint">Swipe sideways to browse, scroll inside a screen to see the whole page</p>
+              <div class="pp-shelf-nav">
+                <button type="button" class="pp-shelf-btn" data-dir="-1" aria-label="Previous mobile screens">&larr;</button>
+                <button type="button" class="pp-shelf-btn" data-dir="1" aria-label="Next mobile screens">&rarr;</button>
+              </div>
+            </div>
+            <ul class="pp-shelf" aria-label="Mobile screens" tabindex="0">
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Live queue screen, scroll to see the whole page">
+                  <img src="information/KongKrai/UI/feed.png" alt="KongKrai mobile screen: Live queue" loading="lazy" width="448" height="961" />
+                </div>
+                <p class="pp-shelf-cap">Live queue</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Pick a dish screen, scroll to see the whole page">
+                  <img src="information/KongKrai/UI/menu.png" alt="KongKrai mobile screen: Pick a dish" loading="lazy" width="448" height="964" />
+                </div>
+                <p class="pp-shelf-cap">Pick a dish</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Review the order screen, scroll to see the whole page">
+                  <img src="information/KongKrai/UI/order%20detail.png" alt="KongKrai mobile screen: Review the order" loading="lazy" width="448" height="964" />
+                </div>
+                <p class="pp-shelf-cap">Review the order</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Confirm with name and phone screen, scroll to see the whole page">
+                  <img src="information/KongKrai/UI/confirm.png" alt="KongKrai mobile screen: Confirm with name and phone" loading="lazy" width="448" height="964" />
+                </div>
+                <p class="pp-shelf-cap">Confirm with name and phone</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Check my order screen, scroll to see the whole page">
+                  <img src="information/KongKrai/UI/order%20quick%20detail%20-%20pending.png" alt="KongKrai mobile screen: Check my order" loading="lazy" width="448" height="964" />
+                </div>
+                <p class="pp-shelf-cap">Check my order</p>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <!-- 02 Seller -->
         <div class="case-subsection">
           <div class="case-sub-title-row">
             <span class="case-step-num">02</span>
-            <h3 class="case-sub-title">Seller &middot; Desktop</h3>
+            <h3 class="case-sub-title">Desktop</h3>
           </div>
-          <p class="case-body">The cook sees how many queues are waiting, opens the dish being cooked with its note and box or plate choice, and ticks it done.</p>
-          <figure class="case-figure kk-desktop">
-            <img
-              src="information/KongKrai/UI/DesktopForStore/show_only_cooking.png"
-              alt="KongKrai store screen on desktop with the queue list and the dish being cooked opened"
-              class="case-img"
-              loading="lazy"
-              width="1440"
-              height="1865"
-            />
-          </figure>
+          <div class="pp-shelf-card">
+            <div class="pp-shelf-head">
+              <p class="pp-shelf-hint">Swipe sideways to browse, scroll inside a screen to see the whole page</p>
+              <div class="pp-shelf-nav">
+                <button type="button" class="pp-shelf-btn" data-dir="-1" aria-label="Previous desktop screens">&larr;</button>
+                <button type="button" class="pp-shelf-btn" data-dir="1" aria-label="Next desktop screens">&rarr;</button>
+              </div>
+            </div>
+            <ul class="pp-shelf" aria-label="Desktop screens" tabindex="0">
+              <li class="pp-shelf-item pp-shelf-item--desktop">
+                <div class="pp-screen" tabindex="0" aria-label="Store: cooking queue screen, scroll to see the whole page">
+                  <img src="information/KongKrai/UI/DesktopForStore/show_only_cooking.png" alt="KongKrai desktop screen for the store: queue list with the dish being cooked opened" loading="lazy" width="1440" height="1865" />
+                </div>
+                <p class="pp-shelf-cap">Store: cooking queue</p>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
