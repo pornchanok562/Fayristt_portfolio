@@ -4395,3 +4395,27 @@ article.project-card {
     --nav-col: min(920px, calc(100vw - 480px));
   }
 }
+
+/* =========================================
+   Current page in the top bar: a clear pink pill, not just an underline
+   ========================================= */
+.main-nav-item {
+  border: 1.5px solid transparent;
+}
+
+.main-nav-item.is-active,
+.main-nav-item.is-active:hover {
+  background-color: #fde3f4;
+  border-color: #f4a6dc;
+  box-shadow: 0 3px 0 rgba(226, 85, 184, 0.28);
+}
+
+.main-nav-item.is-active .main-nav-label {
+  background-image: none;
+  color: #a8297f;
+  font-weight: 600;
+}
+
+.main-nav-item.is-active .main-nav-icon-wrap {
+  transform: rotate(-6deg);
+}
