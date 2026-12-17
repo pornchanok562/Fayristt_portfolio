@@ -87,8 +87,14 @@
         <p class="pp-status"><span class="project-status-dot" aria-hidden="true"></span>In progress</p>
 
         <div class="case-hero-media">
-          <!-- TODO: cover image or video (for example the PETERPLAN cover slide or a UI mockup) as <img class="case-hero-video"> -->
-          <div class="case-illustration-placeholder case-illustration-placeholder--hero">Cover image coming soon</div>
+          <video
+            class="case-hero-video"
+            src="information/Peterpan/Cover_PeterPlan.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+          ></video>
         </div>
       </header>
 
@@ -258,9 +264,8 @@
           <div class="persona-card">
             <div class="persona-profile">
               <div class="persona-avatar-wrap">
-                <p class="persona-heading"><span class="persona-heading-name">Pan</span><span class="persona-heading-role">Third-year student</span></p>
-                <!-- TODO: persona illustration (720 x 955, like the Glaigan and KongKrai avatars) -->
-                <div class="case-illustration-placeholder pp-avatar-placeholder">Avatar</div>
+                <p class="persona-heading visually-hidden"><span class="persona-heading-name">Pan</span><span class="persona-heading-role">Third-year student</span></p>
+                <img src="information/Peterpan/Persona_Pan.webp" alt="Illustration of Pan, a third-year student holding his phone" class="persona-avatar" loading="lazy" width="1632" height="2498" />
               </div>
               <div class="persona-meta"><ul class="persona-tags"><li>Picky about electives</li><li>Reads reviews</li><li>Hates dropping courses</li></ul>
               <dl class="persona-facts"><div class="persona-fact"><dt>Name</dt><dd>Pan</dd></div><div class="persona-fact"><dt>Age</dt><dd>20</dd></div><div class="persona-fact"><dt>Gender</dt><dd>Male</dd></div><div class="persona-fact"><dt>Study</dt><dd>Third-year university student</dd></div></dl></div>
@@ -290,9 +295,8 @@
           <div class="persona-card">
             <div class="persona-profile">
               <div class="persona-avatar-wrap">
-                <p class="persona-heading"><span class="persona-heading-name">Pete</span><span class="persona-heading-role">Third-year student</span></p>
-                <!-- TODO: persona illustration (720 x 955) -->
-                <div class="case-illustration-placeholder pp-avatar-placeholder">Avatar</div>
+                <p class="persona-heading visually-hidden"><span class="persona-heading-name">Pete</span><span class="persona-heading-role">Third-year student</span></p>
+                <img src="information/Peterpan/Persona_pete.webp" alt="Illustration of Pete, a third-year student holding his phone" class="persona-avatar" loading="lazy" width="1632" height="2498" />
               </div>
               <div class="persona-meta"><ul class="persona-tags"><li>Curious</li><li>Cross-faculty</li><li>Tired of paperwork</li></ul>
               <dl class="persona-facts"><div class="persona-fact"><dt>Name</dt><dd>Pete</dd></div><div class="persona-fact"><dt>Age</dt><dd>20</dd></div><div class="persona-fact"><dt>Gender</dt><dd>Male</dd></div><div class="persona-fact"><dt>Study</dt><dd>Third-year university student</dd></div></dl></div>
@@ -833,45 +837,38 @@
         </div>
 
         <h4 class="case-sub-title pp-ut-heading">What we found</h4>
-        <ol class="pp-find-list">
-          <li class="pp-find"><h4 class="pp-find-title">Color sent the wrong signal</h4><p>Required-course tags looked less &ldquo;required&rdquo; than electives, their red clashed with other red states, and time clashes and notifications didn&rsquo;t stand out clearly.</p></li>
-          <li class="pp-find"><h4 class="pp-find-title">Users lost their place</h4><p>The menu didn&rsquo;t show which page was active, saved sections weren&rsquo;t clear, and some testers needed time to understand what to do first.</p></li>
-        </ol>
-
-        <h4 class="case-sub-title pp-ut-heading">Before &amp; After</h4>
-        <ol class="pp-ba-list">
-          <li class="pp-ba-pair">
-            <div class="pp-ba-side">
-              <p class="pp-ba-label">Before</p>
-              <div class="case-illustration-placeholder pp-ba-img">Before image coming</div>
+        <ol class="pp-found">
+          <li class="pp-found-item">
+            <div class="pp-find">
+              <h4 class="pp-find-title">Color sent the wrong signal</h4>
+              <p>Required-course tags looked less &ldquo;required&rdquo; than electives, their red clashed with other red states, and time clashes and notifications didn&rsquo;t stand out clearly.</p>
             </div>
-            <div class="pp-ba-side">
-              <p class="pp-ba-label pp-ba-label--after">After</p>
-              <div class="case-illustration-placeholder pp-ba-img">After image coming</div>
-            </div>
-            <p class="pp-ba-caption"><strong class="pp-ba-key">Before:</strong> required-course tags looked less &ldquo;required&rdquo; than elective ones.<br /><strong class="pp-ba-key">After:</strong> <span class="pp-mock">what changed</span></p>
+          <div class="pp-ba-pair pp-ba-pair--noti">
+            <figure class="pp-ba-side">
+              <div class="pp-ba-frame"><img src="information/Peterpan/BeforeAfter/Before_noti.png" alt="Notification list before the change: plain black titles with a refund note in red" class="pp-ba-shot" loading="lazy" width="417" height="371" /></div>
+              <figcaption class="pp-ba-caption"><strong class="pp-ba-key">Before.</strong> Every notice looked the same, and the only red was a side note about refunds, so it read like a warning.</figcaption>
+            </figure>
+            <figure class="pp-ba-side pp-ba-side--after">
+              <div class="pp-ba-frame"><img src="information/Peterpan/BeforeAfter/After_noti.png" alt="Notification list after the change: an Important tag, red underlined titles and a publish date on each notice" class="pp-ba-shot" loading="lazy" width="344" height="371" /></div>
+              <figcaption class="pp-ba-caption"><strong class="pp-ba-key">After.</strong> An &ldquo;Important&rdquo; tag and a red title mark what matters, the side note goes back to plain text, and each notice shows when it was posted.</figcaption>
+            </figure>
+          </div>
           </li>
-          <li class="pp-ba-pair">
-            <div class="pp-ba-side">
-              <p class="pp-ba-label">Before</p>
-              <div class="case-illustration-placeholder pp-ba-img">Before image coming</div>
+          <li class="pp-found-item">
+            <div class="pp-find">
+              <h4 class="pp-find-title">Users lost their place</h4>
+              <p>The menu didn&rsquo;t show which page was active, saved sections weren&rsquo;t clear, and some testers needed time to understand what to do first.</p>
             </div>
-            <div class="pp-ba-side">
-              <p class="pp-ba-label pp-ba-label--after">After</p>
-              <div class="case-illustration-placeholder pp-ba-img">After image coming</div>
-            </div>
-            <p class="pp-ba-caption"><strong class="pp-ba-key">Before:</strong> the menu didn&rsquo;t show which page users were on.<br /><strong class="pp-ba-key">After:</strong> <span class="pp-mock">what changed</span></p>
-          </li>
-          <li class="pp-ba-pair">
-            <div class="pp-ba-side">
-              <p class="pp-ba-label">Before</p>
-              <div class="case-illustration-placeholder pp-ba-img">Before image coming</div>
-            </div>
-            <div class="pp-ba-side">
-              <p class="pp-ba-label pp-ba-label--after">After</p>
-              <div class="case-illustration-placeholder pp-ba-img">After image coming</div>
-            </div>
-            <p class="pp-ba-caption"><strong class="pp-ba-key">Before:</strong> users couldn&rsquo;t tell why a course ranked first in the AI recommendations.<br /><strong class="pp-ba-key">After:</strong> <span class="pp-mock">what changed</span></p>
+          <div class="pp-ba-pair pp-ba-pair--menu">
+            <figure class="pp-ba-side">
+              <div class="pp-ba-frame"><img src="information/Peterpan/BeforeAfter/Before_Mobile%20header.png" alt="Mobile menu before the change: every item looks the same" class="pp-ba-shot" loading="lazy" width="400" height="892" /></div>
+              <figcaption class="pp-ba-caption"><strong class="pp-ba-key">Before.</strong> Every item in the menu looked the same, so nothing showed which page you were on.</figcaption>
+            </figure>
+            <figure class="pp-ba-side pp-ba-side--after">
+              <div class="pp-ba-frame"><img src="information/Peterpan/BeforeAfter/After_header.png" alt="Mobile menu after the change: the current page, Home, is highlighted in orange" class="pp-ba-shot" loading="lazy" width="400" height="892" /></div>
+              <figcaption class="pp-ba-caption"><strong class="pp-ba-key">After.</strong> The page you&rsquo;re on is highlighted in orange, so you can always see where you are.</figcaption>
+            </figure>
+          </div>
           </li>
         </ol>
 

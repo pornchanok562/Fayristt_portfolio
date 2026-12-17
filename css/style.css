@@ -4680,6 +4680,7 @@ article.project-card {
 
 .pp-find {
   counter-increment: pp-f;
+  margin: 0;
   position: relative;
   padding: 14px 16px 14px 50px;
   border-radius: 16px;
@@ -4719,51 +4720,92 @@ article.project-card {
   }
 }
 
-/* Usability test: before / after pairs */
-.pp-ba-list {
+/* Usability test: each finding with its before / after screens */
+.pp-found {
   list-style: none;
+  counter-reset: pp-f;
   display: grid;
-  gap: 22px;
+  gap: 34px;
   margin-top: 16px;
+}
+
+.pp-found-item {
+  display: grid;
+  gap: 16px;
 }
 
 .pp-ba-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 16px;
-  padding: 18px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.66);
-  box-shadow: 0 10px 22px rgba(24, 59, 96, 0.07);
+  gap: 16px;
 }
 
-.pp-ba-label {
-  display: inline-block;
-  margin-bottom: 8px;
-  padding: 3px 11px;
-  border-radius: 999px;
-  background: #eceef1;
-  color: #4b5563;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.pp-ba-side {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
 }
 
-.pp-ba-label--after {
-  background: var(--accent-soft);
-  color: var(--accent-ink);
+.pp-ba-frame {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 22px 18px;
+  border-radius: 26px;
+  border: 2px solid #d9dde3;
+  background: #f1f2f4;
 }
 
-.pp-ba-img {
-  aspect-ratio: 4 / 3;
+.pp-ba-side--after .pp-ba-frame {
+  border-color: var(--accent-soft);
+  background: var(--accent-wash);
+}
+
+.pp-ba-shot {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.pp-ba-pair--menu .pp-ba-shot {
+  width: 100%;
+  max-width: 240px;
+  border-radius: 14px;
+}
+
+.pp-ba-pair--noti .pp-ba-frame {
+  aspect-ratio: 5 / 4;
+}
+
+.pp-ba-pair--noti .pp-ba-shot {
+  width: auto;
+  max-height: 240px;
 }
 
 .pp-ba-caption {
-  grid-column: 1 / -1;
   font-size: 0.9rem;
   line-height: 1.55;
   color: #374151;
+}
+
+@media (max-width: 560px) {
+  .pp-ba-pair {
+    gap: 10px;
+  }
+
+  .pp-ba-frame {
+    padding: 14px 10px;
+    border-radius: 18px;
+  }
+
+  .pp-ba-pair--noti .pp-ba-shot {
+    max-height: 150px;
+  }
+
+  .pp-ba-caption {
+    font-size: 0.82rem;
+  }
 }
 
 /* Use case */
