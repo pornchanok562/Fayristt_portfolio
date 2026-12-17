@@ -6492,7 +6492,7 @@ article.project-card {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 9px 18px 9px 11px;
+  padding: 13px 24px;
   border-radius: 999px;
   font-family: var(--font-sans);
   font-size: 0.95rem;
@@ -6532,17 +6532,6 @@ article.project-card {
 .landing-btn:focus-visible {
   outline: 2px solid #e255b8;
   outline-offset: 3px;
-}
-
-.landing-btn-icon {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-}
-
-.landing-btn-icon--profile {
-  border-radius: 8px;
-  background: #fff;
 }
 
 .landing-btn-arrow {
