@@ -7906,7 +7906,11 @@ body.zoom-locked {
 }
 
 /* Profile photo: portrait frame for their portrait photo (Dec 24) */
-.profile-photo--portrait {
+/* height: auto matters: the <img> carries height="900", which would otherwise
+   make the photo 900px tall whatever its width (the "stretched" look) */
+.profile-photo.profile-photo--portrait {
+  width: 100%;
+  height: auto !important;
   aspect-ratio: 4 / 5;
   object-position: center 30%;
   background: #eef2f8;
@@ -7920,6 +7924,8 @@ body.zoom-locked {
 }
 
 .profile-photo-frame.profile-photo-frame--portrait {
+  align-self: center;
+  height: auto;
   width: 250px !important;
   max-width: 100% !important;
   justify-self: center;
