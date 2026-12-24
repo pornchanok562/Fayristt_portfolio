@@ -25,7 +25,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261224a" />
+  <link rel="stylesheet" href="css/style.css?v=20261224b" />
 </head>
 <body class="page-case-study page-glaigan">
   <!-- Top Navigation Bar -->
@@ -351,16 +351,79 @@
           </div>
         </div>
 
-        <!-- 02 User Flow (in progress: "Coming soon" until the images come, their ask Dec 17) -->
+        <!-- 02 User Flow (their flow, step 7 confirmed on the call Dec 24) -->
         <div class="case-subsection">
           <div class="case-sub-title-row">
             <span class="case-step-num">02</span>
             <h3 class="case-sub-title">User Flow</h3>
           </div>
-          <div class="case-coming-soon">
-          <span class="case-coming-soon-badge"><span class="case-coming-soon-star" aria-hidden="true"></span>Coming soon</span>
-          <p class="case-coming-soon-text">The full user flow is being polished. Check back soon.</p>
+          <p class="case-body">Two journeys meet in one chat: the person <strong>asking for help</strong> and the neighbor who <strong>steps in to help</strong>.</p>
+          <div class="uflow">
+            <article class="uflow-lane uflow-lane--ask" aria-labelledby="uflow-ask-title">
+              <header class="uflow-head">
+                <span class="uflow-kicker">Flow 1</span>
+                <h4 class="uflow-title" id="uflow-ask-title">Asking for help</h4>
+              </header>
+              <ol class="uflow-steps">
+                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">1</span><p><strong>Open the app.</strong> The home feed shows posts within 2 km.</p></li>
+                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">2</span><p><strong>Tap + Create</strong> and choose the <span class="uflow-chip">Need help</span> type.</p></li>
+                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">3</span><p><strong>Set it up:</strong> how long it shows, up to 2 tags, anonymous or not. Then Next.</p></li>
+                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">4</span><p><strong>Write the post,</strong> add a photo and Post. It needs points; at 0, only <span class="uflow-chip uflow-chip--soft">General</span> posts.</p></li>
+                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">5</span><p><strong>A helper sends a DM,</strong> and the two of you chat.</p></li>
+                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">6</span><p><strong>Tap End chat,</strong> mark the post as <span class="uflow-chip uflow-chip--done">Helped</span> and review the helper.</p></li>
+                <li class="uflow-step uflow-step--key"><span class="uflow-num" aria-hidden="true">7</span><p><strong>Points move from you to the helper</strong> once you confirm. You can add them as a friend.</p></li>
+              </ol>
+            </article>
+
+            <article class="uflow-lane uflow-lane--help" aria-labelledby="uflow-help-title">
+              <header class="uflow-head">
+                <span class="uflow-kicker">Flow 2</span>
+                <h4 class="uflow-title" id="uflow-help-title">Helping someone</h4>
+              </header>
+              <ol class="uflow-steps">
+                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">1</span><p><strong>Browse the home feed,</strong> filter by tag or search.</p></li>
+                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">2</span><p><strong>Open a</strong> <span class="uflow-chip">Need help</span> <strong>post</strong> and send a DM. No need to be friends first.</p></li>
+                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">3</span><p><strong>Help in the chat.</strong> The asker ends the chat and confirms.</p></li>
+                <li class="uflow-step uflow-step--key"><span class="uflow-num" aria-hidden="true">4</span><p><strong>Get points and a review badge.</strong> You can add them as a friend.</p></li>
+              </ol>
+            </article>
+          </div>
         </div>
+
+        <!-- 03 Points system (their rules, Dec 15; no amounts per help on purpose) -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">03</span>
+            <h3 class="case-sub-title">How points work</h3>
+          </div>
+          <p class="case-body">Points keep <strong>asking and helping in balance</strong>. They can&rsquo;t be traded for rewards.</p>
+          <ol class="pts">
+            <li class="pts-card">
+              <span class="pts-step" aria-hidden="true">Start</span>
+              <div class="pts-visual" aria-hidden="true"><span class="pts-coin">10</span></div>
+              <h4 class="pts-title">Everyone starts at 10</h4>
+              <p class="pts-text">Every new neighbor gets the same 10 points.</p>
+            </li>
+            <li class="pts-card">
+              <span class="pts-step" aria-hidden="true">Help</span>
+              <div class="pts-visual pts-visual--move" aria-hidden="true">
+                <span class="pts-person">Asker<em>&minus; pts</em></span>
+                <span class="pts-arrow"><span class="pts-dot"></span></span>
+                <span class="pts-person pts-person--helper">Helper<em>+ pts</em></span>
+              </div>
+              <h4 class="pts-title">Points move when help lands</h4>
+              <p class="pts-text">When the asker confirms <strong>Helped</strong>, points go from the asker to the helper.</p>
+            </li>
+            <li class="pts-card pts-card--zero">
+              <span class="pts-step" aria-hidden="true">At 0</span>
+              <div class="pts-visual pts-visual--zero" aria-hidden="true">
+                <span class="pts-chip pts-chip--off">Need help</span>
+                <span class="pts-chip pts-chip--on">General</span>
+              </div>
+              <h4 class="pts-title">At 0, help someone first</h4>
+              <p class="pts-text">You can&rsquo;t ask for help, but you can still post <strong>General</strong>.</p>
+            </li>
+          </ol>
         </div>
       </section>
 
