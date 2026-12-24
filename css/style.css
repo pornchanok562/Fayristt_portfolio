@@ -7661,3 +7661,72 @@ body.zoom-locked {
     grid-template-columns: 1fr;
   }
 }
+
+/* Glaigan: Prototyping + final screens, written ahead of the pictures (Dec 24) */
+.gl-ready[hidden] {
+  display: none;
+}
+
+.gl-loop {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 16px;
+}
+
+.gl-loop li {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-ink, #b3245b);
+  background: var(--accent-wash, #fff2f6);
+  border: 1px solid color-mix(in srgb, var(--accent, #e0558a) 30%, transparent);
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+
+.gl-loop li:not(:last-child)::after {
+  content: "\2192";
+  margin-left: 10px;
+  color: #9aa0a8;
+  font-weight: 400;
+}
+
+.gl-media {
+  margin-top: 14px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 8px 24px rgba(24, 59, 96, 0.06);
+}
+
+.gl-media img,
+.gl-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.gl-media-cap {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #5b616b;
+  text-align: center;
+}
+
+.gl-screen-notes {
+  margin: 14px 0 0 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.gl-screen-notes strong {
+  color: #1f242c;
+}

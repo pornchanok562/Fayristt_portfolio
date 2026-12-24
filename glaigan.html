@@ -25,7 +25,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261224c" />
+  <link rel="stylesheet" href="css/style.css?v=20261224d" />
 </head>
 <body class="page-case-study page-glaigan">
   <!-- Top Navigation Bar -->
@@ -427,12 +427,33 @@
         </div>
       </section>
 
-      <!-- Prototyping (in progress) -->
+      <!-- Prototyping (in progress). Text is written and waiting (Dec 24).
+           When the video and picture are ready: put them in the two IMG slots,
+           take "hidden" off <div class="gl-ready">, and delete the Coming soon box. -->
       <section class="case-section" aria-labelledby="sec-prototype">
         <h2 class="case-section-heading" id="sec-prototype">Prototyping</h2>
         <div class="case-coming-soon">
           <span class="case-coming-soon-badge"><span class="case-coming-soon-star" aria-hidden="true"></span>Coming soon</span>
           <p class="case-coming-soon-text">The clickable prototype is on its way. Check back soon.</p>
+        </div>
+
+        <div class="gl-ready" hidden>
+          <p class="case-body">A clickable prototype in Figma that walks through <strong>the ask-for-help loop</strong>, from finding a post to thanking the helper.</p>
+          <ol class="gl-loop" aria-label="What the prototype covers">
+            <li>Home feed</li>
+            <li>Create post</li>
+            <li>Chat</li>
+            <li>End chat &amp; review</li>
+            <li>Profile points</li>
+          </ol>
+          <figure class="gl-media gl-media--video">
+            <!-- IMG: proto-walkthrough (video or GIF of the clickable prototype) -->
+            <figcaption class="gl-media-cap">Walking through the loop in the clickable prototype</figcaption>
+          </figure>
+          <figure class="gl-media">
+            <!-- IMG: proto-overview (picture of the prototype flow in Figma) -->
+            <figcaption class="gl-media-cap">How the screens connect in Figma</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -573,7 +594,9 @@
           </ul>
         </div>
 
-        <!-- 03 Final screens & design system (still in progress) -->
+        <!-- 03 Final screens & design system (still in progress). PeterPlan layout (their rule, Dec 17).
+             When the screens are ready: put each picture in its IMG slot (an <img> inside .pp-phone),
+             take "hidden" off <div class="gl-ready">, and delete the Coming soon box. -->
         <div class="case-subsection">
           <div class="case-sub-title-row">
             <span class="case-step-num">03</span>
@@ -582,6 +605,72 @@
           <div class="case-coming-soon">
             <span class="case-coming-soon-badge"><span class="case-coming-soon-star" aria-hidden="true"></span>Coming soon</span>
             <p class="case-coming-soon-text">The final screens and design system are on their way. Check back soon.</p>
+          </div>
+
+          <div class="gl-ready" hidden>
+            <p class="case-body">Seven key screens, in the order someone asks for help and gets it.</p>
+            <div class="pp-shelf-card">
+              <div class="pp-shelf-head">
+                <p class="pp-shelf-hint">Swipe sideways to browse, scroll inside a screen to see the whole page</p>
+                <div class="pp-shelf-nav">
+                  <button type="button" class="pp-shelf-btn" data-dir="-1" aria-label="Previous screens">&larr;</button>
+                  <button type="button" class="pp-shelf-btn" data-dir="1" aria-label="Next screens">&rarr;</button>
+                </div>
+              </div>
+              <ul class="pp-shelf" aria-label="Glaigan mobile screens" tabindex="0">
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Home feed screen, scroll to see the whole page">
+                  <!-- IMG: ui-home-feed -->
+                </div>
+                <p class="pp-shelf-cap">Home feed</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Post detail screen, scroll to see the whole page">
+                  <!-- IMG: ui-post-detail -->
+                </div>
+                <p class="pp-shelf-cap">Post detail</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Create post screen, scroll to see the whole page">
+                  <!-- IMG: ui-create-post -->
+                </div>
+                <p class="pp-shelf-cap">Create post</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Write post screen, scroll to see the whole page">
+                  <!-- IMG: ui-write-post -->
+                </div>
+                <p class="pp-shelf-cap">Write post</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Chat screen, scroll to see the whole page">
+                  <!-- IMG: ui-chat -->
+                </div>
+                <p class="pp-shelf-cap">Chat</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="End chat &amp; review screen, scroll to see the whole page">
+                  <!-- IMG: ui-end-review -->
+                </div>
+                <p class="pp-shelf-cap">End chat &amp; review</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--phone">
+                <div class="pp-phone" tabindex="0" aria-label="Profile &amp; points screen, scroll to see the whole page">
+                  <!-- IMG: ui-profile-points -->
+                </div>
+                <p class="pp-shelf-cap">Profile &amp; points</p>
+              </li>
+              </ul>
+            </div>
+            <ol class="gl-screen-notes" aria-label="What each screen does">
+              <li><strong>Home feed:</strong> Posts within 2 km, filtered by type, with Need help and Helped labels.</li>
+              <li><strong>Post detail:</strong> The post with an Offer help button.</li>
+              <li><strong>Create post:</strong> Choose the type, how long it shows and whether it&rsquo;s anonymous.</li>
+              <li><strong>Write post:</strong> Write the post and add a photo.</li>
+              <li><strong>Chat:</strong> The post pinned at the top, friends and everyone else in separate tabs.</li>
+              <li><strong>End chat &amp; review:</strong> Mark it as Helped and review with praise badges.</li>
+              <li><strong>Profile &amp; points:</strong> Points, times helped and praise badges.</li>
+            </ol>
           </div>
         </div>
       </section>
