@@ -7904,3 +7904,22 @@ body.zoom-locked {
   visibility: hidden;
   animation: none !important;
 }
+
+/* Profile photo: portrait frame for their portrait photo (Dec 24) */
+.profile-photo--portrait {
+  aspect-ratio: 4 / 5;
+  object-position: center 30%;
+  background: #eef2f8;
+}
+
+.profile-photo-frame:has(.profile-photo--portrait) {
+  width: 100%;
+  max-width: 380px;
+  justify-self: center;
+}
+
+@media (max-width: 760px) {
+  .profile-photo-frame:has(.profile-photo--portrait) {
+    max-width: 300px;
+  }
+}
