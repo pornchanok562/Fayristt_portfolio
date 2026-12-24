@@ -8396,3 +8396,51 @@ body.zoom-locked {
   background: #fde7ef;
   color: #b3245b;
 }
+
+/* Profile check-in card on phones (Dec 24, from their iPhone screenshot): it was
+   wider than the screen because the long button text would not wrap. Stack the
+   buttons full width and let everything shrink to the phone. */
+.profile-jackpot,
+.profile-jackpot .code-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 760px) {
+  .code-card-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .code-face {
+    min-width: 0;
+    padding: 28px 28px 26px;
+  }
+
+  .code-face--front .code-title {
+    font-size: 1.08rem;
+  }
+
+  .code-face--front .code-inputs {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .code-face--front .code-digit {
+    width: 34px;
+    height: 42px;
+    font-size: 1.5rem;
+  }
+
+  .code-face--front .code-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .code-face--front .code-btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}

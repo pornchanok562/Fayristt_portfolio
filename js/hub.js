@@ -12,7 +12,7 @@
   const links = Array.from(document.querySelectorAll(".main-nav-item[data-hub-link]"));
 
   const THRESHOLD_WHEEL = 520; // wheel/trackpad distance to pass a part's end
-  const THRESHOLD_TOUCH = 170; // finger distance (px) to pass a part's end
+  const THRESHOLD_TOUCH = 150; // finger distance (px) to pass a part's end, summed over quick swipes
   const HOLD_MS = 320; // the page "holds" this long at the end before pulling counts
   const RESIST = 0.32; // how far the page moves for each unit of pull
 
@@ -149,8 +149,12 @@
   let lastInput = 0;
   let edgeSince = { bottom: 0, top: 0 };
 
-  const atBottom = () => window.innerHeight + window.scrollY >= root.scrollHeight - 3;
-  const atTop = () => window.scrollY <= 2;
+  // iPhone Safari: the toolbar grows and shrinks at the ends of a page and scroll
+  // positions can be fractions, so allow some slack and use the visible height.
+  const viewH = () => Math.max(window.innerHeight, window.visualViewport ? window.visualViewport.height : 0);
+  const maxScroll = () => Math.max(root.scrollHeight, document.body.scrollHeight) - viewH();
+  const atBottom = () => window.scrollY >= maxScroll() - 12;
+  const atTop = () => window.scrollY <= 4;
   const idx = () => ids.indexOf(current);
   const blocked = () =>
     busy ||
@@ -259,7 +263,13 @@
   );
 
   // Fingers (iPhone and other touch screens)
+  // On a real phone people swipe in short flicks, not one long drag, so the pull is
+  // added up over flicks that come close together, and a fast flick counts extra.
+  // It springs back only after the finger has stayed off for a moment.
   let t = null;
+  let touchSpring = null;
+  const TOUCH_SPRING_MS = 700;
+
   window.addEventListener(
     "touchstart",
     (e) => {
@@ -267,7 +277,13 @@
       if (blocked() || e.touches.length !== 1) { t = null; return; }
       if (e.target.closest && e.target.closest(".scratch-canvas")) { t = null; return; } // scratching, not paging
       const p = e.touches[0];
-      t = { x: p.clientX, y: p.clientY, anchor: null, dirLock: null, startedAtEdge: atBottom() || atTop() };
+      clearTimeout(touchSpring);
+      // carry on from the last flick if we are still at the same end
+      let base = 0;
+      if (pull > 0 && atBottom()) base = pull;
+      else if (pull < 0 && atTop()) base = pull;
+      else if (pull) { pull = 0; paint(1); }
+      t = { x: p.clientX, y: p.clientY, anchor: null, dirLock: null, base, moves: [] };
     },
     { passive: true }
   );
@@ -294,27 +310,44 @@
         if (up && canNext && atBottom()) { t.anchor = p.clientY; t.edge = 1; }
         else if (!up && canPrev && atTop()) { t.anchor = p.clientY; t.edge = -1; }
         else return;
+        if (t.base * t.edge < 0) t.base = 0;
       }
       const d = t.anchor - p.clientY; // + = toward next
-      if (d * t.edge <= 0) {
+      if (d * t.edge < 0) {
         // finger went back the other way: let the page scroll normally again
         if (pull) { pull = 0; paint(1); }
         t.anchor = null;
+        t.base = 0;
         return;
       }
       if (e.cancelable) e.preventDefault(); // hold the page still while pulling
-      pull = d;
-      t.armed = Math.abs(pull) >= THRESHOLD_TOUCH;
+      pull = t.base + d;
+      t.moves.push({ y: p.clientY, at: performance.now() });
+      if (t.moves.length > 6) t.moves.shift();
       paint(THRESHOLD_TOUCH);
     },
     { passive: false }
   );
 
   const endTouch = () => {
-    // past the line when the finger lets go: change page; otherwise spring back
-    if (t && t.armed && !busy && tryPass(THRESHOLD_TOUCH)) { t = null; return; }
-    if (t && pull && !busy) resetPull(false);
+    if (!t) return;
+    const was = t;
     t = null;
+    if (busy || !pull) return;
+    // a fast flick at the end counts extra
+    const m = was.moves;
+    if (m.length >= 2) {
+      const first = m[0], last = m[m.length - 1];
+      const ms = Math.max(1, last.at - first.at);
+      const v = (first.y - last.y) / ms; // px per ms, + = toward next
+      if (performance.now() - last.at < 120 && Math.abs(v) > 0.5 && v * pull > 0) {
+        pull += Math.sign(pull) * Math.min(60, Math.abs(v) * 40);
+      }
+    }
+    if (tryPass(THRESHOLD_TOUCH)) return;
+    paint(THRESHOLD_TOUCH);
+    clearTimeout(touchSpring);
+    touchSpring = setTimeout(() => { if (!t && pull && !busy) resetPull(false); }, TOUCH_SPRING_MS);
   };
   window.addEventListener("touchend", endTouch, { passive: true });
   window.addEventListener("touchcancel", endTouch, { passive: true });
