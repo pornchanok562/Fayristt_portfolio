@@ -7898,3 +7898,9 @@ body.zoom-locked {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* New part is placed (scrolled to its top or end) before it shows, so it never flashes at the old spot */
+.hub-paged .hub-section.hub-pre {
+  visibility: hidden;
+  animation: none !important;
+}

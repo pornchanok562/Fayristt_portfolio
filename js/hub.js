@@ -51,6 +51,19 @@
     return el && el.closest ? el.closest(".hub-section") : null;
   }
 
+  function jumpTo(y) {
+    const was = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto"; // jump, not glide (the page's CSS asks for smooth)
+    try { window.scrollTo({ top: y, left: 0, behavior: "instant" }); }
+    catch (err) { window.scrollTo(0, y); }
+    root.style.scrollBehavior = was;
+  }
+
+  function scrollMarginOf(el) {
+    const m = parseFloat(getComputedStyle(el).scrollMarginTop);
+    return isNaN(m) ? 0 : m;
+  }
+
   // Show one part. dir: 1 = came from the part above, -1 = from below, 0 = no animation.
   function show(id, opts) {
     opts = opts || {};
@@ -60,6 +73,9 @@
     const dir = opts.dir || 0;
 
     const finish = () => {
+      // Show the new part invisibly first, put it at the right place, then reveal it.
+      // (Before this, the new part could flash at the old scroll spot, then jump.)
+      next.classList.add("hub-pre");
       sections.forEach((s) => {
         const on = s === next;
         s.classList.toggle("is-current", on);
@@ -72,26 +88,45 @@
       document.body.dataset.part = id;
       lightNav(id);
       if (next.dataset.title) document.title = next.dataset.title;
-
-      // Where to land: the top, the bottom (when coming back up), or an inner anchor
-      // (jump, not glide: the page's CSS asks for smooth scrolling)
-      const was = root.style.scrollBehavior;
-      root.style.scrollBehavior = "auto";
-      if (opts.target && opts.target !== next) opts.target.scrollIntoView({ block: "start" });
-      else if (opts.atBottom) window.scrollTo(0, root.scrollHeight);
-      else window.scrollTo(0, 0);
-      root.style.scrollBehavior = was;
-
-      if (dir && !opts.noEnter) {
-        next.classList.remove("hub-enter--up", "hub-enter--down");
-        void next.offsetWidth; // restart the animation
-        next.classList.add(dir > 0 ? "hub-enter--up" : "hub-enter--down");
-        setTimeout(() => next.classList.remove("hub-enter--up", "hub-enter--down"), 900);
-      }
-      // let the page's own code start clips and slideshows in the new part
-      window.dispatchEvent(new Event("scroll"));
       resetPull(true);
-      setTimeout(() => { busy = false; }, dir ? 650 : 0);
+
+      const land = () => {
+        if (opts.target && opts.target !== next) {
+          jumpTo(opts.target.getBoundingClientRect().top + window.scrollY - scrollMarginOf(opts.target));
+        } else if (opts.atBottom) {
+          jumpTo(root.scrollHeight - window.innerHeight);
+        } else {
+          jumpTo(0);
+        }
+      };
+      const wanted = () =>
+        opts.target && opts.target !== next
+          ? null
+          : opts.atBottom
+          ? Math.max(0, root.scrollHeight - window.innerHeight)
+          : 0;
+      land();
+
+      let tries = 0;
+      const reveal = () => {
+        const w = wanted();
+        if (w !== null && Math.abs(window.scrollY - w) > 2 && tries++ < 12) {
+          land();
+          requestAnimationFrame(reveal);
+          return;
+        }
+        next.classList.remove("hub-pre");
+        if (dir && !opts.noEnter) {
+          next.classList.remove("hub-enter--up", "hub-enter--down");
+          void next.offsetWidth; // restart the animation
+          next.classList.add(dir > 0 ? "hub-enter--up" : "hub-enter--down");
+          setTimeout(() => next.classList.remove("hub-enter--up", "hub-enter--down"), 800);
+        }
+        // let the page's own code start clips and slideshows in the new part
+        window.dispatchEvent(new Event("scroll"));
+        setTimeout(() => { busy = false; }, dir ? 560 : 0);
+      };
+      requestAnimationFrame(() => requestAnimationFrame(reveal));
     };
 
     if (opts.history !== false && history.pushState) {
@@ -110,6 +145,7 @@
 
   // ---------- Pull at the ends ----------
   let pull = 0; // + toward the next part, - toward the previous one
+  let quietUntil = 0; // ignore wheel input until then (momentum after a page change)
   let lastInput = 0;
   let edgeSince = { bottom: 0, top: 0 };
 
@@ -155,6 +191,7 @@
   }
 
   function tryPass(threshold) {
+    if (Math.abs(pull) >= threshold) quietUntil = performance.now() + 900;
     if (pull >= threshold && idx() < ids.length - 1) {
       show(ids[idx() + 1], { dir: 1 });
       return true;
@@ -171,8 +208,15 @@
   window.addEventListener(
     "wheel",
     (e) => {
-      if (blocked() || e.ctrlKey) return;
       const now = performance.now();
+      if (busy || now < quietUntil) {
+        // a page change is running, or the scroll that caused it is still coasting:
+        // keep it from scrolling the new page
+        e.preventDefault();
+        if (!busy) quietUntil = now + 180;
+        return;
+      }
+      if (blocked() || e.ctrlKey) return;
       const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
       const canNext = idx() < ids.length - 1;
       const canPrev = idx() > 0;
@@ -219,6 +263,7 @@
   window.addEventListener(
     "touchstart",
     (e) => {
+      if (busy) { t = null; return; }
       if (blocked() || e.touches.length !== 1) { t = null; return; }
       const p = e.touches[0];
       t = { x: p.clientX, y: p.clientY, anchor: null, dirLock: null, startedAtEdge: atBottom() || atTop() };
@@ -229,6 +274,7 @@
   window.addEventListener(
     "touchmove",
     (e) => {
+      if (busy) { if (e.cancelable) e.preventDefault(); return; }
       if (!t || blocked()) return;
       const p = e.touches[0];
       const dx = p.clientX - t.x;
@@ -257,12 +303,15 @@
       }
       if (e.cancelable) e.preventDefault(); // hold the page still while pulling
       pull = d;
-      if (!tryPass(THRESHOLD_TOUCH)) paint(THRESHOLD_TOUCH);
+      t.armed = Math.abs(pull) >= THRESHOLD_TOUCH;
+      paint(THRESHOLD_TOUCH);
     },
     { passive: false }
   );
 
   const endTouch = () => {
+    // past the line when the finger lets go: change page; otherwise spring back
+    if (t && t.armed && !busy && tryPass(THRESHOLD_TOUCH)) { t = null; return; }
     if (t && pull && !busy) resetPull(false);
     t = null;
   };
