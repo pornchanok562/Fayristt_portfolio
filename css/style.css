@@ -7912,15 +7912,17 @@ body.zoom-locked {
   background: #eef2f8;
 }
 
-.profile-photo-frame:has(.profile-photo--portrait) {
-  width: 100%;
-  max-width: 380px;
+/* Sized so the whole polaroid fits in the first screen beside the About text (their ask, Dec 24).
+   A class on the frame, not :has(), so every browser gets it. */
+.profile-photo-frame.profile-photo-frame--portrait {
+  width: min(300px, calc((78vh - 60px) * 0.8));
+  max-width: 100%;
   justify-self: center;
 }
 
 @media (max-width: 760px) {
-  .profile-photo-frame:has(.profile-photo--portrait) {
-    max-width: 300px;
+  .profile-photo-frame.profile-photo-frame--portrait {
+    width: min(260px, 72vw);
   }
 }
 
