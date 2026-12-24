@@ -265,6 +265,7 @@
     (e) => {
       if (busy) { t = null; return; }
       if (blocked() || e.touches.length !== 1) { t = null; return; }
+      if (e.target.closest && e.target.closest(".scratch-canvas")) { t = null; return; } // scratching, not paging
       const p = e.touches[0];
       t = { x: p.clientX, y: p.clientY, anchor: null, dirLock: null, startedAtEdge: atBottom() || atTop() };
     },

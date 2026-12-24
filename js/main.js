@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   // Subtle 3D tilt interaction on the landing boarding pass
-  const cardWrapper = document.querySelector(".pass-wrapper");
-  const scratchCanvas = document.querySelector(".scratch-canvas");
+  // (one setup per pass: the landing has one, and Profile has the same pass since Dec 24)
+  document.querySelectorAll(".pass-wrapper").forEach((cardWrapper) => {
+  const scratchCanvas = cardWrapper.querySelector(".scratch-canvas");
   let isScratching = false;
 
   if (cardWrapper) {
@@ -29,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Scratch-off coating over the gate code on the boarding pass
   if (scratchCanvas) {
     const ctx = scratchCanvas.getContext("2d", { willReadFrequently: true });
-    const scratchPrompt = document.querySelector(".scratch-prompt");
+    const scratchPrompt = cardWrapper.querySelector(".scratch-prompt");
     let isRevealed = false;
     let lastPoint = null;
     let strokeCount = 0;
@@ -63,6 +64,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initScratchLayer();
     window.addEventListener("resize", initScratchLayer);
+    // The Profile pass starts hidden (one part shows at a time), so draw the foil once it has a size
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => {
+        if (scratchCanvas.width !== Math.round(scratchCanvas.getBoundingClientRect().width)) initScratchLayer();
+      }).observe(scratchCanvas);
+    }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(initScratchLayer);
     }
@@ -146,6 +153,26 @@ document.addEventListener("DOMContentLoaded", () => {
     scratchCanvas.addEventListener("pointerup", stopScratching);
     scratchCanvas.addEventListener("pointercancel", stopScratching);
   }
+  });
+
+  // Profile: "Don't know the code? Scratch the ticket" glides up to the pass,
+  // then the foil gives a small shake so it's clear where to scratch
+  document.querySelectorAll("[data-show-pass]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const box = document.querySelector("#profile-pass .scratch-box");
+      if (!box) return;
+      setTimeout(() => {
+        box.classList.remove("is-nudge");
+        void box.offsetWidth;
+        box.classList.add("is-nudge");
+      }, 650);
+    });
+  });
+  document.querySelectorAll(".scratch-box").forEach((box) =>
+    box.addEventListener("animationend", (e) => {
+      if (e.animationName === "scratchNudge" || e.animationName === "scratchGlow") box.classList.remove("is-nudge");
+    })
+  );
 
   // Profile page: enter the code scratched off the boarding pass on the landing
   // page. The right code flips the card over to the jackpot side.

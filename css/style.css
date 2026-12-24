@@ -8256,3 +8256,136 @@ body.zoom-locked {
 .nm-badge-route{margin-top:0}
 .nm-badge-star{width:30px;height:30px;right:-10px;bottom:-10px}
 }
+
+/* =========================================
+   Profile: the landing's boarding pass, smaller and stacked (their ask, Dec 24)
+   ========================================= */
+.profile-about.pf-about-pass {
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  justify-content: center;
+}
+
+.pf-pass {
+  width: 340px;
+  max-width: 100%;
+  justify-self: center;
+}
+
+.pf-pass .pass {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+.pf-pass .pass-main {
+    gap: 18px;
+    padding: 22px 20px 24px;
+    border-radius: 20px 20px 0 0;
+    background:
+      linear-gradient(180deg, rgba(7, 14, 38, 0.86) 0%, rgba(7, 14, 38, 0.55) 55%, rgba(7, 14, 38, 0.8) 100%),
+      url("../information/MoreWork/01_SafeSpace/web/SafeSpace01.webp") 38% 40% / cover no-repeat,
+      #0b1530;
+    -webkit-mask:
+      radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+  }
+.pf-pass .pass-brand span:not(.pass-brand-star) {
+    display: none;
+  }
+.pf-pass .pass-route {
+    gap: 12px;
+  }
+.pf-pass .pass-stub {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-areas:
+      "title gate"
+      "fields gate"
+      "barcode barcode";
+    gap: 12px 18px;
+    padding: 22px 20px 20px;
+    border-radius: 0 0 20px 20px;
+    -webkit-mask:
+      radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+  }
+.pf-pass .pass-stub::before {
+    top: 0;
+    bottom: auto;
+    left: calc(var(--notch) + 6px);
+    right: calc(var(--notch) + 6px);
+    border-left: 0;
+    border-top: 2px dashed rgba(29, 53, 87, 0.22);
+  }
+.pf-pass .pass-stub-title {
+    grid-area: title;
+  }
+.pf-pass .pass-stub-fields {
+    grid-area: fields;
+    align-self: end;
+  }
+.pf-pass .pass-gate {
+    grid-area: gate;
+  }
+.pf-pass .pass-barcode {
+    grid-area: barcode;
+    height: 30px;
+  }
+
+.pf-pass .pass-main { gap: 14px; padding: 18px 18px 20px; }
+.pf-pass .pass-brand { font-size: 1.02rem; }
+.pf-pass .pass-kind { padding: 4px 10px; font-size: 0.6rem; }
+.pf-pass .pass-code { font-size: 1.85rem; }
+.pf-pass .pass-city { font-size: 0.7rem; }
+.pf-pass .pass-fields { gap: 10px 16px; }
+.pf-pass .pass-field dd { font-size: 0.8rem; }
+.pf-pass .pass-field .pass-name { font-size: 1.15rem; }
+.pf-pass .pass-stub { gap: 10px 14px; padding: 16px 16px 16px; }
+.pf-pass .pass-stub-title { font-size: 0.92rem; }
+.pf-pass .pass-stub-fields dd { font-size: 0.82rem; }
+.pf-pass .scratch-box { height: 50px; }
+.pf-pass .scratch-code { font-size: 1.35rem; }
+.pf-pass .pass-barcode { height: 24px; }
+
+@media (max-width: 900px) {
+  .profile-about.pf-about-pass {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+}
+
+/* "Don't know the code? Scratch the ticket": the foil shakes once when you arrive */
+.code-btn--hint {
+  white-space: normal;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scratch-box.is-nudge {
+    animation: scratchNudge 0.7s cubic-bezier(0.36, 0.07, 0.19, 0.97) 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scratch-box.is-nudge {
+    animation: scratchGlow 1.6s ease;
+  }
+}
+
+@keyframes scratchNudge {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  15% { transform: translateX(-5px) rotate(-2deg); }
+  30% { transform: translateX(5px) rotate(2deg); }
+  45% { transform: translateX(-4px) rotate(-1.5deg); }
+  60% { transform: translateX(3px) rotate(1deg); }
+  75% { transform: translateX(-2px); }
+}
+
+@keyframes scratchGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 114, 208, 0); }
+  30%, 70% { box-shadow: 0 0 0 4px rgba(244, 114, 208, 0.55); }
+}
