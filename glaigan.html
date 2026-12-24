@@ -25,7 +25,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261224g" />
+  <link rel="stylesheet" href="css/style.css?v=20261224h" />
 </head>
 <body class="page-case-study page-glaigan">
   <!-- Top Navigation Bar -->
@@ -351,43 +351,40 @@
           </div>
         </div>
 
-        <!-- 02 User Flow (their flow, step 7 confirmed on the call Dec 24) -->
+        <!-- 02 Task Flow (their ask Dec 24: a simple task flow like KongKrai and PeterPlan, one task: asking for help) -->
         <div class="case-subsection">
           <div class="case-sub-title-row">
             <span class="case-step-num">02</span>
-            <h3 class="case-sub-title">User Flow</h3>
+            <h3 class="case-sub-title">Task Flow</h3>
           </div>
-          <p class="case-body">Two journeys meet in one chat: the person <strong>asking for help</strong> and the neighbor who <strong>steps in to help</strong>.</p>
-          <div class="uflow">
-            <article class="uflow-lane uflow-lane--ask" aria-labelledby="uflow-ask-title">
-              <header class="uflow-head">
-                <span class="uflow-kicker">Flow 1</span>
-                <h4 class="uflow-title" id="uflow-ask-title">Asking for help</h4>
-              </header>
-              <ol class="uflow-steps">
-                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">1</span><p><strong>Open the app.</strong> The home feed shows posts within 2 km.</p></li>
-                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">2</span><p><strong>Tap + Create</strong> and choose the <span class="uflow-chip">Need help</span> type.</p></li>
-                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">3</span><p><strong>Set it up:</strong> how long it shows, up to 2 tags, anonymous or not. Then Next.</p></li>
-                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">4</span><p><strong>Write the post,</strong> add a photo and Post. It needs points; at 0, only <span class="uflow-chip uflow-chip--soft">General</span> posts.</p></li>
-                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">5</span><p><strong>A helper sends a DM,</strong> and the two of you chat.</p></li>
-                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">6</span><p><strong>Tap End chat,</strong> mark the post as <span class="uflow-chip uflow-chip--done">Helped</span> and review the helper.</p></li>
-                <li class="uflow-step uflow-step--key"><span class="uflow-num" aria-hidden="true">7</span><p><strong>Points move from you to the helper</strong> once you confirm. You can add them as a friend.</p></li>
+          <p class="case-body">The main task in Glaigan: <strong>asking a neighbor for help</strong>, from posting to thanking the helper.</p>
+          <figure class="tflow" aria-labelledby="tflow-cap">
+            <figcaption class="visually-hidden" id="tflow-cap">Task flow for asking for help: open the app, tap Create and choose Need help, set how long it shows, tags and whether it is anonymous, write the post and tap Post. If there are not enough points, only a General post is possible. If there are, the post goes to the feed. A helper sends a DM and you chat. If you have not got the help yet, you keep waiting for other helpers. Once you have, you end the chat, mark the post as Helped and review the helper, then confirm, and the points move to the helper.</figcaption>
+            <div class="tflow-lane" aria-hidden="true">
+              <span class="tflow-lane-label">Asker</span>
+              <ol class="tflow-steps">
+                <li class="tf-row"><span class="tf-node tf-terminal">Open the app</span></li>
+                <li class="tf-row"><span class="tf-node tf-step">Tap + Create, choose <b>Need help</b></span></li>
+                <li class="tf-row"><span class="tf-node tf-step">Set how long it shows, tags, anonymous or not</span></li>
+                <li class="tf-row"><span class="tf-node tf-step">Write the post, add a photo, tap Post</span></li>
+                <li class="tf-row tf-row--decision">
+                  <span class="tf-node tf-decision"><span>Enough points?</span></span>
+                  <span class="tf-branch"><span class="tf-branch-label">No</span><span class="tf-node tf-step tf-step--side">Can only post <b>General</b></span></span>
+                  <span class="tf-yes">Yes</span>
+                </li>
+                <li class="tf-row"><span class="tf-node tf-step">Post goes to the feed</span></li>
+                <li class="tf-row"><span class="tf-node tf-step">A helper sends a DM, you chat</span></li>
+                <li class="tf-row tf-row--decision">
+                  <span class="tf-node tf-decision"><span>Got the help?</span></span>
+                  <span class="tf-branch"><span class="tf-branch-label">Not yet</span><span class="tf-node tf-step tf-step--side">Keep waiting for other helpers</span></span>
+                  <span class="tf-yes">Yes</span>
+                </li>
+                <li class="tf-row"><span class="tf-node tf-step">End chat, mark as <b>Helped</b>, review the helper</span></li>
+                <li class="tf-row"><span class="tf-node tf-step">Confirm</span><span class="tf-note">Points move to the helper</span></li>
+                <li class="tf-row"><span class="tf-node tf-terminal">Done</span></li>
               </ol>
-            </article>
-
-            <article class="uflow-lane uflow-lane--help" aria-labelledby="uflow-help-title">
-              <header class="uflow-head">
-                <span class="uflow-kicker">Flow 2</span>
-                <h4 class="uflow-title" id="uflow-help-title">Helping someone</h4>
-              </header>
-              <ol class="uflow-steps">
-                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">1</span><p><strong>Browse the home feed,</strong> filter by tag or search.</p></li>
-                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">2</span><p><strong>Open a</strong> <span class="uflow-chip">Need help</span> <strong>post</strong> and send a DM. No need to be friends first.</p></li>
-                <li class="uflow-step"><span class="uflow-num" aria-hidden="true">3</span><p><strong>Help in the chat.</strong> The asker ends the chat and confirms.</p></li>
-                <li class="uflow-step uflow-step--key"><span class="uflow-num" aria-hidden="true">4</span><p><strong>Get points and a review badge.</strong> You can add them as a friend.</p></li>
-              </ol>
-            </article>
-          </div>
+            </div>
+          </figure>
         </div>
 
         <!-- 03 Points system (their rules, Dec 15; no amounts per help on purpose) -->

@@ -7923,3 +7923,246 @@ body.zoom-locked {
     max-width: 300px;
   }
 }
+
+/* =========================================
+   Glaigan Task Flow (Dec 24): same language as KongKrai's task flow,
+   black pills for start and end, white steps, yellow decision diamonds.
+   ========================================= */
+.tflow {
+  margin-top: 16px;
+}
+
+.tflow-lane {
+  --main: 300px;
+  --gap: 34px;
+  --line: #4b5563;
+  position: relative;
+  background: var(--accent-wash, #fff2f6);
+  border-radius: 18px;
+  padding: 52px 20px 28px;
+  overflow: hidden;
+}
+
+.tflow-lane-label {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent, #e0558a);
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+
+.tflow-steps {
+  list-style: none;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.tf-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--main) minmax(0, 220px);
+  align-items: center;
+  column-gap: 0;
+  padding-bottom: var(--gap);
+}
+
+.tf-row > .tf-node:first-child {
+  grid-column: 1;
+  justify-self: center;
+}
+
+/* down arrow to the next row */
+.tf-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--main) / 2 - 1px);
+  bottom: 4px;
+  width: 2px;
+  height: calc(var(--gap) - 8px);
+  background: var(--line);
+}
+
+.tf-row:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--main) / 2 - 5px);
+  bottom: 2px;
+  border-top: 7px solid var(--line);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
+.tf-node {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: #1f242c;
+}
+
+.tf-node b {
+  font-weight: 700;
+}
+
+.tf-terminal {
+  min-width: 150px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+}
+
+.tf-step {
+  width: 100%;
+  max-width: var(--main);
+  padding: 11px 14px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.tf-decision {
+  width: 200px;
+  height: 104px;
+  background: #fbefa3;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  font-weight: 600;
+}
+
+.tf-decision > span {
+  max-width: 120px;
+}
+
+/* the "no" branch goes off to the side, its line level with the diamond's tip */
+.tf-branch {
+  grid-column: 2;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 46px;
+}
+
+.tf-branch::before {
+  content: "";
+  position: absolute;
+  left: calc((var(--main) - 200px) / -2);
+  top: 50%;
+  width: calc((var(--main) - 200px) / 2 + 40px);
+  height: 2px;
+  margin-top: -1px;
+  background: var(--line);
+}
+
+.tf-branch::after {
+  content: "";
+  position: absolute;
+  left: 38px;
+  top: 50%;
+  margin-top: -5px;
+  border-left: 7px solid var(--line);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.tf-branch-label,
+.tf-yes {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5b616b;
+}
+
+.tf-branch-label {
+  position: absolute;
+  left: 4px;
+  bottom: calc(50% + 4px);
+  white-space: nowrap;
+}
+
+.tf-step--side {
+  width: auto;
+  max-width: 200px;
+}
+
+.tf-yes {
+  position: absolute;
+  left: calc(var(--main) / 2 + 10px);
+  bottom: 8px;
+}
+
+.tf-note {
+  grid-column: 2;
+  justify-self: start;
+  margin-left: 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-ink, #b3245b);
+  background: #fff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+@media (max-width: 760px) {
+  .tflow-lane {
+    --main: 170px;
+    --gap: 30px;
+    padding: 48px 12px 22px;
+  }
+
+  .tf-row {
+    grid-template-columns: var(--main) minmax(0, 1fr);
+  }
+
+  .tf-node {
+    font-size: 0.82rem;
+  }
+
+  .tf-terminal {
+    min-width: 0;
+    padding: 9px 16px;
+  }
+
+  .tf-step {
+    padding: 9px 10px;
+  }
+
+  .tf-decision {
+    width: 150px;
+    height: 84px;
+  }
+
+  .tf-decision > span {
+    max-width: 90px;
+  }
+
+  .tf-branch {
+    padding-left: 26px;
+  }
+
+  .tf-branch::before {
+    left: calc((var(--main) - 150px) / -2);
+    width: calc((var(--main) - 150px) / 2 + 20px);
+  }
+
+  .tf-branch::after {
+    left: 18px;
+  }
+
+  .tf-step--side {
+    max-width: 100%;
+  }
+
+  .tf-note {
+    margin-left: 8px;
+    font-size: 0.72rem;
+  }
+}
