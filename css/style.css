@@ -7919,14 +7919,14 @@ body.zoom-locked {
 /* Profile photo card: the whole polaroid is smaller, not just the photo (their ask, Dec 24).
    The photo column itself is narrow, so nothing can stretch the card. */
 .profile-about.profile-about--portrait {
-  grid-template-columns: 250px minmax(0, 1fr);
+  grid-template-columns: 310px minmax(0, 1fr);
   justify-content: center;
 }
 
 .profile-photo-frame.profile-photo-frame--portrait {
   align-self: center;
   height: auto;
-  width: 250px !important;
+  width: 310px !important;
   max-width: 100% !important;
   justify-self: center;
   padding: 10px 10px 32px;
@@ -7951,7 +7951,7 @@ body.zoom-locked {
   }
 
   .profile-photo-frame.profile-photo-frame--portrait {
-    width: 210px !important;
+    width: 240px !important;
     margin: 8px auto 0;
   }
 }
@@ -8229,6 +8229,5 @@ body.zoom-locked {
 .pf-cert-seal{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-weight:700;font-size:.8rem;color:#fff;background:linear-gradient(135deg,#4285f4,#34a853);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
 @media (max-width:900px){.pf-hl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.pf-section,.pf-two-col{margin-top:64px}.pf-hl{padding:14px 12px}.pf-hl-big{font-size:1.55rem}.pf-two-col{row-gap:48px}}
-.pf-hl--feature{background:linear-gradient(160deg,#fff 55%,#fff4e0);border-color:rgba(217,119,6,.28)}
 .pf-hl-plus{margin-top:auto;padding-top:8px;font-size:.8rem;font-weight:700;line-height:1.4;color:#b45309}
 
