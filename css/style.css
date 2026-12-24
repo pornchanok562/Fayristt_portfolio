@@ -7496,3 +7496,168 @@ body.zoom-locked {
   80% { transform: translateY(12px); opacity: 1; }
   100% { transform: translateY(12px); opacity: 0; }
 }
+
+/* =========================================
+   Glaigan: Before / After rows + Why light mode first (Dec 24)
+   ========================================= */
+.ba-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.ba-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "topic topic"
+    "before after";
+  gap: 10px 14px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 18px;
+  padding: 16px 16px 18px;
+  box-shadow: 0 8px 24px rgba(24, 59, 96, 0.06);
+}
+
+.ba-topic {
+  grid-area: topic;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f242c;
+}
+
+.ba-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-ink, #b3245b);
+}
+
+.ba-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 14px;
+  padding: 12px 12px 14px;
+}
+
+.ba-side--before {
+  grid-area: before;
+  background: #f3f4f6;
+}
+
+.ba-side--after {
+  grid-area: after;
+  background: var(--accent-wash, #fff2f6);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent, #e0558a) 30%, transparent);
+}
+
+.ba-label {
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #6b7280;
+  background: #fff;
+}
+
+.ba-side--after .ba-label {
+  color: #fff;
+  background: var(--accent, #e0558a);
+}
+
+.ba-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* No picture yet: the slot takes no room */
+.ba-shot--empty {
+  display: none;
+}
+
+.ba-text {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #3b4048;
+}
+
+.ba-side--before .ba-text {
+  color: #5b616b;
+}
+
+.ba-text strong {
+  color: #1f242c;
+  font-weight: 600;
+}
+
+.why-light {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.why-light-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 18px;
+  padding: 16px 16px 18px;
+  box-shadow: 0 8px 24px rgba(24, 59, 96, 0.06);
+}
+
+.why-light-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-ink, #b3245b);
+  background: var(--accent-wash, #fff2f6);
+}
+
+.why-light-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1f242c;
+  margin-bottom: 4px;
+}
+
+.why-light-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.why-light-note {
+  color: #6b7280;
+}
+
+@media (max-width: 760px) {
+  .ba-row {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "topic"
+      "before"
+      "after";
+    padding: 14px 12px 14px;
+  }
+
+  .why-light {
+    grid-template-columns: 1fr;
+  }
+}
