@@ -8231,3 +8231,28 @@ body.zoom-locked {
 @media (max-width:760px){.pf-section,.pf-two-col{margin-top:64px}.pf-hl{padding:14px 12px}.pf-hl-big{font-size:1.55rem}.pf-two-col{row-gap:48px}}
 .pf-hl-plus{margin-top:auto;padding-top:8px;font-size:.8rem;font-weight:700;line-height:1.4;color:#b45309}
 
+
+/* =========================================
+   Profile without a photo (their pick, Dec 24): taped name badge
+   ========================================= */
+/* About without the photo: text gets the width, the badge sits to the right */
+.profile-about.nm-about{grid-template-columns:minmax(0,1fr) 210px;column-gap:clamp(32px,6vw,72px);align-items:center}
+.nm-about .profile-about-text{grid-column:1;grid-row:1}
+.nm-about .profile-lead{max-width:640px}
+.nm-badge{grid-column:2;grid-row:1;position:relative;justify-self:center;display:flex;flex-direction:column;gap:6px;width:200px;padding:26px 20px 22px;background:#fff;border-radius:10px;box-shadow:0 22px 46px rgba(24,59,96,.14),0 2px 6px rgba(0,0,0,.05);transform:rotate(3deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.nm-badge:hover{transform:rotate(0) translateY(-6px)}
+.nm-badge .profile-tape{width:86px;height:24px;top:-11px}
+.nm-badge-kicker{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#f472d0}
+.nm-badge-title{font-family:var(--font-serif);font-size:1.5rem;font-weight:700;line-height:1.15;color:#1f2328}
+.nm-badge-route{align-self:flex-start;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;color:#1f4e79;background:#e6f0fa;letter-spacing:.06em}
+.nm-badge-star{position:absolute;right:-14px;bottom:-12px;transform:rotate(14deg);filter:drop-shadow(0 4px 8px rgba(244,114,208,.35))}
+@media (max-width:760px){
+.profile-about.nm-about{grid-template-columns:1fr;row-gap:28px}
+.nm-badge{grid-column:1;grid-row:1;justify-self:start;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:16px 18px 14px;transform:rotate(-1.5deg)}
+.nm-about .profile-about-text{grid-row:2}
+.nm-badge-title{font-size:1.1rem}
+.nm-badge-title br{display:none}
+.nm-badge-kicker{width:100%}
+.nm-badge-route{margin-top:0}
+.nm-badge-star{width:30px;height:30px;right:-10px;bottom:-10px}
+}
