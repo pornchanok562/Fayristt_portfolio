@@ -6966,3 +6966,171 @@ article.project-card {
 body.zoom-locked {
   overflow: hidden;
 }
+
+/* =========================================
+   One long page: Project → More Work → Profile (Dec 24).
+   Scrolling is the browser's own; each part slides up a little as it arrives.
+   ========================================= */
+.hub-main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Land each part just under the top bar */
+.hub-section {
+  scroll-margin-top: 58px;
+}
+
+.page-hub .project-main {
+  padding-bottom: 36px;
+}
+
+.page-hub .mw-main {
+  padding-top: 40px;
+}
+
+.page-hub .profile-main {
+  padding-top: 48px;
+  padding-bottom: 90px;
+}
+
+/* "Keep scrolling" cue at the end of a part; the ring fills as the next part gets near */
+.hub-next {
+  --pull: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  margin: 84px auto 0;
+  padding: 10px 18px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: #2b2d30;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hub-next-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hub-next-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: calc(0.45 + var(--pull) * 0.55);
+  transform: translateY(calc((1 - var(--pull)) * 10px));
+}
+
+.hub-next-arrow {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 8px;
+  border-radius: 50%;
+  color: #f472d0;
+  background: conic-gradient(#f472d0 calc(var(--pull) * 360deg), rgba(244, 114, 208, 0.18) 0);
+}
+
+.hub-next-arrow::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.hub-next-arrow svg {
+  position: relative;
+}
+
+.hub-next:hover .hub-next-title,
+.hub-next:focus-visible .hub-next-title {
+  color: var(--brand-color);
+}
+
+.hub-next:focus-visible {
+  outline: 2px solid #e255b8;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hub-next-arrow svg {
+    animation: hub-bob 1.6s ease-in-out infinite;
+  }
+
+  .hub-anim .hub-rise {
+    opacity: 0;
+    transform: translateY(56px);
+    transition:
+      opacity 0.6s ease var(--rise-delay, 0ms),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--rise-delay, 0ms);
+  }
+
+  .hub-anim .hub-rise.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hub-bob {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+
+@media (max-width: 760px) {
+  .page-hub .mw-main {
+    padding-top: 24px;
+  }
+
+  .page-hub .profile-main {
+    padding-top: 32px;
+    padding-bottom: 64px;
+  }
+
+  .hub-next {
+    margin-top: 64px;
+  }
+
+  .hub-next-title {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hub-section {
+    scroll-margin-top: 64px;
+  }
+}
+
+/* Phones: the "All projects" back button a little bigger and easier to tap (their ask, Dec 24) */
+@media (max-width: 760px) {
+  .case-back .back-btn {
+    position: relative;
+    min-height: 40px;
+    padding: 8px 17px 8px 15px;
+    gap: 8px;
+    font-size: 0.92rem;
+  }
+
+  .case-back .back-btn > span:first-child {
+    font-size: 1.08rem;
+    line-height: 1;
+  }
+
+  /* invisible edge so the tap area reaches about 48px without looking bigger */
+  .case-back .back-btn::after {
+    content: "";
+    position: absolute;
+    inset: -4px -4px;
+  }
+}

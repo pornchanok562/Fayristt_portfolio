@@ -25,10 +25,11 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261217b" />
-  <link rel="stylesheet" href="css/cards.css?v=20261217b" />
+  <link rel="stylesheet" href="css/style.css?v=20261224a" />
+  <link rel="stylesheet" href="css/cards.css?v=20261224a" />
+  <link rel="stylesheet" href="css/more-work.css?v=20261224a" />
 </head>
-<body class="page-project">
+<body class="page-project page-more-work page-hub">
   <!-- Top Navigation Bar -->
   <header class="top-nav">
     <a href="index.html" class="brand" aria-label="Fayristt Home">
@@ -53,25 +54,28 @@
     </a>
 
     <nav class="main-nav" aria-label="Primary navigation">
-      <a href="project.html" class="main-nav-item is-active" data-page="project" aria-current="page">
+      <a href="project.html#projects" class="main-nav-item is-active" data-page="project" data-hub-link="projects" aria-current="page">
         <span class="main-nav-icon-wrap"><img src="information/pic/navbar/Folder_Open.png" data-default-src="information/pic/navbar/Folder_Close.png" data-active-src="information/pic/navbar/Folder_Open.png" alt="" class="main-nav-icon" /></span>
         <span class="main-nav-label">Project</span>
       </a>
-      <a href="more-work.html" class="main-nav-item" data-page="graphic">
+      <a href="project.html#more-work" class="main-nav-item" data-page="graphic" data-hub-link="more-work">
         <span class="main-nav-icon-wrap"><img src="information/pic/navbar/Graphic.png" alt="" class="main-nav-icon" /></span>
         <span class="main-nav-label">More Work</span>
       </a>
-      <a href="profile.html" class="main-nav-item" data-page="profile">
+      <a href="project.html#profile" class="main-nav-item" data-page="profile" data-hub-link="profile">
         <span class="main-nav-icon-wrap"><img src="information/pic/navbar/Profile.png" alt="" class="main-nav-icon main-nav-icon--profile" /></span>
         <span class="main-nav-label">Profile</span>
       </a>
     </nav>
   </header>
 
+  <!-- One long page (their ask, Dec 24): Project, then More Work, then Profile.
+       more-work.html and profile.html now send visitors to their part of this page. -->
+  <main class="hub-main">
   <!-- Main Content: Project List -->
-  <main class="project-main">
+  <section class="project-main hub-section" id="projects" data-hub="project" data-title="Project — Fayristt" aria-labelledby="hub-projects-title">
     <div class="project-container">
-      <h1 class="page-title">Project</h1>
+      <h1 class="page-title" id="hub-projects-title">Project</h1>
 
       <!-- Section: UX Research & Design -->
       <section class="project-section" aria-labelledby="section-uxui">
@@ -185,10 +189,496 @@
         </div>
       </section>
     </div>
+      <!-- Keep scrolling: the next part slides up after this (their ask, Dec 24) -->
+    <a class="hub-next" href="#more-work" data-hub-next>
+      <span class="hub-next-kicker">Keep scrolling</span>
+      <span class="hub-next-title">More Work</span>
+      <span class="hub-next-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </section>
+
+  <!-- Main Content: More Work. Each section is one shelf; to add a piece, copy a <figure> in that shelf. -->
+  <section class="project-main mw-main hub-section" id="more-work" data-hub="graphic" data-title="More Work — Fayristt" aria-labelledby="hub-morework-title">
+    <div class="project-container">
+      <h2 class="page-title" id="hub-morework-title">More Work</h2>
+      <p class="mw-intro">a shelf for each kind of thing I make. swipe along a shelf, tap a piece to open it.</p>
+      <nav class="mw-jump" aria-label="Jump to a shelf">
+        <a class="mw-jump-link" href="#hackathon"><span>01</span> Safe Space Hackathon</a>
+        <!-- <a class="mw-jump-link" href="#website"><span>02</span> Website</a> -->
+        <a class="mw-jump-link" href="#poster"><span>02</span> Poster</a>
+        <a class="mw-jump-link" href="#motion"><span>03</span> Motion</a>
+        <a class="mw-jump-link" href="#event-graphics"><span>04</span> Event Graphics</a>
+      </nav>
+
+      <!-- 01 Safe Space Hackathon -->
+      <section class="mw-shelf mw-shelf--featured mw-shelf--hackathon" id="hackathon" aria-labelledby="mw-hackathon-title" data-shelf="01 Safe Space Hackathon">
+        <div class="mw-shelf-head">
+          <span class="mw-num">01</span>
+          <h2 class="mw-shelf-title" id="mw-hackathon-title">Safe Space Hackathon</h2>
+          <span class="mw-award"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="#FF9CE3" stroke="#F472D0" stroke-width="1.6" stroke-linejoin="round"/></svg>Top 10 Finalist</span>
+          <p class="mw-shelf-desc">An ideas hackathon on family mental health, not a drawing contest. Our team reached the Top 10 with a storytelling website that turns a mental health check into a journey, and I painted its illustrations.</p>
+        </div>
+        <div class="mw-row mw-row--single">
+          <figure class="mw-item mw-item--slides mw-item--wide" style="--ar: 2.2493" data-interval="3500" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/01_SafeSpace/web/SafeSpace01.webp&quot;, &quot;w&quot;: 2400, &quot;h&quot;: 1067}, {&quot;src&quot;: &quot;information/MoreWork/01_SafeSpace/web/SafeSpace02.webp&quot;, &quot;w&quot;: 2400, &quot;h&quot;: 1067}, {&quot;src&quot;: &quot;information/MoreWork/01_SafeSpace/web/SafeSpace03.webp&quot;, &quot;w&quot;: 2400, &quot;h&quot;: 1067}, {&quot;src&quot;: &quot;information/MoreWork/01_SafeSpace/web/SafeSpace04.webp&quot;, &quot;w&quot;: 2400, &quot;h&quot;: 1067}, {&quot;src&quot;: &quot;information/MoreWork/01_SafeSpace/web/SafeSpace05.webp&quot;, &quot;w&quot;: 2400, &quot;h&quot;: 1067}], &quot;org&quot;: &quot;KMITL Case Club &amp;amp; HATO App&quot;, &quot;event&quot;: &quot;Safe Space Hackathon 2025 &amp;middot; Top 10 Finalist&quot;, &quot;year&quot;: &quot;2025&quot;, &quot;role&quot;: &quot;Illustrator&quot;, &quot;tools&quot;: &quot;Procreate&quot;}'>
+            <div class="mw-wide-stage">
+              <button type="button" class="mw-open" aria-label="Open The Sea That Holds the Sky"><span class="mw-media"><span class="mw-slides"><img src="information/MoreWork/01_SafeSpace/web/SafeSpace01.webp" width="2400" height="1067" alt="A girl with long blond hair floats in space, looking toward Earth and a satellite" loading="eager" decoding="async" class="is-on" /><img src="information/MoreWork/01_SafeSpace/web/SafeSpace02.webp" width="2400" height="1067" alt="" loading="lazy" decoding="async" /><img src="information/MoreWork/01_SafeSpace/web/SafeSpace03.webp" width="2400" height="1067" alt="" loading="lazy" decoding="async" /><img src="information/MoreWork/01_SafeSpace/web/SafeSpace04.webp" width="2400" height="1067" alt="" loading="lazy" decoding="async" /><img src="information/MoreWork/01_SafeSpace/web/SafeSpace05.webp" width="2400" height="1067" alt="" loading="lazy" decoding="async" /></span><span class="mw-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></span><span class="mw-badge" aria-hidden="true">5 images</span></span></button>
+              <button type="button" class="mw-slide-nav mw-slide-prev" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button type="button" class="mw-slide-nav mw-slide-next" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <figcaption class="mw-wide-cap"><span class="mw-wide-text"><span class="mw-item-title">The Sea That Holds the Sky</span><span class="mw-item-meta">Illustrations for a storytelling website &middot; 5 images &middot; 2025</span></span><button type="button" class="mw-more">View details<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></figcaption>
+            <p class="mw-desc" hidden>Safe Space Hackathon 2025, run by KMITL Case Club with HATO App, asked students for <strong>ideas that ease mental health problems in families</strong> and lead to long-term change. <strong>It wasn&rsquo;t a drawing contest</strong>, and our team <strong>reached the Top 10 on the strength of the idea</strong>.<br><br>A 2024 survey by Rocket Media Lab found that <strong>43.9% of 344 children</strong> felt stressed by overly strict parenting, yet most mental health checks are questionnaires people only start once they already suspect something is wrong. So we proposed <strong>a storytelling website that turns the check into a journey</strong>.<br><br>Users travel through illustrated rooms, from space down to the deep sea, answering <strong>reflection questions</strong> along the way. Their answers lead to <strong>a letter with encouragement and advice</strong> matched to how they&rsquo;re doing, to help them feel better about themselves and, over time, <strong>find the courage to talk with their family</strong>.<br><br><strong>My part:</strong> I painted the illustrations that carry the story from room to room.</p>
+          </figure>
+        </div>
+      </section>
+
+      <!-- HIDDEN FOR NOW: Website shelf (no sites yet).
+           To bring it back: delete this comment's first and last lines, put the
+           "Website" jump link back in .mw-jump, and number the shelves
+           01 Hackathon, 02 Website, 03 Poster, 04 Motion, 05 Event Graphics again.
+      <section class="mw-shelf mw-shelf--website" id="website" aria-labelledby="mw-website-title" data-shelf="02 Website">
+        <div class="mw-shelf-head">
+          <span class="mw-num">02</span>
+          <h2 class="mw-shelf-title" id="mw-website-title">Website</h2>
+          <span class="mw-count">coming soon</span>
+          <p class="mw-shelf-desc">Three small websites I&rsquo;m building with AI, shown for their design. Coming soon.</p>
+        </div>
+        <div class="mw-row" tabindex="0" role="region" aria-label="Website, scroll sideways">
+          <figure class="mw-item mw-item--mock mw-item--site" style="--ar: 1.6">
+            <div class="mw-browser" aria-hidden="true"><span></span><span></span><span></span><em>website-01</em></div><div class="mw-media mw-ph" role="img" aria-label="Website 01 (coming soon)"><span>coming soon</span></div>
+            <figcaption><span class="mw-item-title">Website 01</span><span class="mw-item-meta">Vibe-coded &middot; coming soon</span></figcaption>
+          </figure>
+          <figure class="mw-item mw-item--mock mw-item--site" style="--ar: 1.6">
+            <div class="mw-browser" aria-hidden="true"><span></span><span></span><span></span><em>website-02</em></div><div class="mw-media mw-ph" role="img" aria-label="Website 02 (coming soon)"><span>coming soon</span></div>
+            <figcaption><span class="mw-item-title">Website 02</span><span class="mw-item-meta">Vibe-coded &middot; coming soon</span></figcaption>
+          </figure>
+          <figure class="mw-item mw-item--mock mw-item--site" style="--ar: 1.6">
+            <div class="mw-browser" aria-hidden="true"><span></span><span></span><span></span><em>website-03</em></div><div class="mw-media mw-ph" role="img" aria-label="Website 03 (coming soon)"><span>coming soon</span></div>
+            <figcaption><span class="mw-item-title">Website 03</span><span class="mw-item-meta">Vibe-coded &middot; coming soon</span></figcaption>
+          </figure>
+        </div>
+      </section>
+      END OF HIDDEN WEBSITE SHELF -->
+
+      <!-- 02 Poster -->
+      <section class="mw-shelf mw-shelf--poster" id="poster" aria-labelledby="mw-poster-title" data-shelf="02 Poster">
+        <div class="mw-shelf-head">
+          <span class="mw-num">02</span>
+          <h2 class="mw-shelf-title" id="mw-poster-title">Poster</h2>
+          <span class="mw-count">6 pieces</span>
+          <p class="mw-shelf-desc">Posters and social posts for band shows, music contests and club events.</p>
+        </div>
+        <div class="mw-row" tabindex="0" role="region" aria-label="Poster, scroll sideways">
+          <figure class="mw-item" style="--ar: 0.75" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/03_Poster/web/3k_Dhammaraksa.webp&quot;, &quot;w&quot;: 768, &quot;h&quot;: 1024}], &quot;org&quot;: &quot;Dhammaraksa&quot;, &quot;event&quot;: &quot;3K Music Festival (งานแข่งขันดนตรี 3 พระจอม) #18&quot;, &quot;year&quot;: &quot;2026&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Illustrator&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Dhammaraksa at 3K Music Festival"><span class="mw-media"><img src="information/MoreWork/03_Poster/web/3k_Dhammaraksa.webp" width="768" height="1024" alt="Gold disco-style poster for the band Dhammaraksa at the 18th 3K Music Festival" loading="lazy" decoding="async" /></span></button>
+            <figcaption><span class="mw-item-title">Dhammaraksa at 3K Music Festival</span><span class="mw-item-meta">Poster &middot; 2026</span></figcaption>
+            <p class="mw-desc" hidden>Poster for Dhammaraksa, a band I used to design for, at 3K Music Festival (งานแข่งขันดนตรี 3 พระจอม) #18, the band competition of KMUTT, KMUTNB and KMITL. The band asked for something luxurious and shared their stage outfits, so I built a disco-luxury look to match.</p>
+          </figure>
+          <figure class="mw-item" style="--ar: 0.75" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/03_Poster/web/3k_SupernovaBand.webp&quot;, &quot;w&quot;: 768, &quot;h&quot;: 1024}], &quot;org&quot;: &quot;Entertainment and International Music Club, KMUTT&quot;, &quot;event&quot;: &quot;3K Music Festival (งานแข่งขันดนตรี 3 พระจอม) #18&quot;, &quot;year&quot;: &quot;2026&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Illustrator&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Supernova at 3K Music Festival"><span class="mw-media"><img src="information/MoreWork/03_Poster/web/3k_SupernovaBand.webp" width="768" height="1024" alt="Rock poster for the band Supernova at the 18th 3K Music Festival" loading="lazy" decoding="async" /></span></button>
+            <figcaption><span class="mw-item-title">Supernova at 3K Music Festival</span><span class="mw-item-meta">Poster &middot; 2026</span></figcaption>
+            <p class="mw-desc" hidden>Poster for Supernova at 3K Music Festival (งานแข่งขันดนตรี 3 พระจอม) #18, made for the Entertainment and International Music Club, KMUTT. I usually designed for Dhammaraksa, but stepped in to help with other bands&rsquo; posters when the team was short on time. The brief was pop-rock.</p>
+          </figure>
+          <figure class="mw-item" style="--ar: 0.8" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/03_Poster/web/Discover_a_World_of_Activities2025.webp&quot;, &quot;w&quot;: 1080, &quot;h&quot;: 1350}], &quot;org&quot;: &quot;Dhammaraksa&quot;, &quot;event&quot;: &quot;Discover a World of Activities (เปิดโลกกิจกรรม)&quot;, &quot;year&quot;: &quot;2025&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Procreate&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Dhammaraksa at Discover a World of Activities"><span class="mw-media"><img src="information/MoreWork/03_Poster/web/Discover_a_World_of_Activities2025.webp" width="1080" height="1350" alt="Amusement-park themed poster with a Ferris wheel for Dhammaraksa's set at the KMUTT club fair" loading="lazy" decoding="async" /></span></button>
+            <figcaption><span class="mw-item-title">Dhammaraksa at Discover a World of Activities</span><span class="mw-item-meta">Poster &middot; 2025</span></figcaption>
+            <p class="mw-desc" hidden>Promo poster for Dhammaraksa&rsquo;s set at Discover a World of Activities (เปิดโลกกิจกรรม), KMUTT&rsquo;s club fair. The fair&rsquo;s theme that year was an amusement park, so I built the poster around that playful, carnival feel.</p>
+          </figure>
+          <figure class="mw-item" style="--ar: 0.75" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/03_Poster/web/Freshy_band_contest_poster2025.webp&quot;, &quot;w&quot;: 768, &quot;h&quot;: 1024}], &quot;org&quot;: &quot;Dhammaraksa Junior&quot;, &quot;event&quot;: &quot;Freshy Band 12th, KMUTT Open House 2025&quot;, &quot;year&quot;: &quot;2025&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Procreate&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Dhammaraksa Junior at Freshy Band 12th"><span class="mw-media"><img src="information/MoreWork/03_Poster/web/Freshy_band_contest_poster2025.webp" width="768" height="1024" alt="Neon green and pink pop-rock poster for Dhammaraksa Junior at Freshy Band 12th" loading="lazy" decoding="async" /></span></button>
+            <figcaption><span class="mw-item-title">Dhammaraksa Junior at Freshy Band 12th</span><span class="mw-item-meta">Poster &middot; 2025</span></figcaption>
+            <p class="mw-desc" hidden>Poster for Dhammaraksa Junior at Freshy Band 12th, KMUTT Open House 2025. The band shared a mood board with green, pink and blue as the main colors and wanted rock that felt brighter, so I went for a neon pop-rock look.</p>
+          </figure>
+          <figure class="mw-item mw-item--slides" style="--ar: 0.8" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/03_Poster/web/Results_Announcement01.webp&quot;, &quot;w&quot;: 1080, &quot;h&quot;: 1350}, {&quot;src&quot;: &quot;information/MoreWork/03_Poster/web/Results_Announcement02.webp&quot;, &quot;w&quot;: 1080, &quot;h&quot;: 1350}], &quot;org&quot;: &quot;Entertainment and International Music Club, KMUTT&quot;, &quot;event&quot;: &quot;Freshy Band 12th, KMUTT Open House 2025&quot;, &quot;year&quot;: &quot;2025&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Procreate&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Freshy Band 12th lineup"><span class="mw-media"><span class="mw-slides"><img src="information/MoreWork/03_Poster/web/Results_Announcement01.webp" width="1080" height="1350" alt="Neon lineup announcement for Freshy Band 12th" loading="lazy" decoding="async" class="is-on" /><img src="information/MoreWork/03_Poster/web/Results_Announcement02.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async" /></span><span class="mw-dots" aria-hidden="true"><i class="is-on"></i><i></i></span><span class="mw-badge" aria-hidden="true">2 images</span></span></button>
+            <figcaption><span class="mw-item-title">Freshy Band 12th lineup</span><span class="mw-item-meta">Social post &middot; 2 images &middot; 2025</span></figcaption>
+            <p class="mw-desc" hidden>Lineup announcement for Freshy Band 12th, made for the Entertainment and International Music Club, KMUTT. I carried the neon pop-rock style of the event poster across the post so the whole contest felt like one set.</p>
+          </figure>
+          <figure class="mw-item" style="--ar: 0.8" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/03_Poster/web/findmusician_MusicInTheGar.webp&quot;, &quot;w&quot;: 1080, &quot;h&quot;: 1350}], &quot;org&quot;: &quot;Entertainment and International Music Club, KMUTT&quot;, &quot;event&quot;: &quot;Music in the Garden, KMUTT Wind Ensemble&quot;, &quot;year&quot;: &quot;2026&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Photoshop&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Music in the Garden musician call"><span class="mw-media"><img src="information/MoreWork/03_Poster/web/findmusician_MusicInTheGar.webp" width="1080" height="1350" alt="Soft floral poster calling for musicians to join KMUTT Wind Ensemble for Music in the Garden" loading="lazy" decoding="async" /></span></button>
+            <figcaption><span class="mw-item-title">Music in the Garden musician call</span><span class="mw-item-meta">Recruitment poster &middot; 2026</span></figcaption>
+            <p class="mw-desc" hidden>Recruitment poster calling for musicians to join KMUTT Wind Ensemble for Music in the Garden, made for the Entertainment and International Music Club, KMUTT. It wasn&rsquo;t my assignment, but I jumped in when the deadline got tight. The event&rsquo;s garden theme shaped a soft, floral look.</p>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 03 Motion -->
+      <section class="mw-shelf mw-shelf--motion" id="motion" aria-labelledby="mw-motion-title" data-shelf="03 Motion">
+        <div class="mw-shelf-head">
+          <span class="mw-num">03</span>
+          <h2 class="mw-shelf-title" id="mw-motion-title">Motion</h2>
+          <span class="mw-count">3 pieces</span>
+          <p class="mw-shelf-desc">Visuals I animated for the LED screen behind bands on stage.</p>
+        </div>
+        <div class="mw-row" tabindex="0" role="region" aria-label="Motion, scroll sideways">
+          <figure class="mw-item mw-item--video" style="--ar: 1.3333" data-work='{&quot;kind&quot;: &quot;video&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/04_Motion/web/3k_day.mp4&quot;, &quot;poster&quot;: &quot;information/MoreWork/04_Motion/web/3k_day.jpg&quot;, &quot;w&quot;: 1080, &quot;h&quot;: 810}, {&quot;src&quot;: &quot;information/MoreWork/04_Motion/web/3k_Visual.mp4&quot;, &quot;poster&quot;: &quot;information/MoreWork/04_Motion/web/3k_Visual.jpg&quot;, &quot;w&quot;: 1422, &quot;h&quot;: 1138}], &quot;org&quot;: &quot;Dhammaraksa&quot;, &quot;event&quot;: &quot;3K Music Festival (งานแข่งขันดนตรี 3 พระจอม) #18&quot;, &quot;year&quot;: &quot;2026&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;After Effects&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Dhammaraksa stage visual, 3K"><span class="mw-media"><video class="mw-video" muted playsinline preload="none" poster="information/MoreWork/04_Motion/web/3k_day.jpg" aria-label="A clip from the 3K show, then the glowing gold Dhammaraksa logo animation"><source src="information/MoreWork/04_Motion/web/3k_day.mp4" type="video/mp4" /></video><span class="mw-badge" aria-hidden="true">&#9654; video</span></span></button>
+            <figcaption><span class="mw-item-title">Dhammaraksa stage visual, 3K</span><span class="mw-item-meta">LED visual &middot; 2 clips &middot; 2026</span></figcaption>
+            <p class="mw-desc" hidden>Stage visual for Dhammaraksa at 3K Music Festival (งานแข่งขันดนตรี 3 พระจอม) #18. A glowing gold logo loop that played on the LED screen behind the band during their set, matching the disco-luxury look of their poster.</p>
+          </figure>
+          <figure class="mw-item mw-item--video" style="--ar: 1.3333" data-work='{&quot;kind&quot;: &quot;video&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/04_Motion/web/OpenWorld_02.mp4&quot;, &quot;poster&quot;: &quot;information/MoreWork/04_Motion/web/OpenWorld_02.jpg&quot;, &quot;w&quot;: 1080, &quot;h&quot;: 810}, {&quot;src&quot;: &quot;information/MoreWork/04_Motion/web/OpenWorld_Visual.mp4&quot;, &quot;poster&quot;: &quot;information/MoreWork/04_Motion/web/OpenWorld_Visual.jpg&quot;, &quot;w&quot;: 1792, &quot;h&quot;: 768}], &quot;org&quot;: &quot;Dhammaraksa&quot;, &quot;event&quot;: &quot;Discover a World of Activities (เปิดโลกกิจกรรม)&quot;, &quot;year&quot;: &quot;2025&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Illustrator (artwork), After Effects (animation)&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Dhammaraksa stage visual, Discover a World of Activities"><span class="mw-media"><video class="mw-video" muted playsinline preload="none" poster="information/MoreWork/04_Motion/web/OpenWorld_02.jpg" aria-label="Amusement-park stage animation with curtains, balloons and stars for Dhammaraksa"><source src="information/MoreWork/04_Motion/web/OpenWorld_02.mp4" type="video/mp4" /></video><span class="mw-badge" aria-hidden="true">&#9654; video</span></span></button>
+            <figcaption><span class="mw-item-title">Dhammaraksa stage visual, Discover a World of Activities</span><span class="mw-item-meta">LED visual &middot; 2 clips &middot; 2025</span></figcaption>
+            <p class="mw-desc" hidden>Stage visual for Dhammaraksa&rsquo;s set at Discover a World of Activities (เปิดโลกกิจกรรม), KMUTT&rsquo;s club fair. It carries the fair&rsquo;s amusement-park theme from the poster onto the LED screen, with curtains, balloons and stars, and ends on the band&rsquo;s social links.</p>
+          </figure>
+          <figure class="mw-item mw-item--video" style="--ar: 1.3333" data-work='{&quot;kind&quot;: &quot;video&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/04_Motion/web/FreshyBand_Visual.mp4&quot;, &quot;poster&quot;: &quot;information/MoreWork/04_Motion/web/FreshyBand_Visual.jpg&quot;, &quot;w&quot;: 1024, &quot;h&quot;: 768}], &quot;org&quot;: &quot;Entertainment and International Music Club, KMUTT&quot;, &quot;event&quot;: &quot;Freshy Band 12th, KMUTT Open House 2025&quot;, &quot;year&quot;: &quot;2025&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Illustrator (artwork), After Effects (animation)&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Freshy Band 12th LED visual"><span class="mw-media"><video class="mw-video" muted playsinline preload="none" poster="information/MoreWork/04_Motion/web/FreshyBand_Visual.jpg" loop aria-label="Looping neon animation of the Freshy Band 12th logo"><source src="information/MoreWork/04_Motion/web/FreshyBand_Visual.mp4" type="video/mp4" /></video><span class="mw-badge" aria-hidden="true">&#9654; video</span></span></button>
+            <figcaption><span class="mw-item-title">Freshy Band 12th LED visual</span><span class="mw-item-meta">LED visual &middot; 2025</span></figcaption>
+            <p class="mw-desc" hidden>LED stage visual designed for Freshy Band 12th, the music club&rsquo;s contest at KMUTT Open House 2025. An animated, looping version of the event logo in the same neon pop-rock style as the poster.</p>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 04 Event Graphics -->
+      <section class="mw-shelf mw-shelf--event-graphics" id="event-graphics" aria-labelledby="mw-event-graphics-title" data-shelf="04 Event Graphics">
+        <div class="mw-shelf-head">
+          <span class="mw-num">04</span>
+          <h2 class="mw-shelf-title" id="mw-event-graphics-title">Event Graphics</h2>
+          <span class="mw-count">6 pieces</span>
+          <p class="mw-shelf-desc">Signs, name tags, photo booth frames, shirts and medals for campus events.</p>
+        </div>
+        <div class="mw-row" tabindex="0" role="region" aria-label="Event Graphics, scroll sideways">
+          <figure class="mw-item mw-item--slides" style="--ar: 1" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/05_Product/web/SigmaMedal01.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 1600}, {&quot;src&quot;: &quot;information/MoreWork/05_Product/web/SigmaMedal02.webp&quot;, &quot;w&quot;: 1071, &quot;h&quot;: 1071}], &quot;org&quot;: &quot;Department of Mathematics, Faculty of Science, KMUTT&quot;, &quot;event&quot;: &quot;Sigma Games 2026, Arena of Legends&quot;, &quot;year&quot;: &quot;2026&quot;, &quot;role&quot;: &quot;Medal Face Designer&quot;, &quot;tools&quot;: &quot;Adobe Illustrator&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Sigma Games 2026 medals"><span class="mw-media"><span class="mw-slides"><img src="information/MoreWork/05_Product/web/SigmaMedal01.webp" width="1600" height="1600" alt="Gold, silver and bronze medal faces for Sigma Games 2026, Arena of Legends" loading="lazy" decoding="async" class="is-on" /><img src="information/MoreWork/05_Product/web/SigmaMedal02.webp" width="1071" height="1071" alt="" loading="lazy" decoding="async" /></span><span class="mw-dots" aria-hidden="true"><i class="is-on"></i><i></i></span><span class="mw-badge" aria-hidden="true">2 images</span></span></button>
+            <figcaption><span class="mw-item-title">Sigma Games 2026 medals</span><span class="mw-item-meta">Medal face design &middot; 2 images &middot; 2026</span></figcaption>
+            <p class="mw-desc" hidden>Medal design for Sigma Games 2026, the Department of Mathematics&rsquo; yearly sports event at the Faculty of Science, KMUTT. The organiser was short on people and time, so they brought me in to design the medal-face stickers. I built them around this year&rsquo;s Arena of Legends theme, with a big place number inside a warm orange ring so first, second and third read at a glance on gold, silver and bronze. The second image shows the finished medals at the event.</p>
+          </figure>
+          <figure class="mw-item mw-item--slides" style="--ar: 1.4143" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/05_Product/web/SigmaGame01.webp&quot;, &quot;w&quot;: 2400, &quot;h&quot;: 1697}, {&quot;src&quot;: &quot;information/MoreWork/05_Product/web/SigmaGame02.webp&quot;, &quot;w&quot;: 2400, &quot;h&quot;: 1697}, {&quot;src&quot;: &quot;information/MoreWork/05_Product/web/SigmaGame03.webp&quot;, &quot;w&quot;: 2400, &quot;h&quot;: 1697}, {&quot;src&quot;: &quot;information/MoreWork/05_Product/web/SigmaGame04.webp&quot;, &quot;w&quot;: 2400, &quot;h&quot;: 1697}], &quot;org&quot;: &quot;Department of Mathematics, Faculty of Science, KMUTT&quot;, &quot;event&quot;: &quot;Sigma Games 2024 shirt design contest&quot;, &quot;year&quot;: &quot;2024&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Procreate (drawing), Canva (layout)&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Sigma Games 2024 shirt"><span class="mw-media"><span class="mw-slides"><img src="information/MoreWork/05_Product/web/SigmaGame01.webp" width="2400" height="1697" alt="Jewel Kingdom sports shirt design for Sigma Games 2024" loading="lazy" decoding="async" class="is-on" /><img src="information/MoreWork/05_Product/web/SigmaGame02.webp" width="2400" height="1697" alt="" loading="lazy" decoding="async" /><img src="information/MoreWork/05_Product/web/SigmaGame03.webp" width="2400" height="1697" alt="" loading="lazy" decoding="async" /><img src="information/MoreWork/05_Product/web/SigmaGame04.webp" width="2400" height="1697" alt="" loading="lazy" decoding="async" /></span><span class="mw-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></span><span class="mw-badge" aria-hidden="true">4 images</span></span></button>
+            <figcaption><span class="mw-item-title">Sigma Games 2024 shirt</span><span class="mw-item-meta">Shirt design &middot; 4 images &middot; 2024</span></figcaption>
+            <p class="mw-desc" hidden>Sports shirt design for Sigma Games 2024, the Department of Mathematics&rsquo; yearly sports event at the Faculty of Science, KMUTT, entered in its shirt design contest. One design in three team colors, built around the required Jewel Kingdom theme name and the department logo.</p>
+          </figure>
+          <figure class="mw-item mw-item--slides" style="--ar: 0.707" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/05_Product/web/PhotoBooth1.webp&quot;, &quot;w&quot;: 1414, &quot;h&quot;: 2000}, {&quot;src&quot;: &quot;information/MoreWork/05_Product/web/PhotoBooth2.webp&quot;, &quot;w&quot;: 1414, &quot;h&quot;: 2000}, {&quot;src&quot;: &quot;information/MoreWork/05_Product/web/PhotoBooth3.webp&quot;, &quot;w&quot;: 1414, &quot;h&quot;: 2000}], &quot;org&quot;: &quot;FSCI Active Recruitment, KMUTT&quot;, &quot;event&quot;: &quot;KMUTT Open House 2024, Faculty of Science&quot;, &quot;year&quot;: &quot;2024&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Canva&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Open House 2024 photo booth"><span class="mw-media"><span class="mw-slides"><img src="information/MoreWork/05_Product/web/PhotoBooth1.webp" width="1414" height="2000" alt="Science and magic themed photo booth frames for the Faculty of Science" loading="lazy" decoding="async" class="is-on" /><img src="information/MoreWork/05_Product/web/PhotoBooth2.webp" width="1414" height="2000" alt="" loading="lazy" decoding="async" /><img src="information/MoreWork/05_Product/web/PhotoBooth3.webp" width="1414" height="2000" alt="" loading="lazy" decoding="async" /></span><span class="mw-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span><span class="mw-badge" aria-hidden="true">3 images</span></span></button>
+            <figcaption><span class="mw-item-title">Open House 2024 photo booth</span><span class="mw-item-meta">Photo booth frames &middot; 3 images &middot; 2024</span></figcaption>
+            <p class="mw-desc" hidden>Photo booth frames for the Faculty of Science booth at KMUTT Open House 2024, made for FSCI Active Recruitment, KMUTT. The brief was open as long as it felt like science, so I mixed lab and space icons with a playful, magical touch. Visiting high-school students took photos with them, and the booth helped fund the team&rsquo;s later activities.</p>
+          </figure>
+          <figure class="mw-item mw-item--slides" style="--ar: 0.707" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/05_Product/web/sign01.webp&quot;, &quot;w&quot;: 1414, &quot;h&quot;: 2000}, {&quot;src&quot;: &quot;information/MoreWork/05_Product/web/sign02.webp&quot;, &quot;w&quot;: 1414, &quot;h&quot;: 2000}, {&quot;src&quot;: &quot;information/MoreWork/05_Product/web/sign_final.webp&quot;, &quot;w&quot;: 1414, &quot;h&quot;: 2000}], &quot;org&quot;: &quot;FSCI Active Recruitment, KMUTT&quot;, &quot;event&quot;: &quot;KMUTT Open House 2024, Faculty of Science&quot;, &quot;year&quot;: &quot;2024&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Canva&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Open House 2024 wayfinding signs"><span class="mw-media"><span class="mw-slides"><img src="information/MoreWork/05_Product/web/sign01.webp" width="1414" height="2000" alt="Fortune-telling themed arrow signs showing floors and zones" loading="lazy" decoding="async" class="is-on" /><img src="information/MoreWork/05_Product/web/sign02.webp" width="1414" height="2000" alt="" loading="lazy" decoding="async" /><img src="information/MoreWork/05_Product/web/sign_final.webp" width="1414" height="2000" alt="" loading="lazy" decoding="async" /></span><span class="mw-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span><span class="mw-badge" aria-hidden="true">3 images</span></span></button>
+            <figcaption><span class="mw-item-title">Open House 2024 wayfinding signs</span><span class="mw-item-meta">Signage &middot; 3 images &middot; 2024</span></figcaption>
+            <p class="mw-desc" hidden>Wayfinding signs for the Faculty of Science at KMUTT Open House 2024, made for FSCI Active Recruitment, KMUTT. The day&rsquo;s theme was fortune-telling and activities were spread over several floors, so I designed arrow signs showing which floor and zone holds each activity, dressed in tarot cards, moons and crystal-ball details.</p>
+          </figure>
+          <figure class="mw-item mw-item--slides" style="--ar: 0.707" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/05_Product/web/NameTag01.webp&quot;, &quot;w&quot;: 1414, &quot;h&quot;: 2000}, {&quot;src&quot;: &quot;information/MoreWork/05_Product/web/NameTag02.webp&quot;, &quot;w&quot;: 1414, &quot;h&quot;: 2000}], &quot;org&quot;: &quot;FSCI Active Recruitment, KMUTT&quot;, &quot;event&quot;: &quot;I AM SC(AI) PLUS science camp&quot;, &quot;year&quot;: &quot;2024&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Canva&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open I AM SC(AI) PLUS name tags"><span class="mw-media"><span class="mw-slides"><img src="information/MoreWork/05_Product/web/NameTag01.webp" width="1414" height="2000" alt="Colorful science camp name tags with science icons" loading="lazy" decoding="async" class="is-on" /><img src="information/MoreWork/05_Product/web/NameTag02.webp" width="1414" height="2000" alt="" loading="lazy" decoding="async" /></span><span class="mw-dots" aria-hidden="true"><i class="is-on"></i><i></i></span><span class="mw-badge" aria-hidden="true">2 images</span></span></button>
+            <figcaption><span class="mw-item-title">I AM SC(AI) PLUS name tags</span><span class="mw-item-meta">Name tags &middot; 2 images &middot; 2024</span></figcaption>
+            <p class="mw-desc" hidden>Name tags for I AM SC(AI) PLUS, a three-day science camp for high-school students, made for FSCI Active Recruitment, KMUTT. Each group got its own color, with science icons around a big space for the camper&rsquo;s nickname.</p>
+          </figure>
+          <figure class="mw-item" style="--ar: 0.707" data-work='{&quot;kind&quot;: &quot;image&quot;, &quot;media&quot;: [{&quot;src&quot;: &quot;information/MoreWork/05_Product/web/staff_SatriWithaya.webp&quot;, &quot;w&quot;: 1414, &quot;h&quot;: 2000}], &quot;org&quot;: &quot;IEEE&quot;, &quot;event&quot;: &quot;Beyond Numbers at Satri Withaya School, 20 January 2025&quot;, &quot;year&quot;: &quot;2025&quot;, &quot;role&quot;: &quot;Graphic Designer&quot;, &quot;tools&quot;: &quot;Canva&quot;}'>
+            <button type="button" class="mw-open" aria-label="Open Beyond Numbers staff badge"><span class="mw-media"><img src="information/MoreWork/05_Product/web/staff_SatriWithaya.webp" width="1414" height="2000" alt="Blue and black tech-style staff badge for Beyond Numbers" loading="lazy" decoding="async" /></span></button>
+            <figcaption><span class="mw-item-title">Beyond Numbers staff badge</span><span class="mw-item-meta">Staff badge &middot; 2025</span></figcaption>
+            <p class="mw-desc" hidden>Staff badge for Beyond Numbers, an IEEE learning activity at Satri Withaya School on 20 January 2025 that taught basic AI and how to train a YOLO model. I gave it a techy look in blue and black.</p>
+          </figure>
+        </div>
+      </section>
+    </div>
+      <!-- Keep scrolling: the next part slides up after this (their ask, Dec 24) -->
+    <a class="hub-next" href="#profile" data-hub-next>
+      <span class="hub-next-kicker">Keep scrolling</span>
+      <span class="hub-next-title">Profile</span>
+      <span class="hub-next-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </section>
+
+  <section class="profile-main page-profile hub-section" id="profile" data-hub="profile" data-title="Profile — Fayristt" aria-labelledby="profile-about-title">
+    <div class="profile-glow" aria-hidden="true">
+      <span class="profile-glow-blob profile-glow-blob--pink"></span>
+      <span class="profile-glow-blob profile-glow-blob--blue"></span>
+    </div>
+
+    <div class="profile-container">
+      <!-- About -->
+      <section class="profile-about" aria-labelledby="profile-about-title">
+        <div class="profile-photo-frame">
+          <span class="profile-tape" aria-hidden="true"></span>
+          <!-- Photo goes here later: swap this div for <img class="profile-photo" src="..." alt="Pornchanok Dithipeng"> -->
+          <div class="profile-photo profile-photo--mock" role="img" aria-label="Photo coming soon"></div>
+          <svg class="profile-sticker" width="46" height="46" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.4C12.5 2.4 12.95 2.68 13.17 3.13L15.32 7.49C15.5 7.85 15.85 8.1 16.25 8.16L21.06 8.86C21.56 8.93 21.96 9.28 22.11 9.76C22.27 10.23 22.14 10.75 21.78 11.1L18.3 14.49C18.01 14.77 17.88 15.18 17.95 15.57L18.77 20.36C18.86 20.85 18.65 21.35 18.25 21.64C17.85 21.93 17.31 21.97 16.87 21.74L12.57 19.48C12.21 19.29 11.79 19.29 11.43 19.48L7.13 21.74C6.69 21.97 6.15 21.93 5.75 21.64C5.35 21.35 5.14 20.85 5.23 20.36L6.05 15.57C6.12 15.18 5.99 14.77 5.7 14.49L2.22 11.1C1.86 10.75 1.73 10.23 1.89 9.76C2.04 9.28 2.44 8.93 2.94 8.86L7.75 8.16C8.15 8.1 8.5 7.85 8.68 7.49L10.83 3.13C11.05 2.68 11.5 2.4 12 2.4Z" fill="#FF9CE3" stroke="#F472D0" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="profile-about-text">
+          <p class="profile-eyebrow">About me</p>
+          <h2 class="profile-hello" id="profile-about-title">Hi, I'm Pornchanok</h2>
+          <p class="profile-lead">
+            A Computer Science student at KMUTT who likes working where
+            <mark class="hl hl--pink">people</mark> and <mark class="hl hl--blue">technology</mark> meet.
+            I start with people: interviews, research and usability testing,
+            then turn what I learn into features, user flows and Figma prototypes.
+            When there's <mark class="hl hl--blue">data</mark>, I dig in to find the patterns
+            and tell the story behind the numbers.
+          </p>
+          <ul class="profile-tags" aria-label="Roles">
+            <li class="profile-tag profile-tag--pink">UX Designer</li>
+            <li class="profile-tag profile-tag--purple">UI Designer</li>
+            <li class="profile-tag profile-tag--blue">Data Analyst</li>
+            <li class="profile-tag profile-tag--teal">Business Analyst</li>
+            <li class="profile-tag profile-tag--amber">Graphic Designer</li>
+          </ul>
+
+          <!-- Contact: LinkedIn + Email live (Dec 17); Resume still a placeholder -->
+          <nav class="profile-contact" aria-labelledby="profile-contact-title">
+            <p class="profile-contact-title" id="profile-contact-title">Get in touch</p>
+            <a href="https://www.linkedin.com/in/pornchanok-dithipeng" target="_blank" rel="noopener" class="contact-btn contact-btn--linkedin" data-link="linkedin">
+              <svg class="contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.1M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg>
+              <span>LinkedIn</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="mailto:pornchanokdithi@gmail.com" class="contact-btn contact-btn--email" data-link="email">
+              <svg class="contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              <span>Email</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="#" class="contact-btn contact-btn--resume" data-link="resume">
+              <svg class="contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+              <span>Resume</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Experience + Skills -->
+      <div class="profile-two-col">
+        <section class="profile-block" aria-labelledby="profile-exp-title">
+          <h2 class="profile-heading" id="profile-exp-title">Work Experiences</h2>
+          <ol class="exp-list">
+            <li class="exp-item">
+              <div class="exp-card">
+                <button class="exp-head" type="button" aria-expanded="false" aria-controls="exp-google">
+                  <span class="exp-date">Oct 2026 – Present</span>
+                  <span class="exp-org">Google Thailand</span>
+                  <span class="exp-role">Student Ambassador</span>
+                  <span class="exp-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="exp-detail" id="exp-google">
+                  <ul class="exp-points">
+                    <li>Explore Google AI tools to find practical, everyday uses</li>
+                    <li>Turn technical AI ideas into easy content and hands-on guides</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+            <li class="exp-item">
+              <div class="exp-card">
+                <button class="exp-head" type="button" aria-expanded="false" aria-controls="exp-tedx">
+                  <span class="exp-date">Apr – Nov 2026</span>
+                  <span class="exp-org">TEDxBangkok Youth</span>
+                  <span class="exp-role">Data Analyst</span>
+                  <span class="exp-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="exp-detail" id="exp-tedx">
+                  <ul class="exp-points">
+                    <li>Tracked Facebook and Instagram reach, engagement and growth in Excel</li>
+                    <li>Built weekly and monthly performance reports</li>
+                    <li>Shared insights that guided content plans for a 30-member team</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+            <li class="exp-item">
+              <div class="exp-card">
+                <button class="exp-head" type="button" aria-expanded="false" aria-controls="exp-eim">
+                  <span class="exp-date">Aug 2025 – May 2026</span>
+                  <span class="exp-org">Entertainment and International Music Club, KMUTT</span>
+                  <span class="exp-role">Graphic Designer</span>
+                  <span class="exp-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="exp-detail" id="exp-eim">
+                  <ul class="exp-points">
+                    <li>Turned event briefs into posters and visuals</li>
+                    <li>Designed with Illustrator, Photoshop and After Effects</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+            <li class="exp-item">
+              <div class="exp-card">
+                <button class="exp-head" type="button" aria-expanded="false" aria-controls="exp-fsci">
+                  <span class="exp-date">Aug – Dec 2024</span>
+                  <span class="exp-org">FSCI Active Recruitment, KMUTT</span>
+                  <span class="exp-role">Graphic Designer</span>
+                  <span class="exp-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="exp-detail" id="exp-fsci">
+                  <ul class="exp-points">
+                    <li>Designed visuals for the Faculty of Science recruitment campaign</li>
+                    <li>The campaign drew the faculty&rsquo;s highest-ever applicant turnout in 2024</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="profile-block" aria-labelledby="profile-skills-title">
+          <h2 class="profile-heading" id="profile-skills-title">Skills</h2>
+          <div class="skills-card">
+            <h3 class="skill-group-title">Programming</h3>
+            <ul class="skill-diamonds">
+              <li class="skill-diamond"><span>C</span></li>
+              <li class="skill-diamond"><span>HTML</span></li>
+              <li class="skill-diamond"><span>CSS</span></li>
+              <li class="skill-diamond"><span>JS</span></li>
+              <li class="skill-diamond"><span>Python</span></li>
+              <li class="skill-diamond"><span>SQL</span></li>
+            </ul>
+
+            <h3 class="skill-group-title">Tools</h3>
+            <ul class="skill-apps">
+              <li class="skill-tool">
+                <span class="skill-app skill-app--figma" aria-hidden="true">
+                  <svg width="22" height="32" viewBox="0 0 38 57" aria-hidden="true">
+                    <path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
+                    <path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
+                    <path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
+                    <path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
+                    <path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
+                  </svg>
+                </span>
+                <span class="skill-tool-name">Figma</span>
+              </li>
+              <li class="skill-tool">
+                <span class="skill-app skill-app--powerbi" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1.2" fill="#f7d24a"/><rect x="10" y="7" width="4" height="13" rx="1.2" fill="#f2b705"/><rect x="16" y="3" width="4" height="17" rx="1.2" fill="#e09600"/></svg></span>
+                <span class="skill-tool-name">Power BI</span>
+              </li>
+              <li class="skill-tool">
+                <span class="skill-app skill-app--github" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3.2-11 6.6"/></svg></span>
+                <span class="skill-tool-name">GitHub</span>
+              </li>
+              <li class="skill-tool">
+                <span class="skill-app skill-app--ai" aria-hidden="true">Ai</span>
+                <span class="skill-tool-name">Illustrator</span>
+              </li>
+              <li class="skill-tool">
+                <span class="skill-app skill-app--ps" aria-hidden="true">Ps</span>
+                <span class="skill-tool-name">Photoshop</span>
+              </li>
+              <li class="skill-tool">
+                <span class="skill-app skill-app--ae" aria-hidden="true">Ae</span>
+                <span class="skill-tool-name">After Effects</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Jackpot code card, centred on its own (To-Do list removed at their ask, Dec 17).
+           Same width as when it sat in the right column next to the To-Do list. -->
+      <div class="profile-jackpot">
+        <!-- Code card (check-in ticket, same theme as the landing boarding pass): enter the gate code scratched off the pass on the landing page.
+             The right code flips the card to the jackpot side. -->
+        <section class="code-card" aria-labelledby="code-card-title">
+          <div class="code-card-inner">
+            <form class="code-face code-face--front" novalidate>
+              <div class="code-head" aria-hidden="true">
+                <span class="code-brand"><span class="code-brand-star"></span>Fayristt Space Lines</span>
+                <span class="code-kind">Check-in</span>
+              </div>
+              <h2 class="code-title" id="code-card-title">Enter the code from your boarding pass</h2>
+              <span class="code-label" aria-hidden="true">Gate code</span>
+              <div class="code-inputs" role="group" aria-label="4-digit code">
+                <input class="code-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" aria-label="Digit 1" />
+                <input class="code-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" aria-label="Digit 2" />
+                <input class="code-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" aria-label="Digit 3" />
+                <input class="code-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" aria-label="Digit 4" />
+              </div>
+              <p class="code-message" role="status" aria-live="polite"></p>
+              <div class="code-actions">
+                <a href="index.html" class="code-btn code-btn--ghost">Forgot the code?</a>
+                <button type="submit" class="code-btn code-btn--primary">Submit code</button>
+              </div>
+            </form>
+
+            <div class="code-face code-face--back" aria-hidden="true">
+              <div class="code-head code-head--back" aria-hidden="true">
+                <span class="code-brand"><span class="code-brand-star"></span>Fayristt Space Lines</span>
+                <span class="code-kind">HMN → TCH</span>
+              </div>
+              <span class="jackpot-stamp" aria-hidden="true">Boarding<br />approved</span>
+              <p class="jackpot-title">Jackpot!</p>
+              <p class="jackpot-text">Take this intern on board today, <br />110% dedication included for free!</p>
+              <p class="jackpot-text-th">(รับน้องคนนี้เข้าทีมวันนี้ แถมฟรีความตั้งใจเกินร้อย!)</p>
+              <button type="button" class="code-flip-back">↺ Flip back</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
   </main>
 
+  <!-- Site footer (their pick, Dec 17: white footer from mock A) -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-brand">
+        <p class="site-footer-logo"><span class="site-footer-star" aria-hidden="true"></span>Fayristt</p>
+        <p class="site-footer-tagline">Human-Tech Connector. Designing things that make everyday tech feel a little more human.</p>
+      </div>
+      <nav class="site-footer-col" aria-label="Explore">
+        <h2 class="site-footer-head">Explore</h2>
+        <ul>
+          <li><a href="project.html#projects">Project</a></li>
+          <li><a href="project.html#more-work">More Work</a></li>
+          <li><a href="project.html#profile">Profile</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer-col">
+        <h2 class="site-footer-head">Say hi</h2>
+        <ul>
+          <!-- TODO: Resume link still to come (same as profile.html) -->
+          <li><a href="https://www.linkedin.com/in/pornchanok-dithipeng" target="_blank" rel="noopener" data-link="linkedin">LinkedIn <span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href="mailto:pornchanokdithi@gmail.com" data-link="email">Email <span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href="#" data-link="resume">Resume <span aria-hidden="true">&#8599;</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>Designed in Figma, built with HTML, CSS &amp; a lot of passion.</span>
+      <span>&copy; 2026 Fayristt</span>
+      <a href="#" class="site-footer-top" data-back-to-top>Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </footer>
 
-  <script src="js/main.js?v=20261217b"></script>
-  <script src="js/card-status.js?v=20261217b"></script>
+  <!-- Pop up: filled in by js/more-work.js from the piece that was opened -->
+  <dialog class="mw-modal" aria-labelledby="mw-modal-title">
+    <div class="mw-modal-bar">
+      <span class="mw-modal-count" aria-live="polite"></span>
+      <button type="button" class="mw-modal-close" aria-label="Close">&#x2715;</button>
+    </div>
+    <button type="button" class="mw-work-nav mw-work-prev" aria-label="Previous work">
+      <span class="mw-work-arrow" aria-hidden="true">&#x2190;</span>
+      <span class="mw-work-label">Previous<br>work</span>
+    </button>
+    <div class="mw-modal-panel">
+      <div class="mw-modal-stage">
+        <div class="mw-modal-view">
+          <div class="mw-modal-media"></div>
+          <button type="button" class="mw-img-nav mw-img-prev" aria-label="Previous image" hidden>&#x2039;</button>
+          <button type="button" class="mw-img-nav mw-img-next" aria-label="Next image" hidden>&#x203A;</button>
+        </div>
+        <div class="mw-modal-thumbs" role="group" aria-label="Images in this piece"></div>
+      </div>
+      <div class="mw-sheet">
+      <div class="mw-modal-info">
+        <button type="button" class="mw-sheet-handle" aria-label="Show or hide details"></button>
+        <span class="mw-modal-shelf"></span>
+        <h2 class="mw-modal-title" id="mw-modal-title"></h2>
+        <dl class="mw-modal-facts"></dl>
+        <h3 class="mw-modal-label">About this work</h3>
+        <p class="mw-modal-desc"></p>
+        <p class="mw-modal-hint">Use &#x2190; &#x2192; keys for the previous or next work on this shelf</p>
+      </div>
+      </div>
+    </div>
+    <button type="button" class="mw-work-nav mw-work-next" aria-label="Next work">
+      <span class="mw-work-arrow" aria-hidden="true">&#x2192;</span>
+      <span class="mw-work-label">Next<br>work</span>
+    </button>
+  </dialog>
+
+  <script src="js/main.js?v=20261224a"></script>
+  <script src="js/card-status.js?v=20261224a"></script>
+  <script src="js/more-work.js?v=20261224a"></script>
+  <script src="js/hub.js?v=20261224a"></script>
 </body>
 </html>

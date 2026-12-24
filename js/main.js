@@ -546,11 +546,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Folder opens while the pointer is on it
-    if (activeSrc && defaultSrc && !item.classList.contains("is-active")) {
-      item.addEventListener("mouseenter", () => { img.src = activeSrc; });
-      item.addEventListener("mouseleave", () => { img.src = defaultSrc; });
-      item.addEventListener("focus", () => { img.src = activeSrc; });
-      item.addEventListener("blur", () => { img.src = defaultSrc; });
+    // (checked on each event, because on the one long page the lit item changes as you scroll)
+    if (activeSrc && defaultSrc) {
+      const open = () => { img.src = activeSrc; };
+      const close = () => { if (!item.classList.contains("is-active")) img.src = defaultSrc; };
+      item.addEventListener("mouseenter", open);
+      item.addEventListener("mouseleave", close);
+      item.addEventListener("focus", open);
+      item.addEventListener("blur", close);
     }
   });
 });
