@@ -1,20 +1,40 @@
-// One long page: Project, then More Work, then Profile (their ask, Dec 24).
-// Scrolling stays the browser's own, so nothing fights touch momentum on a phone.
-// This file only: lights the right navbar item, keeps the address and tab title in step,
-// and lets each part slide up a little as it comes into view.
+// Project, More Work and Profile as three pages you can scroll between (their ask, Dec 24).
+// One part shows at a time. At the end of a part the page holds: keep scrolling (or pulling
+// with a finger) against some resistance until the ring fills, then the next part bounces in
+// as a new page. Pulling down at the top of a part goes back the same way.
+// The navbar still jumps straight to each part.
 (function () {
   const sections = Array.from(document.querySelectorAll(".hub-section"));
   if (!sections.length) return;
-
+  const ids = sections.map((s) => s.id);
+  const root = document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const links = Array.from(document.querySelectorAll(".main-nav-item[data-hub-link]"));
-  const byId = new Map(links.map((a) => [a.dataset.hubLink, a]));
-  let current = null;
-  let lockUntil = 0; // after a navbar tap, keep that item lit while the page glides there
 
-  function setActive(id, writeHash) {
-    if (id === current) return;
-    current = id;
+  const THRESHOLD_WHEEL = 520; // wheel/trackpad distance to pass a part's end
+  const THRESHOLD_TOUCH = 170; // finger distance (px) to pass a part's end
+  const HOLD_MS = 320; // the page "holds" this long at the end before pulling counts
+  const RESIST = 0.32; // how far the page moves for each unit of pull
+
+  let current = null;
+  let busy = false; // during a transition
+
+  root.classList.add("hub-paged");
+
+  // ---------- Small "back" cue at the top, shown while pulling down ----------
+  const backCue = document.createElement("div");
+  backCue.className = "hub-pull-back";
+  backCue.setAttribute("aria-hidden", "true");
+  backCue.innerHTML = '<span class="hub-pull-back-ring"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hub-pull-back-text">Back to <b></b></span>';
+  document.body.appendChild(backCue);
+
+  const titleOf = (id) => {
+    const a = links.find((l) => l.dataset.hubLink === id);
+    const label = a && a.querySelector(".main-nav-label");
+    return label ? label.textContent.trim() : id;
+  };
+
+  function lightNav(id) {
     links.forEach((a) => {
       const on = a.dataset.hubLink === id;
       a.classList.toggle("is-active", on);
@@ -25,123 +45,300 @@
       const defaultSrc = img && img.getAttribute("data-default-src");
       if (img && activeSrc && defaultSrc) img.src = on ? activeSrc : defaultSrc;
     });
+  }
+
+  function partOf(el) {
+    return el && el.closest ? el.closest(".hub-section") : null;
+  }
+
+  // Show one part. dir: 1 = came from the part above, -1 = from below, 0 = no animation.
+  function show(id, opts) {
+    opts = opts || {};
+    const next = document.getElementById(id);
+    if (!next || !next.classList.contains("hub-section")) return;
+    const prev = current ? document.getElementById(current) : null;
+    const dir = opts.dir || 0;
+
+    const finish = () => {
+      sections.forEach((s) => {
+        const on = s === next;
+        s.classList.toggle("is-current", on);
+        s.classList.remove("hub-leave", "hub-leave--up", "hub-leave--down");
+        s.style.transform = "";
+        if (on) s.removeAttribute("aria-hidden");
+        else s.setAttribute("aria-hidden", "true");
+      });
+      current = id;
+      document.body.dataset.part = id;
+      lightNav(id);
+      if (next.dataset.title) document.title = next.dataset.title;
+
+      // Where to land: the top, the bottom (when coming back up), or an inner anchor
+      // (jump, not glide: the page's CSS asks for smooth scrolling)
+      const was = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      if (opts.target && opts.target !== next) opts.target.scrollIntoView({ block: "start" });
+      else if (opts.atBottom) window.scrollTo(0, root.scrollHeight);
+      else window.scrollTo(0, 0);
+      root.style.scrollBehavior = was;
+
+      if (dir && !opts.noEnter) {
+        next.classList.remove("hub-enter--up", "hub-enter--down");
+        void next.offsetWidth; // restart the animation
+        next.classList.add(dir > 0 ? "hub-enter--up" : "hub-enter--down");
+        setTimeout(() => next.classList.remove("hub-enter--up", "hub-enter--down"), 900);
+      }
+      // let the page's own code start clips and slideshows in the new part
+      window.dispatchEvent(new Event("scroll"));
+      resetPull(true);
+      setTimeout(() => { busy = false; }, dir ? 650 : 0);
+    };
+
+    if (opts.history !== false && history.pushState) {
+      const url = "#" + (opts.hash || id);
+      if (location.hash !== url) history[opts.replace ? "replaceState" : "pushState"](null, "", url);
+    }
+
+    if (prev && prev !== next && dir) {
+      busy = true;
+      prev.classList.add("hub-leave", dir > 0 ? "hub-leave--up" : "hub-leave--down");
+      setTimeout(finish, reduceMotion ? 160 : 240);
+    } else {
+      finish();
+    }
+  }
+
+  // ---------- Pull at the ends ----------
+  let pull = 0; // + toward the next part, - toward the previous one
+  let lastInput = 0;
+  let edgeSince = { bottom: 0, top: 0 };
+
+  const atBottom = () => window.innerHeight + window.scrollY >= root.scrollHeight - 3;
+  const atTop = () => window.scrollY <= 2;
+  const idx = () => ids.indexOf(current);
+  const blocked = () =>
+    busy ||
+    document.body.classList.contains("mw-locked") ||
+    document.body.classList.contains("zoom-locked") ||
+    !!document.querySelector("dialog[open]");
+
+  function cueFor(id) {
     const sec = document.getElementById(id);
-    if (sec && sec.dataset.title) document.title = sec.dataset.title;
-    if (writeHash && history.replaceState) {
-      const url = id === "projects" ? location.pathname + location.search : "#" + id;
-      // Keep a shelf link like #poster as it is while still inside More Work
-      const hid = location.hash.slice(1);
-      const inner = hid && hid !== id ? document.getElementById(hid) : null;
-      const inside = inner && sec && sec.contains(inner);
-      if (!inside) history.replaceState(null, "", url);
+    return sec ? sec.querySelector("[data-hub-next]") : null;
+  }
+
+  function paint(threshold) {
+    const sec = document.getElementById(current);
+    if (!sec) return;
+    const p = Math.max(-1, Math.min(1, pull / threshold));
+    // the part leans against the pull, like it is stuck for a moment
+    sec.style.transform = p ? `translateY(${(-pull * RESIST).toFixed(1)}px)` : "";
+    const cue = cueFor(current);
+    if (cue) {
+      cue.style.setProperty("--pull", Math.max(0, p).toFixed(3));
+      cue.classList.toggle("is-pulling", p > 0.02);
     }
+    const back = Math.max(0, -p);
+    backCue.style.setProperty("--pull", back.toFixed(3));
+    backCue.classList.toggle("is-on", back > 0.02);
+    if (back > 0.02 && idx() > 0) backCue.querySelector("b").textContent = titleOf(ids[idx() - 1]);
   }
 
-  // The part whose top has passed the line ~35% down the screen is the one being read.
-  // At the very bottom, Profile wins even if it is short.
-  function pick() {
-    const line = window.innerHeight * 0.35;
-    let id = sections[0].id;
-    for (const s of sections) {
-      if (s.getBoundingClientRect().top <= line) id = s.id;
+  function resetPull(instant) {
+    const sec = current && document.getElementById(current);
+    pull = 0;
+    if (sec && !instant) {
+      sec.classList.add("hub-spring");
+      setTimeout(() => sec.classList.remove("hub-spring"), 450);
     }
-    const doc = document.documentElement;
-    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) id = sections[sections.length - 1].id;
-    return id;
+    paint(1);
   }
 
-  let ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      if (Date.now() < lockUntil) return;
-      setActive(pick(), true);
-    });
+  function tryPass(threshold) {
+    if (pull >= threshold && idx() < ids.length - 1) {
+      show(ids[idx() + 1], { dir: 1 });
+      return true;
+    }
+    if (pull <= -threshold && idx() > 0) {
+      show(ids[idx() - 1], { dir: -1, atBottom: true });
+      return true;
+    }
+    return false;
   }
 
-  // Navbar: tap still goes to that part, as before. The page glides there (smooth scroll in CSS).
+  // Mouse wheel and trackpad
+  let springTimer = null;
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      if (blocked() || e.ctrlKey) return;
+      const now = performance.now();
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      const canNext = idx() < ids.length - 1;
+      const canPrev = idx() > 0;
+
+      if (dy > 0 && canNext && atBottom()) {
+        if (!edgeSince.bottom) edgeSince.bottom = now;
+        if (now - edgeSince.bottom < HOLD_MS) return; // hold for a moment first
+        if (pull < 0) pull = 0;
+        pull += Math.min(dy, 80);
+      } else if (dy < 0 && canPrev && atTop()) {
+        if (!edgeSince.top) edgeSince.top = now;
+        if (now - edgeSince.top < HOLD_MS) return;
+        if (pull > 0) pull = 0;
+        pull += Math.max(dy, -80);
+      } else {
+        if (!atBottom()) edgeSince.bottom = 0;
+        if (!atTop()) edgeSince.top = 0;
+        if (pull) resetPull(false);
+        return;
+      }
+      lastInput = now;
+      e.preventDefault();
+      if (!tryPass(THRESHOLD_WHEEL)) paint(THRESHOLD_WHEEL);
+      clearTimeout(springTimer);
+      // let go (no more wheel): spring back
+      springTimer = setTimeout(() => {
+        if (performance.now() - lastInput >= 220 && pull) resetPull(false);
+      }, 240);
+    },
+    { passive: false }
+  );
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!atBottom()) edgeSince.bottom = 0;
+      if (!atTop()) edgeSince.top = 0;
+    },
+    { passive: true }
+  );
+
+  // Fingers (iPhone and other touch screens)
+  let t = null;
+  window.addEventListener(
+    "touchstart",
+    (e) => {
+      if (blocked() || e.touches.length !== 1) { t = null; return; }
+      const p = e.touches[0];
+      t = { x: p.clientX, y: p.clientY, anchor: null, dirLock: null, startedAtEdge: atBottom() || atTop() };
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!t || blocked()) return;
+      const p = e.touches[0];
+      const dx = p.clientX - t.x;
+      const dy = p.clientY - t.y;
+      if (!t.dirLock) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        t.dirLock = Math.abs(dy) > Math.abs(dx) ? "y" : "x";
+      }
+      if (t.dirLock !== "y") return; // sideways swipes on shelves stay as they are
+
+      const up = dy < 0; // finger moving up = going down the page
+      const canNext = idx() < ids.length - 1;
+      const canPrev = idx() > 0;
+      if (t.anchor === null) {
+        // start pulling only once the page is already at its end
+        if (up && canNext && atBottom()) { t.anchor = p.clientY; t.edge = 1; }
+        else if (!up && canPrev && atTop()) { t.anchor = p.clientY; t.edge = -1; }
+        else return;
+      }
+      const d = t.anchor - p.clientY; // + = toward next
+      if (d * t.edge <= 0) {
+        // finger went back the other way: let the page scroll normally again
+        if (pull) { pull = 0; paint(1); }
+        t.anchor = null;
+        return;
+      }
+      if (e.cancelable) e.preventDefault(); // hold the page still while pulling
+      pull = d;
+      if (!tryPass(THRESHOLD_TOUCH)) paint(THRESHOLD_TOUCH);
+    },
+    { passive: false }
+  );
+
+  const endTouch = () => {
+    if (t && pull && !busy) resetPull(false);
+    t = null;
+  };
+  window.addEventListener("touchend", endTouch, { passive: true });
+  window.addEventListener("touchcancel", endTouch, { passive: true });
+
+  // ---------- Navbar, cues and links ----------
   links.forEach((a) => {
     a.addEventListener("click", (e) => {
       const id = a.dataset.hubLink;
-      const target = document.getElementById(id);
-      if (!target) return;
+      if (!document.getElementById(id)) return;
       e.preventDefault();
-      lockUntil = Date.now() + 900;
-      setActive(id, false);
-      if (id === "projects") window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-      else target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-      if (history.pushState) history.pushState(null, "", id === "projects" ? location.pathname : "#" + id);
       a.blur();
+      if (id === current) {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        return;
+      }
+      show(id, { dir: ids.indexOf(id) > idx() ? 1 : -1 });
     });
   });
 
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  window.addEventListener("hashchange", () => {
-    const id = location.hash.slice(1);
-    if (byId.has(id)) { lockUntil = Date.now() + 900; setActive(id, false); }
-  });
-
-  // Opened at #more-work or #profile (old links land here too): go to that part once pictures settle.
-  const startHash = location.hash.slice(1);
-  if (startHash && document.getElementById(startHash)) {
-    const goStart = () => {
-      const el = document.getElementById(startHash);
-      if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
-    };
-    if (document.readyState === "complete") goStart();
-    else window.addEventListener("load", goStart, { once: true });
-    if (byId.has(startHash)) setActive(startHash, false);
-  }
-  if (!current) setActive(pick(), false);
-
-  // Slide-up as the next part arrives
-  if (reduceMotion || !("IntersectionObserver" in window)) return;
-  const risers = [];
-  sections.forEach((s, i) => {
-    if (i === 0) return; // the first part is already on screen
-    s.querySelectorAll(":scope > .project-container > *, :scope > .profile-container > *").forEach((el, k) => {
-      if (k > 3) return;
-      el.classList.add("hub-rise");
-      el.style.setProperty("--rise-delay", k * 80 + "ms");
-      risers.push(el);
+  document.querySelectorAll("[data-hub-next]").forEach((cue) => {
+    cue.addEventListener("click", (e) => {
+      e.preventDefault();
+      const i = idx();
+      if (i < ids.length - 1) show(ids[i + 1], { dir: 1 });
     });
   });
-  document.documentElement.classList.add("hub-anim");
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          en.target.classList.add("is-in");
-          io.unobserve(en.target);
-        }
-      });
-    },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.01 }
+
+  // Any other link to #something on this page (footer, More Work shelf links)
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.matches(".main-nav-item[data-hub-link], [data-hub-next], [data-back-to-top]")) return;
+    const href = a.getAttribute("href");
+    const m = href && href.match(/^(?:project\.html)?#([\w-]+)$/);
+    if (!m) return;
+    const el = document.getElementById(m[1]);
+    const part = el && (el.classList.contains("hub-section") ? el : partOf(el));
+    if (!part) return;
+    e.preventDefault();
+    if (part.id === current) {
+      (el === part ? window.scrollTo({ top: 0, behavior: "smooth" }) : el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }));
+      if (history.replaceState) history.replaceState(null, "", "#" + m[1]);
+      return;
+    }
+    show(part.id, { dir: ids.indexOf(part.id) > idx() ? 1 : -1, target: el, hash: m[1] });
+  });
+
+  // Back to top in the footer: top of the part you are on
+  document.querySelectorAll("[data-back-to-top]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    })
   );
-  risers.forEach((el) => {
-    // Anything already above the screen (opened lower down) shows at once
-    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-in");
-    else io.observe(el);
-  });
 
-  // Keep-scrolling cue: the arrow fills as the next part gets near
-  const cues = Array.from(document.querySelectorAll("[data-hub-next]"));
-  function cueTick() {
-    const vh = window.innerHeight;
-    cues.forEach((c) => {
-      const r = c.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.6)));
-      c.style.setProperty("--pull", p.toFixed(3));
-    });
+  // Browser back / forward between parts
+  function fromHash(animate) {
+    const h = location.hash.slice(1);
+    const el = h && document.getElementById(h);
+    const part = el ? (el.classList.contains("hub-section") ? el : partOf(el)) : null;
+    const id = part ? part.id : ids[0];
+    if (id === current && el && el !== part) { el.scrollIntoView({ behavior: "auto", block: "start" }); return; }
+    if (id === current) return;
+    show(id, { dir: animate && current ? (ids.indexOf(id) > idx() ? 1 : -1) : 0, target: el, history: false });
   }
-  let cueTicking = false;
-  window.addEventListener("scroll", () => {
-    if (cueTicking) return;
-    cueTicking = true;
-    requestAnimationFrame(() => { cueTicking = false; cueTick(); });
-  }, { passive: true });
-  cueTick();
+  window.addEventListener("popstate", () => fromHash(true));
+
+  // First view: the part the address points at (old more-work.html / profile.html links land here)
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  fromHash(false);
+  if (!current) show(ids[0], { history: false });
+  // pictures above an inner anchor can shift it; land again once everything has loaded
+  window.addEventListener("load", () => {
+    const h = location.hash.slice(1);
+    const el = h && document.getElementById(h);
+    if (el && !el.classList.contains("hub-section")) el.scrollIntoView({ block: "start" });
+  }, { once: true });
 })();

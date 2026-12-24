@@ -7025,8 +7025,6 @@ body.zoom-locked {
   font-size: 1.6rem;
   font-weight: 700;
   line-height: 1.2;
-  opacity: calc(0.45 + var(--pull) * 0.55);
-  transform: translateY(calc((1 - var(--pull)) * 10px));
 }
 
 .hub-next-arrow {
@@ -7068,18 +7066,6 @@ body.zoom-locked {
     animation: hub-bob 1.6s ease-in-out infinite;
   }
 
-  .hub-anim .hub-rise {
-    opacity: 0;
-    transform: translateY(56px);
-    transition:
-      opacity 0.6s ease var(--rise-delay, 0ms),
-      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--rise-delay, 0ms);
-  }
-
-  .hub-anim .hub-rise.is-in {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 @keyframes hub-bob {
@@ -7729,4 +7715,186 @@ body.zoom-locked {
 
 .gl-screen-notes strong {
   color: #1f242c;
+}
+
+/* =========================================
+   Three pages you scroll between (Dec 24, round 2): one part shows at a time.
+   At a part's end the page holds and leans against the pull; past the line
+   the next part bounces in as a new page. js/hub.js drives it.
+   ========================================= */
+.hub-paged,
+.hub-paged body {
+  overscroll-behavior-y: none;
+}
+
+.hub-paged .hub-section {
+  display: none;
+}
+
+.hub-paged .hub-section.is-current {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 58px);
+  min-height: calc(100svh - 58px);
+  will-change: transform;
+}
+
+.hub-paged .hub-section.is-current > .project-container,
+.hub-paged .hub-section.is-current > .profile-container {
+  width: 100%;
+}
+
+/* the cue sits at the very end of the part */
+.hub-paged .hub-next {
+  margin-top: auto;
+}
+
+.hub-paged .hub-section.is-current > .project-container {
+  padding-bottom: 84px;
+}
+
+.hub-paged body:not([data-part="profile"]) .site-footer {
+  display: none;
+}
+
+.hub-next.is-pulling .hub-next-arrow svg {
+  animation: none;
+}
+
+.hub-next.is-pulling .hub-next-arrow {
+  transform: scale(calc(1 + var(--pull) * 0.25));
+}
+
+.hub-next.is-pulling .hub-next-title {
+  color: var(--brand-color);
+}
+
+.hub-spring {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hub-section.hub-leave {
+  opacity: 0;
+  transition: transform 0.24s ease-in, opacity 0.24s ease-in;
+}
+
+.hub-section.hub-leave--up {
+  transform: translateY(-70px) scale(0.97) !important;
+}
+
+.hub-section.hub-leave--down {
+  transform: translateY(70px) scale(0.97) !important;
+}
+
+.hub-enter--up {
+  animation: hub-in-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hub-enter--down {
+  animation: hub-in-down 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hub-in-up {
+  0% { opacity: 0; transform: translateY(140px) scale(0.98); }
+  55% { opacity: 1; transform: translateY(-16px) scale(1); }
+  78% { transform: translateY(6px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes hub-in-down {
+  0% { opacity: 0; transform: translateY(-140px) scale(0.98); }
+  55% { opacity: 1; transform: translateY(16px) scale(1); }
+  78% { transform: translateY(-6px); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* "Back to ..." pill under the top bar while pulling down at the top of a part */
+.hub-pull-back {
+  --pull: 0;
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(24, 59, 96, 0.14);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2b2d30;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -12px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hub-pull-back.is-on {
+  opacity: 1;
+  transform: translate(-50%, calc(var(--pull) * 14px));
+  transition: none;
+}
+
+.hub-pull-back-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #f472d0;
+  background: conic-gradient(#f472d0 calc(var(--pull) * 360deg), rgba(244, 114, 208, 0.18) 0);
+}
+
+.hub-pull-back-ring::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.hub-pull-back-ring svg {
+  position: relative;
+}
+
+@media (max-width: 640px) {
+  .hub-paged .hub-section.is-current {
+    min-height: calc(100vh - 64px);
+    min-height: calc(100svh - 64px);
+  }
+
+  .hub-pull-back {
+    top: 74px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hub-paged .hub-section.is-current > .project-container {
+    padding-bottom: 64px;
+  }
+}
+
+/* Reduced motion: a plain fade, no bounce and no lean */
+@media (prefers-reduced-motion: reduce) {
+  .hub-section.hub-leave--up,
+  .hub-section.hub-leave--down {
+    transform: none !important;
+  }
+
+  .hub-enter--up,
+  .hub-enter--down {
+    animation: hub-fade 0.2s ease both;
+  }
+
+  .hub-spring {
+    transition: transform 0.2s ease;
+  }
+}
+
+@keyframes hub-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
