@@ -136,7 +136,6 @@
 
     if (prev && prev !== next && dir) {
       busy = true;
-      window.dispatchEvent(new CustomEvent("fayristt:pagechange", { detail: { dir } }));
       prev.classList.add("hub-leave", dir > 0 ? "hub-leave--up" : "hub-leave--down");
       setTimeout(finish, reduceMotion ? 160 : 240);
     } else {

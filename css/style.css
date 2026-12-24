@@ -8445,7 +8445,7 @@ body.zoom-locked {
   }
 }
 
-/* Little extras (Dec 24): star burst on click or tap, rocket fly-by on page change.
+/* Little extras (Dec 24): star burst on click or tap.
    js/fun.js draws them; nothing here can be clicked. */
 .fun-layer {
   position: fixed;
@@ -8460,34 +8460,6 @@ body.zoom-locked {
   clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
   filter: drop-shadow(0 0 2px rgba(244, 114, 208, 0.6));
   will-change: transform, opacity;
-}
-
-.fun-rocket {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
-  will-change: transform;
-  filter: drop-shadow(0 4px 8px rgba(24, 59, 96, 0.25));
-}
-
-.fun-rocket svg {
-  position: relative;
-  display: block;
-}
-
-/* a short glowing trail behind the rocket's engine */
-.fun-rocket-trail {
-  position: absolute;
-  left: 50%;
-  top: 34px;
-  width: 6px;
-  height: 46px;
-  margin-left: -3px;
-  border-radius: 6px;
-  background: linear-gradient(180deg, #ffd36e, rgba(244, 114, 208, 0.7) 45%, rgba(244, 114, 208, 0));
 }
 
 /* =========================================
