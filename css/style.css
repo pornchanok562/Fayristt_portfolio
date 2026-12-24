@@ -7912,19 +7912,44 @@ body.zoom-locked {
   background: #eef2f8;
 }
 
-/* Sized so the whole polaroid fits in the first screen beside the About text (their ask, Dec 24).
-   A class on the frame, not :has(), so every browser gets it. */
+/* Profile photo card: the whole polaroid is smaller, not just the photo (their ask, Dec 24).
+   The photo column itself is narrow, so nothing can stretch the card. */
+.profile-about.profile-about--portrait {
+  grid-template-columns: 250px minmax(0, 1fr);
+  justify-content: center;
+}
+
 .profile-photo-frame.profile-photo-frame--portrait {
-  width: min(300px, calc((78vh - 60px) * 0.8));
-  max-width: 100%;
+  width: 250px !important;
+  max-width: 100% !important;
   justify-self: center;
+  padding: 10px 10px 32px;
+}
+
+.profile-photo-frame--portrait .profile-tape {
+  width: 84px;
+  height: 24px;
+  top: -11px;
+}
+
+.profile-photo-frame--portrait .profile-sticker {
+  width: 34px;
+  height: 34px;
+  right: -12px;
+  bottom: 12px;
 }
 
 @media (max-width: 760px) {
+  .profile-about.profile-about--portrait {
+    grid-template-columns: 1fr;
+  }
+
   .profile-photo-frame.profile-photo-frame--portrait {
-    width: min(260px, 72vw);
+    width: 210px !important;
+    margin: 8px auto 0;
   }
 }
+
 
 /* =========================================
    Glaigan Task Flow (Dec 24): same language as KongKrai's task flow,
