@@ -8765,3 +8765,98 @@ body.zoom-locked {
     font-size: 0.8rem;
   }
 }
+
+
+/* =========================================
+   One long page, Dec 26 (their pick from the mockup):
+   landing → Project → More Work → Profile with normal scrolling,
+   playful entrance animations (js/onepage.js), 3-line polaroid cards.
+   ========================================= */
+/* one long page, normal scrolling */
+html.is-onepage { scroll-behavior: smooth; }
+.hub-section, #home { scroll-margin-top: 70px; }
+.op-home { position: relative; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); flex-direction: column; justify-content: center; padding-bottom: 40px; }
+.op-hero { width: 100%; max-width: 640px; }
+.op-hero .landing-intro { text-align: left; }
+.op-open { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 0; padding: 6px 13px; border-radius: 999px; background: #fff; border: 1px solid rgba(29,53,87,.12); font-family: var(--font-sans); font-size: .84rem; font-weight: 600; color: #1d3557; box-shadow: 0 4px 12px rgba(24,59,96,.06); }
+.op-open-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.18); flex: none; }
+.op-scroll { margin-top: 48px; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--font-sans); font-size: .8rem; font-weight: 600; color: #6b7488; text-decoration: none; }
+.op-scroll-arrow { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1px solid rgba(0,0,0,.08); color: #c0399c; font-size: 1rem; animation: opBob 1.8s ease-in-out infinite; }
+@keyframes opBob { 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .op-scroll-arrow { animation: none; } html.is-onepage { scroll-behavior: auto; } }
+/* a thin line between parts so each still reads as its own section */
+#more-work, #profile { border-top: 1px dashed rgba(29,53,87,.14); }
+@media (max-width: 560px) { .op-open { font-size: .76rem; flex-wrap: wrap; } .op-home { padding-top: 28px; } }
+
+/* ---------- section entrance animations (each plays once) ---------- */
+.op-title-row { display: flex; align-items: center; gap: 14px; }
+.op-title-row .page-title { margin-bottom: 0; }
+.op-title-row { margin-bottom: 22px; }
+.op-folder { display: inline-grid; place-items: center; width: 58px; height: 58px; transform-origin: 50% 80%; }
+.op-folder img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pf-pass { position: relative; }
+.op-slot { position: absolute; left: -10px; right: -10px; top: -12px; height: 16px; border-radius: 10px; background: linear-gradient(#1d3557, #0b1530); box-shadow: inset 0 -3px 0 rgba(255,255,255,.08), 0 6px 14px rgba(11,21,48,.25); z-index: 3; }
+.op-slot::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 3px; border-radius: 3px; background: #05091a; }
+.op-stamp { position: absolute; right: 18px; bottom: 26%; z-index: 4; padding: 8px 12px; border: 3px double #e255b8; border-radius: 10px; color: #e255b8; background: rgba(255,250,253,.75); font-family: var(--font-sans); font-size: .72rem; font-weight: 800; line-height: 1.15; letter-spacing: .14em; text-align: center; text-transform: uppercase; transform: rotate(-12deg); pointer-events: none; }
+.op-stamp small { font-size: .56rem; letter-spacing: .1em; font-weight: 700; }
+.op-burst-star { position: absolute; width: 12px; height: 12px; pointer-events: none; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); z-index: 5; }
+/* polaroid cards read as 3 lines: name, role, one-line outcome */
+#projects .project-info .project-tags { margin: 6px 0 0; }
+#projects .op-outcome { margin-top: 8px; }
+/* scrapbook touches */
+.op-letter { display: inline-block; will-change: transform; }
+.op-sticker { display: inline-block; width: .62em; height: .62em; margin-left: .18em; vertical-align: .45em; background: #ff9ce3; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); filter: drop-shadow(0 3px 3px rgba(226,85,184,.35)); transform: rotate(14deg); }
+.op-has-tape::before { display: none !important; }
+.op-tape { position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background-color: var(--tape-pink); background-image: var(--tape-stripes); transform: rotate(-3deg); z-index: 2; pointer-events: none; }
+.project-card:nth-child(even) .op-tape { background-color: var(--tape-blue); transform: rotate(4deg); }
+/* clothesline */
+#more-work .mw-row { position: relative; padding-top: 30px; }
+.op-line { position: absolute; left: 0; top: 11px; height: 2px; background: repeating-linear-gradient(90deg, #b08a64 0 6px, #c9a27a 6px 9px); border-radius: 2px; transform-origin: left center; pointer-events: none; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+#more-work .mw-item { position: relative; transform-origin: 50% -16px; }
+.op-peg { position: absolute; left: 50%; top: -22px; width: 10px; height: 26px; margin-left: -5px; border-radius: 3px; background: linear-gradient(90deg, #d9b48c, #c39466 55%, #b38358); box-shadow: 0 2px 3px rgba(0,0,0,.18); z-index: 3; pointer-events: none; }
+.op-peg::after { content: ""; position: absolute; left: 2px; right: 2px; top: 9px; height: 3px; border-radius: 2px; background: #8c6a48; }
+@media (prefers-reduced-motion: no-preference) {
+  #more-work .mw-item.op-hung:hover { animation: opSwing .9s ease-in-out; }
+}
+@keyframes opSwing { 0% { rotate: 0deg; } 25% { rotate: 3deg; } 55% { rotate: -2deg; } 80% { rotate: 1deg; } 100% { rotate: 0deg; } }
+.op-spark { position: absolute; width: 9px; height: 9px; pointer-events: none; z-index: 6; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.op-anim .op-wait { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .op-anim .op-wait { opacity: 1; } }
+
+/* Case study headings: a pink highlighter draws under each one (js/fun.js) */
+/* a pink highlighter stroke draws under each section heading as you reach it */
+.op-hl { background-image: linear-gradient(transparent 58%, rgba(255, 156, 227, .6) 58%, rgba(255, 156, 227, .6) 90%, transparent 90%); background-repeat: no-repeat; background-size: 100% 100%; padding: 0 3px; margin: 0 -3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.op-hl-anim .op-hl { background-size: 0% 100%; transition: background-size .6s cubic-bezier(.4, 0, .2, 1); }
+.op-hl-anim .op-hl.is-on { background-size: 100% 100%; }
+
+/* Footer: copy-email button (js/fun.js) */
+/* copy-email button in the footer */
+.op-copy { position: relative; display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; padding: 3px 10px; border-radius: 999px; border: 1px solid #f2a7d8; background: #fff; color: #c0399c; font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; vertical-align: middle; transition: background .2s ease, transform .2s ease; }
+.op-copy:hover { background: #fff2f8; transform: translateY(-1px); }
+.op-copy:focus-visible { outline: 2px solid #e255b8; outline-offset: 2px; }
+.op-copied { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 6px); padding: 4px 10px 4px 24px; border-radius: 999px; background: #1d3557; color: #fff; font-size: .74rem; font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .25s cubic-bezier(.34,1.56,.64,1); }
+.op-copied::before { content: ""; position: absolute; left: 8px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; background: #ff9ce3; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.op-copied:empty { display: none; }
+.op-copy.is-copied .op-copied { opacity: 1; transform: translate(-50%, 0); }
+
+/* "What are you hiring for?" chooser: built, kept hidden until the Data project is ready (their ask, Dec 26) */
+/* "What are you hiring for?" chooser, in its own panel so it reads as a control */
+.op-look { margin: 18px 0 0; padding: 16px 18px 12px; border-radius: 18px; background: linear-gradient(135deg, #fdf0f7, #f1edfd); border: 1px solid rgba(226, 85, 184, .18); font-family: var(--font-sans); }
+.op-look-label { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; font-weight: 700; color: #1d3557; }
+.op-look-label svg { flex: none; color: #c0399c; }
+.op-look-help { margin: 4px 0 12px; font-size: .82rem; color: #6b7488; }
+.op-look-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.op-look-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 12px; border: 1.5px solid rgba(29, 53, 87, .14); background: #fff; color: #1d3557; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; box-shadow: 0 2px 0 rgba(29, 53, 87, .06); transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease; }
+.op-look-btn:hover { border-color: #e255b8; }
+.op-look-btn:active { transform: translateY(1px); }
+.op-look-btn[aria-pressed="true"] { background: #e255b8; border-color: #e255b8; color: #fff; box-shadow: 0 6px 14px rgba(226, 85, 184, .28); }
+.op-look-btn[aria-pressed="true"]::before { content: "\2713"; font-weight: 800; }
+.op-look-btn:focus-visible { outline: 2px solid #1d3557; outline-offset: 2px; }
+.op-look-line { margin: 10px 0 0; min-height: 1.3em; font-size: .82rem; color: #4b5567; }
+.op-look-line:has(.op-look-text:empty) { min-height: 0; margin: 0; }
+.op-look-divider { margin: 32px 0 28px; border: 0; border-top: 1px dashed rgba(29, 53, 87, .18); }
+/* the section name under it is a plain label, not a button */
+#projects .section-label { padding: 0; border: 0; background: none; border-radius: 0; font-size: .72rem; letter-spacing: .14em; color: #6b7488; margin-bottom: 18px; }
+#projects .section-label::before { width: 6px; height: 6px; }
+.op-outcome { transition: opacity .2s ease; }
+.op-outcome.is-swapping { opacity: 0; }
