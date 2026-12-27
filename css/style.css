@@ -9005,3 +9005,13 @@ html.is-onepage { scroll-behavior: smooth; }
     padding: 0 4px;
   }
 }
+
+/* Glaigan Final screens: a short line under each screen name (Dec 27, their ask "อยากได้สั้นๆไว้ใต้รูปภาพ") */
+.gl-cap-note {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #6b7280;
+}
