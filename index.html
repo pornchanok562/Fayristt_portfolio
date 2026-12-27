@@ -6,9 +6,9 @@
   <title>Fayristt — Portfolio</title>
   <meta name="description" content="Portfolio of Pornchanok Dithipeng (Fayristt), a Human-Tech Connector working across UX/UI design and data analysis." />
   <meta name="theme-color" content="#215a8a" />
-  <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="information/pic/icons/favicon-32.png" />
-  <link rel="apple-touch-icon" href="information/pic/icons/apple-touch-icon.png" />
+  <link rel="icon" href="favicon.ico?v=20261228" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="information/pic/icons/favicon-32.png?v=20261228" />
+  <link rel="apple-touch-icon" href="information/pic/icons/apple-touch-icon.png?v=20261228" />
   <!-- Link preview (LINE, LinkedIn, email). og:image must be a full address for previews to show. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Fayristt" />
@@ -27,7 +27,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261228c" />
+  <link rel="stylesheet" href="css/style.css?v=20261228d" />
   <link rel="stylesheet" href="css/cards.css?v=20261224a" />
   <link rel="stylesheet" href="css/more-work.css?v=20261224a" />
 </head>
@@ -75,6 +75,7 @@
        more-work.html and profile.html now send visitors to their part of this page. -->
   <main class="hub-main">
   <section class="landing-main op-home" id="home" aria-label="Home">
+    <div class="op-split">
     <div class="op-hero">
     <section class="landing-intro" aria-labelledby="landing-name">
       <p class="landing-hi">Hi there, I'm</p>
@@ -97,6 +98,44 @@
         </a>
       </nav>
     </section>
+    </div>
+    <!-- Space scene on the right, desktop only (their pick Dec 27: "แบบ 1 ภาพอวกาศ"; rocket only flies up) -->
+    <div class="op-space" aria-hidden="true">
+      <svg viewBox="0 0 460 470" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="opPlanet" cx="35%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#ffd6f1"/><stop offset=".55" stop-color="#ff9ce3"/><stop offset="1" stop-color="#e255b8"/>
+          </radialGradient>
+          <radialGradient id="opGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#ff9ce3" stop-opacity=".35"/><stop offset="1" stop-color="#ff9ce3" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="opMoon" cx="35%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#e3f3ff"/><stop offset="1" stop-color="#8cc6ee"/>
+          </radialGradient>
+        </defs>
+        <circle cx="230" cy="245" r="190" fill="url(#opGlow)"/>
+        <circle cx="110" cy="150" r="2" fill="#1d3557" opacity=".18"/><circle cx="370" cy="200" r="2.5" fill="#1d3557" opacity=".18"/><circle cx="300" cy="70" r="1.8" fill="#1d3557" opacity=".18"/><circle cx="90" cy="300" r="2" fill="#1d3557" opacity=".18"/><circle cx="250" cy="440" r="2" fill="#1d3557" opacity=".18"/><circle cx="440" cy="180" r="1.6" fill="#1d3557" opacity=".18"/><circle cx="190" cy="110" r="1.4" fill="#1d3557" opacity=".18"/>
+        <g class="op-moon"><circle cx="372" cy="112" r="24" fill="url(#opMoon)"/><circle cx="364" cy="106" r="5" fill="#ffffff" opacity=".55"/><circle cx="380" cy="120" r="3.5" fill="#6fb3e3" opacity=".5"/></g>
+        <g transform="rotate(-16 230 245)"><ellipse cx="230" cy="245" rx="146" ry="30" fill="none" stroke="#ffd1ef" stroke-width="9" opacity=".7"/></g>
+        <g class="op-planet">
+          <circle cx="230" cy="245" r="94" fill="url(#opPlanet)"/>
+          <circle cx="196" cy="214" r="15" fill="#ffffff" opacity=".28"/>
+          <circle cx="262" cy="282" r="20" fill="#e255b8" opacity=".25"/>
+          <circle cx="268" cy="206" r="8" fill="#e255b8" opacity=".22"/>
+          <circle cx="204" cy="296" r="6" fill="#ffffff" opacity=".3"/>
+          <g transform="rotate(-16 230 245)"><path d="M84 245 A146 30 0 0 0 376 245" fill="none" stroke="#ffd1ef" stroke-width="9" stroke-linecap="round" opacity=".95"/></g>
+        </g>
+        <g class="op-rocket-path" transform="translate(438 0)">
+          <g class="op-rocket">
+            <path class="op-flame" d="M-5 20 L0 34 L5 20 Z" fill="#ffb347"/>
+            <path d="M-8 18 Q-9 2 0 -12 Q9 2 8 18 Z" fill="#ffffff" stroke="#1d3557" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="0" cy="2" r="3.5" fill="#a7d6f5" stroke="#1d3557" stroke-width="1.6"/>
+            <path d="M-8 10 L-14 20 L-8 18 Z M8 10 L14 20 L8 18 Z" fill="#e255b8" stroke="#1d3557" stroke-width="1.4" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <path class="op-tw" style="animation-delay:0s" fill="#ff9ce3" d="M70 78 Q72.16 87.84 82 90 Q72.16 92.16 70 102 Q67.84 92.16 58 90 Q67.84 87.84 70 78Z"/><path class="op-tw" style="animation-delay:0.6s" fill="#a7d6f5" d="M400 51 Q401.62 58.38 409 60 Q401.62 61.62 400 69 Q398.38 61.62 391 60 Q398.38 58.38 400 51Z"/><path class="op-tw" style="animation-delay:1.2s" fill="#ff9ce3" d="M420 317 Q422.34 327.66 433 330 Q422.34 332.34 420 343 Q417.66 332.34 407 330 Q417.66 327.66 420 317Z"/><path class="op-tw" style="animation-delay:1.8s" fill="#a7d6f5" d="M60 371 Q61.62 378.38 69 380 Q61.62 381.62 60 389 Q58.38 381.62 51 380 Q58.38 378.38 60 371Z"/><path class="op-tw" style="animation-delay:0.9s" fill="#ffd166" d="M150 34 Q151.08 38.92 156 40 Q151.08 41.08 150 46 Q148.92 41.08 144 40 Q148.92 38.92 150 34Z"/><path class="op-tw" style="animation-delay:2.1s" fill="#ffd166" d="M330 423 Q331.26 428.74 337 430 Q331.26 431.26 330 437 Q328.74 431.26 323 430 Q328.74 428.74 330 423Z"/><path class="op-tw" style="animation-delay:2.6s" fill="#ff9ce3" d="M30 224 Q31.08 228.92 36 230 Q31.08 231.08 30 236 Q28.92 231.08 24 230 Q28.92 228.92 30 224Z"/>
+      </svg>
+    </div>
     </div>
     <a class="op-scroll" href="#projects"><span>Scroll to see my work</span><span class="op-scroll-arrow" aria-hidden="true">&darr;</span></a>
   </section>
@@ -828,6 +867,6 @@
   <script src="js/fun.js?v=20261226a"></script>
   <script src="js/card-status.js?v=20261224a"></script>
   <script src="js/more-work.js?v=20261224a"></script>
-  <script src="js/onepage.js?v=20261226a"></script>
+  <script src="js/onepage.js?v=20261228a"></script>
 </body>
 </html>
