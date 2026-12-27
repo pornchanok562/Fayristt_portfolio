@@ -9036,3 +9036,12 @@ html.is-onepage { scroll-behavior: smooth; }
     width: 100%;
   }
 }
+
+/* Glaigan Before / After: "Problem:" and principle leads (Dec 27) */
+.ba-side--before .ba-text strong:first-child {
+  color: #4b5563;
+}
+
+.ba-side--after .ba-text strong:first-child {
+  color: var(--accent-ink, #b3245b);
+}
