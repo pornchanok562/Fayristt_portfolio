@@ -9111,3 +9111,12 @@ html.is-onepage { scroll-behavior: smooth; }
   .op-open { flex-wrap: nowrap; align-items: flex-start; border-radius: 16px; text-align: left; }
   .op-open-dot { margin-top: 5px; }
 }
+
+/* Persona and journey map on phones: one picture you tap to zoom, in place of the long
+   blocks (Dec 27, their ask "โมบายอยากให้มันเป็นภาพจากสกรีนช็อต ... จะได้ลดพื้นที่"). Desktop unchanged. */
+.m-shot { display: none; }
+
+@media (max-width: 760px) {
+  .m-shot { display: block; margin-top: 12px; }
+  .m-desk { display: none !important; }
+}
