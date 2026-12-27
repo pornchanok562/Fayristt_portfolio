@@ -27,7 +27,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261227b" />
+  <link rel="stylesheet" href="css/style.css?v=20261227c" />
 </head>
 <body class="page-case-study page-glaigan">
   <!-- Top Navigation Bar -->
@@ -414,72 +414,57 @@
       <section class="case-section" aria-labelledby="sec-design">
         <h2 class="case-section-heading" id="sec-design">UI Design</h2>
 
-        <!-- 01 Before / After (their points, Dec 24 call). Pictures from their Dec 27 push.
-             Three sides have no screen (no matching picture): put an <img> in the slot and take "ba-shot--empty" off. -->
+        <!-- 01 Before / After (their points, Dec 24 call). Pictures from their Dec 27 push; App scope row dropped (their ask).
+             Ending Before has no screen yet: put an <img data-zoom="..."> in the slot and take "ba-shot--empty" off. -->
         <div class="case-subsection">
           <div class="case-sub-title-row">
             <span class="case-step-num">01</span>
             <h3 class="case-sub-title">Before / After</h3>
           </div>
-          <p class="case-body">What changed from the original app, in six places. The original screens are on the left.</p>
-          <p class="ba-swipe-hint">Swipe sideways to see all six</p>
+          <p class="case-body">What changed from the original app, in five places. The original screens are on the left.</p>
+          <p class="ba-swipe-hint">Swipe sideways for the next topic, tap a screen to see it bigger</p>
           <ol class="ba-list">
             <li class="ba-row">
-              <h4 class="ba-topic"><span class="ba-num">01</span>App scope</h4>
+              <h4 class="ba-topic"><span class="ba-num">01</span>Home feed</h4>
               <div class="ba-side ba-side--before">
                 <span class="ba-label">Before</span>
-                <div class="ba-shot ba-shot--pair"><img src="information/Glaigan/Prototype/Original/Premium.png?v=20261227" alt="Original Glaigan: Premium subscription screen" loading="lazy" width="448" height="964" /><img src="information/Glaigan/Prototype/Original/For%20business.png?v=20261227" alt="Original Glaigan: For business menu with Promote and Ad Manager" loading="lazy" width="448" height="964" /></div>
-                <p class="ba-text">About 50 screens, including ads, Premium, post promotion and vouchers.</p>
-              </div>
-              <div class="ba-side ba-side--after">
-                <span class="ba-label">After</span>
-                <!-- IMG: after-scope -->
-                <div class="ba-shot ba-shot--empty" aria-hidden="true"></div>
-                <p class="ba-text">One clear loop: <strong>ask for help, help, review</strong>.</p>
-              </div>
-            </li>
-            <li class="ba-row">
-              <h4 class="ba-topic"><span class="ba-num">02</span>Home feed</h4>
-              <div class="ba-side ba-side--before">
-                <span class="ba-label">Before</span>
-                <div class="ba-shot"><img src="information/Glaigan/Prototype/Original/Home1.png?v=20261227" alt="Original Glaigan: home feed with Home and Following tabs" loading="lazy" width="448" height="964" /></div>
+                <div class="ba-shot"><img data-zoom="information/Glaigan/Prototype/Original/Home1.png?v=20261227" src="information/Glaigan/Prototype/Original/Home1.png?v=20261227" alt="Original Glaigan: home feed with Home and Following tabs" loading="lazy" width="448" height="964" /></div>
                 <p class="ba-text">A general feed plus a Following tab.</p>
               </div>
               <div class="ba-side ba-side--after">
                 <span class="ba-label">After</span>
-                <div class="ba-shot"><img src="information/Glaigan/Prototype/Redesign/feed.png?v=20261227" alt="Redesigned Glaigan: home feed with posts within 2 km and post type filters" loading="lazy" width="440" height="1163" /></div>
+                <div class="ba-shot"><img data-zoom="information/Glaigan/Prototype/Redesign/feed.png?v=20261227" src="information/Glaigan/Prototype/Redesign/feed.png?v=20261227" alt="Redesigned Glaigan: home feed with posts within 2 km and post type filters" loading="lazy" width="440" height="1163" /></div>
                 <p class="ba-text">Posts <strong>within 2 km</strong>, filters by post type, and a status label that changes from <span class="uflow-chip">Need help</span> to <span class="uflow-chip uflow-chip--done">Helped</span>.</p>
               </div>
             </li>
             <li class="ba-row">
-              <h4 class="ba-topic"><span class="ba-num">03</span>Posting</h4>
+              <h4 class="ba-topic"><span class="ba-num">02</span>Posting</h4>
               <div class="ba-side ba-side--before">
                 <span class="ba-label">Before</span>
-                <!-- IMG: before-post -->
-                <div class="ba-shot ba-shot--empty" aria-hidden="true"></div>
+                <div class="ba-shot"><img data-zoom="information/Glaigan/Prototype/Original/Post.png?v=20261227" src="information/Glaigan/Prototype/Original/Post.png?v=20261227" alt="Original Glaigan: new post screen where you write first and the tag comes after" loading="lazy" width="448" height="964" /></div>
                 <p class="ba-text">Write first, then pick a tag.</p>
               </div>
               <div class="ba-side ba-side--after">
                 <span class="ba-label">After</span>
-                <div class="ba-shot"><img src="information/Glaigan/Prototype/Redesign/Post_Type.png?v=20261227" alt="Redesigned Glaigan: choose the post type first, then post settings" loading="lazy" width="440" height="951" /></div>
+                <div class="ba-shot"><img data-zoom="information/Glaigan/Prototype/Redesign/Post_Type.png?v=20261227" src="information/Glaigan/Prototype/Redesign/Post_Type.png?v=20261227" alt="Redesigned Glaigan: choose the post type first, then post settings" loading="lazy" width="440" height="951" /></div>
                 <p class="ba-text"><strong>Choose the post type first</strong>, set how long it shows and whether it&rsquo;s anonymous, then write.</p>
               </div>
             </li>
             <li class="ba-row">
-              <h4 class="ba-topic"><span class="ba-num">04</span>Chat</h4>
+              <h4 class="ba-topic"><span class="ba-num">03</span>Chat</h4>
               <div class="ba-side ba-side--before">
                 <span class="ba-label">Before</span>
-                <div class="ba-shot"><img src="information/Glaigan/Prototype/Original/Chat.png?v=20261227" alt="Original Glaigan: chat screen" loading="lazy" width="448" height="964" /></div>
+                <div class="ba-shot"><img data-zoom="information/Glaigan/Prototype/Original/Chat.png?v=20261227" src="information/Glaigan/Prototype/Original/Chat.png?v=20261227" alt="Original Glaigan: chat screen" loading="lazy" width="448" height="964" /></div>
                 <p class="ba-text">Chatting without being friends was already possible.</p>
               </div>
               <div class="ba-side ba-side--after">
                 <span class="ba-label">After</span>
-                <div class="ba-shot"><img src="information/Glaigan/Prototype/Redesign/Chat.png?v=20261227" alt="Redesigned Glaigan: chat with the help post pinned at the top" loading="lazy" width="440" height="951" /></div>
+                <div class="ba-shot"><img data-zoom="information/Glaigan/Prototype/Redesign/Chat.png?v=20261227" src="information/Glaigan/Prototype/Redesign/Chat.png?v=20261227" alt="Redesigned Glaigan: chat with the help post pinned at the top" loading="lazy" width="440" height="951" /></div>
                 <p class="ba-text">A <strong>Chat for help</strong> button on each post opens a chat with the post pinned at the top, friends and everyone else in separate tabs, and a short privacy note.</p>
               </div>
             </li>
             <li class="ba-row">
-              <h4 class="ba-topic"><span class="ba-num">05</span>Ending</h4>
+              <h4 class="ba-topic"><span class="ba-num">04</span>Ending</h4>
               <div class="ba-side ba-side--before">
                 <span class="ba-label">Before</span>
                 <!-- IMG: before-ending -->
@@ -488,20 +473,20 @@
               </div>
               <div class="ba-side ba-side--after">
                 <span class="ba-label">After</span>
-                <div class="ba-shot ba-shot--pair"><img src="information/Glaigan/Prototype/Redesign/EndChat.png?v=20261227" alt="Redesigned Glaigan: Did you get the help you needed? when ending the chat" loading="lazy" width="440" height="951" /><img src="information/Glaigan/Prototype/Redesign/EndChat%20%C2%B7%20Review.png?v=20261227" alt="Redesigned Glaigan: review the helper with praise badges" loading="lazy" width="440" height="951" /></div>
+                <div class="ba-shot ba-shot--pair"><img data-zoom="information/Glaigan/Prototype/Redesign/EndChat.png?v=20261227" src="information/Glaigan/Prototype/Redesign/EndChat.png?v=20261227" alt="Redesigned Glaigan: Did you get the help you needed? when ending the chat" loading="lazy" width="440" height="951" /><img data-zoom="information/Glaigan/Prototype/Redesign/EndChat%20%C2%B7%20Review.png?v=20261227" src="information/Glaigan/Prototype/Redesign/EndChat%20%C2%B7%20Review.png?v=20261227" alt="Redesigned Glaigan: review the helper with praise badges" loading="lazy" width="440" height="951" /></div>
                 <p class="ba-text"><strong>End chat</strong>, review with praise badges, and an option to add friend.</p>
               </div>
             </li>
             <li class="ba-row">
-              <h4 class="ba-topic"><span class="ba-num">06</span>Points &amp; profile</h4>
+              <h4 class="ba-topic"><span class="ba-num">05</span>Points &amp; profile</h4>
               <div class="ba-side ba-side--before">
                 <span class="ba-label">Before</span>
-                <div class="ba-shot"><img src="information/Glaigan/Prototype/Original/Redeem%20reward.png?v=20261227" alt="Original Glaigan: trading points for rewards and vouchers" loading="lazy" width="448" height="964" /></div>
-                <p class="ba-text">Points traded for rewards and vouchers.</p>
+                <div class="ba-shot"><img data-zoom="information/Glaigan/Prototype/Original/Profile(me).png?v=20261227" src="information/Glaigan/Prototype/Original/Profile(me).png?v=20261227" alt="Original Glaigan: profile with followers and posts" loading="lazy" width="448" height="964" /></div>
+                <p class="ba-text">The profile showed followers and posts. Points were only for trading in rewards and vouchers.</p>
               </div>
               <div class="ba-side ba-side--after">
                 <span class="ba-label">After</span>
-                <div class="ba-shot"><img src="information/Glaigan/Prototype/Redesign/Profile.png?v=20261227" alt="Redesigned Glaigan: profile with points, times helped and praise badges" loading="lazy" width="440" height="951" /></div>
+                <div class="ba-shot"><img data-zoom="information/Glaigan/Prototype/Redesign/Profile.png?v=20261227" src="information/Glaigan/Prototype/Redesign/Profile.png?v=20261227" alt="Redesigned Glaigan: profile with points, times helped and praise badges" loading="lazy" width="440" height="951" /></div>
                 <p class="ba-text"><strong>Points show trust.</strong> The profile shows points, times helped and praise badges.</p>
               </div>
             </li>
@@ -564,10 +549,10 @@
                 <p class="pp-shelf-cap">Home feed</p>
               </li>
               <li class="pp-shelf-item pp-shelf-item--phone">
-                <div class="pp-phone" tabindex="0" aria-label="Post detail screen, scroll to see the whole page">
-                  <img src="information/Glaigan/Prototype/Redesign/Comment.png?v=20261227" alt="Glaigan redesign screen: Post detail" loading="lazy" width="440" height="951" />
+                <div class="pp-phone" tabindex="0" aria-label="Comments screen, scroll to see the whole page">
+                  <img src="information/Glaigan/Prototype/Redesign/Comment.png?v=20261227" alt="Glaigan redesign screen: Comments" loading="lazy" width="440" height="951" />
                 </div>
-                <p class="pp-shelf-cap">Post detail</p>
+                <p class="pp-shelf-cap">Comments</p>
               </li>
               <li class="pp-shelf-item pp-shelf-item--phone">
                 <div class="pp-phone" tabindex="0" aria-label="Create post screen, scroll to see the whole page">
@@ -614,15 +599,15 @@
               </ul>
             </div>
             <ol class="gl-screen-notes" aria-label="What each screen does">
-              <li><strong>Home feed:</strong> Posts within 2 km, filtered by type, each with a Need help label and a Chat for help button.</li>
-              <li><strong>Post detail:</strong> The post with its comments.</li>
-              <li><strong>Create post:</strong> Choose the post type first, then who can contact you, how long it shows and whether it&rsquo;s anonymous.</li>
-              <li><strong>Create post with 0 points:</strong> Need help is greyed out at 0 points, but a General post still works.</li>
-              <li><strong>Write post:</strong> Write what happened and add tags or a photo.</li>
-              <li><strong>Chat:</strong> The help post stays pinned at the top, with Add friend and End chat buttons.</li>
-              <li><strong>End chat:</strong> Confirm you got help, which marks the post as Helped and gives the helper points.</li>
-              <li><strong>Review:</strong> Pick praise badges for the helper, or skip.</li>
-              <li><strong>Profile &amp; points:</strong> Points, times helped, times asked for help and praise badges.</li>
+              <li><strong>Home feed:</strong> Posts within 2 km, with filters by post type. Help posts have a Chat for help button.</li>
+              <li><strong>Comments:</strong> A post with its comments and a reply box.</li>
+              <li><strong>Create post:</strong> Pick the post type first. Need help uses 1 point and asks how people can contact you.</li>
+              <li><strong>Create post with 0 points:</strong> Need help is locked at 0 points, but General still works.</li>
+              <li><strong>Write post:</strong> Write what happened, then add tags, a location or a photo.</li>
+              <li><strong>Chat:</strong> The Need help post stays pinned at the top, with Add friend and End chat.</li>
+              <li><strong>End chat:</strong> Saying yes marks the post as Helped and gives the helper points.</li>
+              <li><strong>Review:</strong> Pick praise badges for the helper, like Kind or Fast reply, or skip.</li>
+              <li><strong>Profile &amp; points:</strong> Points, times helped, times asked for help and the praise others gave.</li>
             </ol>
           </div>
         </div>

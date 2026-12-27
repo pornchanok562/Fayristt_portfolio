@@ -8962,3 +8962,46 @@ html.is-onepage { scroll-behavior: smooth; }
     line-height: 1.45;
   }
 }
+
+/* Glaigan Before / After, phones: bigger screens (Dec 27, their ask "อยากขยายรูปใน Mobile ให้ใหญ่ขึ้น") */
+.ba-shot img[data-zoom] {
+  cursor: zoom-in;
+}
+
+@media (max-width: 760px) {
+  .ba-list {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 4px 4vw 14px;
+    gap: 10px;
+    scroll-padding-inline: 4vw;
+  }
+
+  .ba-row {
+    flex: 0 0 92vw;
+    gap: 8px 6px;
+    padding: 12px 6px 10px;
+    border-radius: 16px;
+  }
+
+  .ba-topic {
+    padding: 0 6px;
+  }
+
+  .ba-side {
+    padding: 4px 4px 8px;
+    border-radius: 12px;
+  }
+
+  .ba-label {
+    margin: 2px 0 0 2px;
+  }
+
+  .ba-shot img {
+    border-radius: 10px;
+  }
+
+  .ba-text {
+    padding: 0 4px;
+  }
+}
