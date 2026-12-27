@@ -8860,3 +8860,35 @@ html.is-onepage { scroll-behavior: smooth; }
 #projects .section-label::before { width: 6px; height: 6px; }
 .op-outcome { transition: opacity .2s ease; }
 .op-outcome.is-swapping { opacity: 0; }
+
+/* =========================================
+   Glaigan Before / After pictures (Dec 27)
+   ========================================= */
+.ba-shot {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ba-shot img {
+  width: 100%;
+  max-width: 200px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 16px rgba(24, 59, 96, 0.1);
+}
+
+.ba-shot--pair img {
+  width: calc(50% - 5px);
+  max-width: 160px;
+}
+
+@media (max-width: 760px) {
+  .ba-shot img {
+    max-width: 180px;
+  }
+
+  .ba-shot--pair img {
+    max-width: 150px;
+  }
+}
