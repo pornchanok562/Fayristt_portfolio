@@ -9120,3 +9120,17 @@ html.is-onepage { scroll-behavior: smooth; }
   .m-shot { display: block; margin-top: 12px; }
   .m-desk { display: none !important; }
 }
+
+/* PeterPlan "From user needs to features": soft peach headers with navy text in place of
+   dark gray, easier on the eyes (Dec 27, their ask "สีเทาดูเข้มเกิน มองแล้วลายตา") */
+.pp-table thead th:not(.feature-col-new) {
+  background: #ffdcc4;
+  color: #1d3557;
+}
+
+@media (max-width: 640px) {
+  .pp-table.feature-table tbody th {
+    background: #ffdcc4;
+    color: #1d3557;
+  }
+}
