@@ -9045,3 +9045,24 @@ html.is-onepage { scroll-behavior: smooth; }
 .ba-side--after .ba-text strong:first-child {
   color: var(--accent-ink, #b3245b);
 }
+
+/* Profile pass: the Checked in stamp sits in the empty space on the left of the stub,
+   off the gate code (Dec 27, their ask "แสตมป์เช็คอินมันทับอยู่") */
+.op-stamp {
+  right: auto;
+  left: 34px;
+  bottom: 20%;
+}
+
+@media (max-width: 760px) {
+  .op-stamp {
+    left: 22px;
+    bottom: 21%;
+    padding: 6px 9px;
+    font-size: .62rem;
+  }
+
+  .op-stamp small {
+    font-size: .5rem;
+  }
+}
