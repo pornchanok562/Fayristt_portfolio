@@ -9015,3 +9015,24 @@ html.is-onepage { scroll-behavior: smooth; }
   line-height: 1.35;
   color: #6b7280;
 }
+
+/* Glaigan Before / After on phones: topics stacked, no sideways swipe (Dec 27, their ask
+   "คนดูที่ไม่ชอบอ่านตัวหนังสือจะไม่รู้ว่าเลื่อนได้ ... เอาหัวข้อที่ 2 3 4 ลงมาต่อด้านล่าง") */
+@media (max-width: 760px) {
+  .ba-swipe-hint::after {
+    content: none;
+  }
+
+  .ba-list {
+    flex-direction: column;
+    overflow: visible;
+    scroll-snap-type: none;
+    gap: 14px;
+    padding: 4px 3vw 4px;
+  }
+
+  .ba-row {
+    flex: none;
+    width: 100%;
+  }
+}
