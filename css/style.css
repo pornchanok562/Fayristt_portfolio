@@ -8892,3 +8892,73 @@ html.is-onepage { scroll-behavior: smooth; }
     max-width: 150px;
   }
 }
+
+/* =========================================
+   Glaigan Before / After on phones: one swipeable row of pairs (Dec 27, their ask)
+   ========================================= */
+.ba-swipe-hint {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .ba-swipe-hint {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-ink, #b3245b);
+  }
+
+  .ba-swipe-hint::after {
+    content: " \2192";
+  }
+
+  .ba-list {
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 14px;
+    scrollbar-width: none;
+  }
+
+  .ba-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ba-row {
+    flex: 0 0 88%;
+    scroll-snap-align: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "topic topic"
+      "before after";
+    align-items: start;
+    gap: 10px 8px;
+    padding: 14px 10px 12px;
+  }
+
+  .ba-side {
+    padding: 8px 8px 10px;
+    gap: 6px;
+  }
+
+  .ba-shot img,
+  .ba-shot--pair img {
+    width: 100%;
+    max-width: none;
+    border-radius: 10px;
+  }
+
+  /* Two screens in one side are too small on a phone: show the first one */
+  .ba-shot--pair img + img {
+    display: none;
+  }
+
+  .ba-text {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+}
