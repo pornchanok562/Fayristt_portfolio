@@ -9100,3 +9100,14 @@ html.is-onepage { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .op-planet, .op-moon, .op-tw, .op-flame { animation: none; }
 }
+
+/* Home on phones (Dec 27): the wrapper added for the space scene stays full width, so the
+   intro reads exactly as before; the green dot in the "Open to internships" pill stays
+   beside the text when the text wraps */
+.op-split { width: 100%; }
+.op-split .op-hero { margin-left: auto; margin-right: auto; }
+
+@media (max-width: 560px) {
+  .op-open { flex-wrap: nowrap; align-items: flex-start; border-radius: 16px; text-align: left; }
+  .op-open-dot { margin-top: 5px; }
+}
