@@ -83,6 +83,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // 0b) Hero space scene (desktop): it pops in once the name has landed
+  const space = document.querySelector(".op-space svg");
+  if (space && space.getBoundingClientRect().width > 0) {
+    space.animate([
+      { opacity: 0, transform: "translateY(30px) scale(.85) rotate(-6deg)" },
+      { opacity: 1, transform: "translateY(-4px) scale(1.03) rotate(1deg)", offset: .7 },
+      { opacity: 1, transform: "none" }
+    ], { duration: 900, delay: 500, easing: "cubic-bezier(.34,1.56,.64,1)", fill: "backwards" });
+  }
+
   // 1) Project: the folder wiggles, opens, cards pop out with squash and stretch, then tape lands
   const folder = document.querySelector(".op-folder");
   const fimg = folder && folder.querySelector("img");
