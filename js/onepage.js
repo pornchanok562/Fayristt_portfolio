@@ -307,3 +307,10 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!ORDER[saved]) saved = "all";
   apply(saved, false);
 });
+
+// Hero space scene: with reduced motion, the rocket waits mid-flight instead of moving
+document.addEventListener("DOMContentLoaded", function () {
+  const svg = document.querySelector(".op-space svg");
+  if (!svg || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (typeof svg.pauseAnimations === "function") { svg.setCurrentTime(3); svg.pauseAnimations(); }
+});

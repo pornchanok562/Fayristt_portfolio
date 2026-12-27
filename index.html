@@ -27,7 +27,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261228d" />
+  <link rel="stylesheet" href="css/style.css?v=20261228e" />
   <link rel="stylesheet" href="css/cards.css?v=20261224a" />
   <link rel="stylesheet" href="css/more-work.css?v=20261224a" />
 </head>
@@ -125,12 +125,16 @@
           <circle cx="204" cy="296" r="6" fill="#ffffff" opacity=".3"/>
           <g transform="rotate(-16 230 245)"><path d="M84 245 A146 30 0 0 0 376 245" fill="none" stroke="#ffd1ef" stroke-width="9" stroke-linecap="round" opacity=".95"/></g>
         </g>
-        <g class="op-rocket-path" transform="translate(438 0)">
-          <g class="op-rocket">
-            <path class="op-flame" d="M-5 20 L0 34 L5 20 Z" fill="#ffb347"/>
-            <path d="M-8 18 Q-9 2 0 -12 Q9 2 8 18 Z" fill="#ffffff" stroke="#1d3557" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="0" cy="2" r="3.5" fill="#a7d6f5" stroke="#1d3557" stroke-width="1.6"/>
-            <path d="M-8 10 L-14 20 L-8 18 Z M8 10 L14 20 L8 18 Z" fill="#e255b8" stroke="#1d3557" stroke-width="1.4" stroke-linejoin="round"/>
+        <g class="op-rocket-path">
+          <g class="op-rocket" opacity="0">
+            <g transform="rotate(90)">
+              <path class="op-flame" d="M-5 20 L0 34 L5 20 Z" fill="#ffb347"/>
+              <path d="M-8 18 Q-9 2 0 -12 Q9 2 8 18 Z" fill="#ffffff" stroke="#1d3557" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="0" cy="2" r="3.5" fill="#a7d6f5" stroke="#1d3557" stroke-width="1.6"/>
+              <path d="M-8 10 L-14 20 L-8 18 Z M8 10 L14 20 L8 18 Z" fill="#e255b8" stroke="#1d3557" stroke-width="1.4" stroke-linejoin="round"/>
+            </g>
+            <animateMotion dur="4.6s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .75 1" path="M-20 445 Q360 432 470 15"/>
+            <animate attributeName="opacity" dur="4.6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.86;1"/>
           </g>
         </g>
         <path class="op-tw" style="animation-delay:0s" fill="#ff9ce3" d="M70 78 Q72.16 87.84 82 90 Q72.16 92.16 70 102 Q67.84 92.16 58 90 Q67.84 87.84 70 78Z"/><path class="op-tw" style="animation-delay:0.6s" fill="#a7d6f5" d="M400 51 Q401.62 58.38 409 60 Q401.62 61.62 400 69 Q398.38 61.62 391 60 Q398.38 58.38 400 51Z"/><path class="op-tw" style="animation-delay:1.2s" fill="#ff9ce3" d="M420 317 Q422.34 327.66 433 330 Q422.34 332.34 420 343 Q417.66 332.34 407 330 Q417.66 327.66 420 317Z"/><path class="op-tw" style="animation-delay:1.8s" fill="#a7d6f5" d="M60 371 Q61.62 378.38 69 380 Q61.62 381.62 60 389 Q58.38 381.62 51 380 Q58.38 378.38 60 371Z"/><path class="op-tw" style="animation-delay:0.9s" fill="#ffd166" d="M150 34 Q151.08 38.92 156 40 Q151.08 41.08 150 46 Q148.92 41.08 144 40 Q148.92 38.92 150 34Z"/><path class="op-tw" style="animation-delay:2.1s" fill="#ffd166" d="M330 423 Q331.26 428.74 337 430 Q331.26 431.26 330 437 Q328.74 431.26 323 430 Q328.74 428.74 330 423Z"/><path class="op-tw" style="animation-delay:2.6s" fill="#ff9ce3" d="M30 224 Q31.08 228.92 36 230 Q31.08 231.08 30 236 Q28.92 231.08 24 230 Q28.92 228.92 30 224Z"/>
@@ -867,6 +871,6 @@
   <script src="js/fun.js?v=20261226a"></script>
   <script src="js/card-status.js?v=20261224a"></script>
   <script src="js/more-work.js?v=20261224a"></script>
-  <script src="js/onepage.js?v=20261228a"></script>
+  <script src="js/onepage.js?v=20261228b"></script>
 </body>
 </html>
