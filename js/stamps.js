@@ -49,7 +49,7 @@
     '<div class="vp-main">' +
     '<div class="vp-top" aria-hidden="true"><span><span class="vp-star"></span>Fayristt Space Lines</span><span class="vp-route">HMN &rarr; TCH</span></div>' +
     '<div class="vp-slots">' +
-    ORDER.map((k) => `<div class="vp-slot"><div class="vp-stamp" data-vp="${k}"></div><span class="vp-name">${P[k].name}</span></div>`).join("") +
+    ORDER.map((k) => `<a class="vp-slot" data-slot="${k}"><div class="vp-stamp" data-vp="${k}"></div><span class="vp-name">${P[k].name}</span></a>`).join("") +
     "</div></div>" +
     '<div class="vp-stub"><span class="vp-label">Visited</span><span class="vp-count"></span><span class="vp-bar" aria-hidden="true"></span></div>' +
     "</article>" +
@@ -62,6 +62,18 @@
     let count = 0;
     ORDER.forEach((k) => {
       const el = wrap.querySelector(`[data-vp="${k}"]`);
+      // A project not visited yet (and not this page) is a link straight to it
+      // (Dec 28, their yes on the call "โอเค ได้ ทำเลย"). Visited ones stay plain stamps.
+      const slot = wrap.querySelector(`[data-slot="${k}"]`);
+      if (!got[k] && k !== id) {
+        slot.href = k + ".html";
+        slot.classList.add("vp-go");
+        slot.setAttribute("aria-label", `Open ${P[k].name}, not visited yet`);
+      } else {
+        slot.removeAttribute("href");
+        slot.classList.remove("vp-go");
+        slot.removeAttribute("aria-label");
+      }
       if (got[k]) {
         count++;
         el.innerHTML = stampSVG(k, got[k]);
