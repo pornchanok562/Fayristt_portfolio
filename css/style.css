@@ -9124,3 +9124,9 @@ html.is-onepage { scroll-behavior: smooth; }
     color: #1d3557;
   }
 }
+
+/* Glaigan Insights on phones: one thin solid line between the 90-9-1 rows and the 61% chart.
+   The dashed side line from the desktop layout no longer shows there (Dec 28, their note "เส้นประ เส้นทึบ"). */
+@media (max-width: 760px) {
+  .insight-block--rule { border-right: 0; }
+}
