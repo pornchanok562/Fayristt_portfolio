@@ -147,47 +147,7 @@ document.addEventListener("DOMContentLoaded", function () {
     c.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: "ease-out" });
   }, 0.2));
 
-  // 2) More Work: a pink star burst, then a clothesline: the string draws across,
-  //    and each work hangs down on a wooden peg, swings, and settles
-  const mw = document.getElementById("more-work");
-  const mwTitle = document.getElementById("hub-morework-title");
-  if (getComputedStyle(mw).position === "static") mw.style.position = "relative";
-  once(mwTitle, () => {
-    const hr = mw.getBoundingClientRect(), r = mwTitle.getBoundingClientRect();
-    sparks(mw, r.left - hr.left + Math.min(r.width, 220) + 18, r.top - hr.top + r.height / 2, 14, 80, "op-burst-star");
-  }, 0.6);
-  document.querySelectorAll("#more-work .mw-row").forEach((row) => {
-    const items = Array.from(row.querySelectorAll(".mw-item"));
-    if (!items.length) return;
-    const line = document.createElement("span");
-    line.className = "op-line"; line.setAttribute("aria-hidden", "true");
-    row.prepend(line);
-    const fit = () => { line.style.width = row.scrollWidth + "px"; };
-    fit(); window.addEventListener("resize", fit);
-    items.forEach((it) => {
-      const peg = document.createElement("span");
-      peg.className = "op-peg"; peg.setAttribute("aria-hidden", "true");
-      it.appendChild(peg);
-      it.classList.remove("reveal"); it.classList.add("op-wait");
-    });
-    line.classList.add("op-wait");
-    once(row, () => {
-      fit();
-      line.classList.remove("op-wait");
-      line.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 380, easing: "ease-out" });
-      items.forEach((it, i) => {
-        const dir = i % 2 ? -1 : 1;
-        it.classList.remove("op-wait");
-        it.animate([
-          { transform: `translateY(-60px) rotate(${-14 * dir}deg)`, opacity: 0 },
-          { transform: `translateY(4px) rotate(${9 * dir}deg)`, opacity: 1, offset: .35 },
-          { transform: `translateY(0) rotate(${-5 * dir}deg)`, offset: .58 },
-          { transform: `rotate(${2.5 * dir}deg)`, offset: .78 },
-          { transform: "rotate(0)", opacity: 1 }
-        ], { duration: 900, delay: 220 + Math.min(i, 6) * 70, easing: "ease-out", fill: "backwards" }).onfinish = () => it.classList.add("op-hung");
-      });
-    }, 0.2);
-  });
+  // 2) More Work: plain shelves that fade up as before (their pick Dec 28, no clothesline)
 
   // 2b) Profile Highlights: the numbers count up from 0 when they come into view
   document.querySelectorAll(".pf-hl-big").forEach((el) => {
