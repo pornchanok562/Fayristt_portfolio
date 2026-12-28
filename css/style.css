@@ -9142,3 +9142,33 @@ a.vp-slot { color: inherit; text-decoration: none; }
 .vp-slot.vp-go:hover, .vp-slot.vp-go:focus-visible { background-color: rgba(255, 255, 255, 0.12); transform: translateY(-2px); outline: none; }
 .vp-slot.vp-go:focus-visible { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8); }
 .vp-slot.vp-go:active { transform: scale(0.96); }
+
+/* Project cards: a clear "View case study" line at the bottom of every card, always visible
+   (Dec 28, their ask on the call: say plainly that the card opens the details, "เอาไว้ด้านล่างสุดของการ์ด") */
+.project-card--link { display: flex; flex-direction: column; }
+.project-card--link .project-info { flex: 1; display: flex; flex-direction: column; }
+.project-cta {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(226, 85, 184, 0.35);
+  background: #fff0f8;
+  color: #c0399c;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.project-card--link .project-info > :nth-last-child(2) { margin-bottom: 14px; }
+.project-cta-arrow { display: inline-block; transition: transform .2s ease; }
+.project-card--link:hover .project-cta,
+.project-card--link:focus-visible .project-cta { background: #e255b8; border-color: #e255b8; color: #fff; }
+.project-card--link:hover .project-cta-arrow,
+.project-card--link:focus-visible .project-cta-arrow { transform: translateX(3px); }
+.project-card--link .project-title::after { content: none; }
