@@ -9172,3 +9172,11 @@ a.vp-slot { color: inherit; text-decoration: none; }
 .project-card--link:hover .project-cta-arrow,
 .project-card--link:focus-visible .project-cta-arrow { transform: translateX(3px); }
 .project-card--link .project-title::after { content: none; }
+
+/* Landing pill on phones: "Open to internships" on the first line, the dates and roles together
+   on the line below (Dec 28, their ask "ให้เว้นบรรทัดแล้วเอา Jun–Dec 2027 · UX/UI · BA · Data มาไว้ด้านล่าง") */
+@media (max-width: 560px) {
+  .op-open-text { display: flex; flex-direction: column; gap: 2px; }
+  .op-open-sep { display: none; }
+  .op-open-more { font-weight: 500; opacity: .85; }
+}
