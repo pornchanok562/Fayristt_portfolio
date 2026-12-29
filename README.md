@@ -4,8 +4,6 @@
 
 This is the source of my portfolio website: UX/UI case studies, side work, and a bit about me.
 
-**Live site:** https://pornchanok562.github.io/Fayristt_portfolio/
-
 ## What's inside
 
 | Page | What you'll find |
