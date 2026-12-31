@@ -9750,3 +9750,6 @@ button.pp-screen.br-screen {
   right: 0;
   transform: none;
 }
+
+/* Banking page: heading highlighter in the cover's soft blue instead of pink (their ask, Dec 31) */
+.page-banking .op-hl { background-image: linear-gradient(transparent 58%, rgba(150, 172, 240, .55) 58%, rgba(150, 172, 240, .55) 90%, transparent 90%); }
