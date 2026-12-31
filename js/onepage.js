@@ -1,4 +1,4 @@
-// One long page (Dec 26): navbar highlight, entrance animations, and the role chooser (hidden for now).
+// One long page (Dec 26): navbar highlight, entrance animations, and the role chooser (open since Dec 31, 3 roles).
 // the navbar lights up the part you are looking at
 (function () {
   const links = Array.from(document.querySelectorAll(".main-nav-item[data-op]"));
@@ -209,50 +209,85 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // "Looking for" chooser. Nothing is hidden: the matching work moves first,
 // and the line under each card speaks to that role. The choice is remembered.
+// Opened Dec 31 with 3 roles (their ask, with the card order for each role):
+//   Design & Experience: PeterPlan, Glaigan, KongKrai, then Data
+//   Business & Product:  Glaigan, PeterPlan, KongKrai, then Data
+//   Data & Insights:     Banking, TEDx (Data section moves up), then Glaigan, PeterPlan, KongKrai
+// Cards stay inside their own section (UX Research & Design / Data); for Data the
+// whole Data section moves above the product one.
 document.addEventListener("DOMContentLoaded", function () {
   const panel = document.querySelector(".op-look");
-  const grid = document.querySelector("#projects .project-grid");
-  if (!grid || !panel || panel.hidden) return; // kept hidden for now (their ask, Dec 26)
-  const card = (page) => grid.querySelector(`.project-card[href="${page}"]`);
+  const root = document.querySelector("#projects");
+  if (!root || !panel || panel.hidden) return;
+  const card = (id) => root.querySelector(`.project-card[data-look-id="${id}"]`);
+  const section = (name) => root.querySelector(`[data-look-section="${name}"]`);
   const DATA = {
-    "peterplan.html": {
+    peterplan: {
       all: "Course planner for KMUTT students. 5 students tested it and found the planner easy to use.",
       ux: "A student survey, personas and a usability test with 5 students shaped the design.",
-      ba: "Stakeholders, functional and non-functional requirements, and use case diagrams."
+      ba: "Stakeholders, functional and non-functional requirements, and use case diagrams.",
+      data: "A survey of 144 students and a usability test with 5 students backed each design choice."
     },
-    "glaigan.html": {
+    glaigan: {
       all: "Neighbor help app built from 19 student interviews, made in The Hatch incubation program.",
       ux: "19 student interviews, a persona and a journey map led the redesign.",
-      ba: "A business model and a points system for asking and helping."
+      ba: "A business model and a points system for asking and helping.",
+      data: "19 student interviews turned into the insights behind the redesign."
     },
-    "kongkrai.html": {
+    kongkrai: {
       all: "Canteen food queue website with a live queue, so diners stop walking back to check.",
       ux: "A customer persona and journey map, then mobile and desktop queue screens.",
-      ba: "Features and a task flow for customers and sellers, from order to pickup."
+      ba: "Features and a task flow for customers and sellers, from order to pickup.",
+      data: "Canteen food queue website with a live queue, so diners stop walking back to check."
+    },
+    tedx: {
+      all: "Facebook and Instagram insights for the Communications team, from weekly reports to a year-end summary.",
+      ux: "Facebook and Instagram insights for the Communications team, from weekly reports to a year-end summary.",
+      ba: "Facebook and Instagram insights for the Communications team, from weekly reports to a year-end summary.",
+      data: "31 weekly Facebook and Instagram reports, then a year-end summary for the Communications team."
+    },
+    banking: {
+      all: "7,446 Google Play reviews of 6 banking apps, tagged by problem and compared with SQL and Power BI.",
+      ux: "7,446 app reviews sorted into what frustrates users of 6 banking apps most.",
+      ba: "6 banking apps compared by complaint topic, with a priority score in a Power BI dashboard.",
+      data: "Scraped 7,446 reviews, tagged 10 problem topics, then analysed them with SQL and Power BI."
     }
   };
-  const ORDER = { all: ["peterplan.html", "glaigan.html", "kongkrai.html"], ux: ["glaigan.html", "kongkrai.html", "peterplan.html"], ba: ["peterplan.html", "glaigan.html", "kongkrai.html"] };
-  const NAMES = { ux: "Design & Experience", ba: "Business & Product" };
+  const ORDER = {
+    all: { sections: ["product", "data"], product: ["peterplan", "glaigan", "kongkrai"], data: ["tedx", "banking"] },
+    ux: { sections: ["product", "data"], product: ["peterplan", "glaigan", "kongkrai"], data: ["banking", "tedx"] },
+    ba: { sections: ["product", "data"], product: ["glaigan", "peterplan", "kongkrai"], data: ["banking", "tedx"] },
+    data: { sections: ["data", "product"], data: ["banking", "tedx"], product: ["glaigan", "peterplan", "kongkrai"] }
+  };
+  const NAMES = { ux: "Design & Experience", ba: "Business & Product", data: "Data & Insights" };
   const btns = Array.from(document.querySelectorAll(".op-look-btn"));
   const text = document.querySelector(".op-look-text");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const allCards = Object.keys(DATA).map(card).filter(Boolean);
 
   function apply(look, animate) {
-    const cards = ORDER[look].map(card).filter(Boolean);
-    const before = new Map(cards.map((c) => [c, c.getBoundingClientRect()]));
-    cards.forEach((c) => grid.appendChild(c));
-    // rest of the grid (if any) stays after the three
+    const plan = ORDER[look];
+    const before = new Map(allCards.map((c) => [c, c.getBoundingClientRect()]));
+    // sections in role order: append each after the previous one
+    const secs = plan.sections.map(section).filter(Boolean);
+    for (let i = 1; i < secs.length; i++) secs[i - 1].after(secs[i]);
+    // cards in role order inside their own grid
+    plan.sections.forEach((name) => {
+      const sec = section(name); if (!sec) return;
+      const grid = sec.querySelector(".project-grid"); if (!grid) return;
+      plan[name].map(card).filter(Boolean).forEach((c) => grid.appendChild(c));
+    });
     if (animate && !reduce && typeof Element.prototype.animate === "function") {
-      cards.forEach((c) => {
+      allCards.forEach((c) => {
         const a = before.get(c), b = c.getBoundingClientRect();
         const dx = a.left - b.left, dy = a.top - b.top;
         if (dx || dy) c.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0) scale(1.03)", offset: .8 }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.3,.9,.4,1.1)" });
       });
     }
-    Object.keys(DATA).forEach((page) => {
-      const c = card(page); if (!c) return;
+    Object.keys(DATA).forEach((id) => {
+      const c = card(id); if (!c) return;
       const line = c.querySelector(".op-outcome"); if (!line) return;
-      const next = DATA[page][look];
+      const next = DATA[id][look];
       if (line.textContent === next) return;
       if (animate && !reduce) { line.classList.add("is-swapping"); setTimeout(() => { line.textContent = next; line.classList.remove("is-swapping"); }, 200); }
       else line.textContent = next;
