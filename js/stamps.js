@@ -7,11 +7,12 @@
   // THE PROJECT LIST. To add a project (say a Data page), add one line here and give
   // that page <body class="page-ID ..."> plus <script src="js/stamps.js">. The pass,
   // its slots and the x/N counter follow this list; stamps already collected stay.
-  // shape: "circle", "rect" or "oval".
+  // shape: "circle", "rect" or "oval". Banking (Dec 31) is the first Data project.
   const PROJECTS = [
     { id: "glaigan", name: "Glaigan", color: "#e0558a", shape: "circle" },
     { id: "kongkrai", name: "KongKrai", color: "#f07a3a", shape: "rect" },
-    { id: "peterplan", name: "PeterPlan", color: "#2389e6", shape: "oval" }
+    { id: "peterplan", name: "PeterPlan", color: "#2389e6", shape: "oval" },
+    { id: "banking", name: "Banking", color: "#1fae96", shape: "circle" }
   ];
   const P = {};
   PROJECTS.forEach((p) => { P[p.id] = p; });

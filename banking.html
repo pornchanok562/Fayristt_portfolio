@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thai Banking App Reviews — Fayristt</title>
+  <meta name="description" content="Thai Banking App Reviews case study: 7,446 Google Play reviews of six Thai banking apps, tagged by problem, analysed with SQL and shown in a Power BI dashboard." />
+  <meta name="theme-color" content="#0b6fae" />
+  <link rel="icon" href="favicon.ico?v=20261228" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="information/pic/icons/favicon-32.png?v=20261228" />
+  <link rel="apple-touch-icon" href="information/pic/icons/apple-touch-icon.png?v=20261228" />
+  <!-- Link preview (LINE, LinkedIn, email). og:image must be a full address for previews to show. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fayristt" />
+  <meta property="og:title" content="Thai Banking App Reviews — Fayristt" />
+  <meta property="og:description" content="Thai Banking App Reviews case study: 7,446 Google Play reviews of six Thai banking apps, tagged by problem, analysed with SQL and shown in a Power BI dashboard." />
+  <meta property="og:url" content="https://pornchanok562.github.io/Fayristt_portfolio/banking.html" />
+  <meta property="og:image" content="https://pornchanok562.github.io/Fayristt_portfolio/information/pic/og-pass.png?v=20261228" />
+  <meta property="og:image:alt" content="Fayristt boarding pass: Pornchanok Dithipeng, Human-Tech Connector, flying from Human World to Tech World" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://pornchanok562.github.io/Fayristt_portfolio/information/pic/og-pass.png?v=20261228" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css?v=20261231a" />
+</head>
+<body class="page-case-study page-banking">
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <div class="top-nav-left">
+      <a href="index.html" class="brand" aria-label="Fayristt Home">
+        <svg
+          class="brand-star"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 2.4C12.5 2.4 12.95 2.68 13.17 3.13L15.32 7.49C15.5 7.85 15.85 8.1 16.25 8.16L21.06 8.86C21.56 8.93 21.96 9.28 22.11 9.76C22.27 10.23 22.14 10.75 21.78 11.1L18.3 14.49C18.01 14.77 17.88 15.18 17.95 15.57L18.77 20.36C18.86 20.85 18.65 21.35 18.25 21.64C17.85 21.93 17.31 21.97 16.87 21.74L12.57 19.48C12.21 19.29 11.79 19.29 11.43 19.48L7.13 21.74C6.69 21.97 6.15 21.93 5.75 21.64C5.35 21.35 5.14 20.85 5.23 20.36L6.05 15.57C6.12 15.18 5.99 14.77 5.7 14.49L2.22 11.1C1.86 10.75 1.73 10.23 1.89 9.76C2.04 9.28 2.44 8.93 2.94 8.86L7.75 8.16C8.15 8.1 8.5 7.85 8.68 7.49L10.83 3.13C11.05 2.68 11.5 2.4 12 2.4Z"
+            fill="#FF9CE3"
+            stroke="#F472D0"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="brand-name">Fayristt</span>
+      </a>
+    </div>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="index.html#projects" class="main-nav-item is-active" data-page="project">
+        <span class="main-nav-icon-wrap"><img src="information/pic/navbar/Folder_Open.png" data-default-src="information/pic/navbar/Folder_Close.png" data-active-src="information/pic/navbar/Folder_Open.png" alt="" class="main-nav-icon" /></span>
+        <span class="main-nav-label">Project</span>
+      </a>
+      <a href="index.html#more-work" class="main-nav-item" data-page="graphic">
+        <span class="main-nav-icon-wrap"><img src="information/pic/navbar/Graphic.png" alt="" class="main-nav-icon" /></span>
+        <span class="main-nav-label">More Work</span>
+      </a>
+      <a href="index.html#profile" class="main-nav-item" data-page="profile">
+        <span class="main-nav-icon-wrap"><img src="information/pic/navbar/Person.png?v=20261228" alt="" class="main-nav-icon" /></span>
+        <span class="main-nav-label">Profile</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Content: Thai Banking App Reviews (Data) Case Study -->
+  <main class="case-main">
+    <article class="case-container">
+      <div class="case-back">
+        <a href="index.html#projects" class="back-btn" aria-label="All projects">
+          <span aria-hidden="true">&larr;</span>
+          <span>All projects</span>
+        </a>
+      </div>
+
+      <!-- Hero Header -->
+      <header class="case-hero">
+        <h1 class="case-title">Thai Banking App Reviews</h1>
+        <p class="case-tagline">What do users of each banking app complain about most, and is it a long-running problem or a one-off spike?</p>
+
+        <div class="case-hero-media">
+          <img class="case-hero-video" src="information/Banking/Cover_Banking.webp" alt="Project cover: 7,446 Google Play reviews across 6 apps over 60 days, with a bar chart of the share of unhappy reviews per app since 9 Nov 2026" width="1920" height="1080" />
+        </div>
+      </header>
+
+      <!-- Overview: summary first, the way data analysts open a project -->
+      <section class="case-section" aria-labelledby="sec-overview">
+        <h2 class="case-section-heading" id="sec-overview">Overview</h2>
+        <p class="case-lead">
+          A personal data analysis project. I collected <strong>7,446 public Google Play reviews</strong> of six Thai mobile banking apps, tagged each review with the problems it mentions, and built a <strong>4-page Power BI dashboard</strong> that shows which problem each app should fix first.
+        </p>
+
+        <div class="case-meta-box">
+          <div class="case-meta-item">
+            <h3 class="case-meta-label">My role</h3>
+            <p class="case-meta-value">Data Analyst<br />Solo project</p>
+          </div>
+          <div class="case-meta-item">
+            <h3 class="case-meta-label">Data</h3>
+            <p class="case-meta-value">7,446 reviews, 6 apps<br />21 Oct &ndash; 20 Dec 2026</p>
+          </div>
+          <div class="case-meta-item">
+            <h3 class="case-meta-label">Skills</h3>
+            <p class="case-meta-value">Data collection, cleaning, SQL analysis, dashboard design</p>
+          </div>
+          <div class="case-meta-item">
+            <h3 class="case-meta-label">Tools</h3>
+            <p class="case-meta-value">Python, SQL (SQLite), Google Colab, Power BI</p>
+          </div>
+        </div>
+
+        <div class="br-summary">
+          <h3 class="br-summary-title">In short</h3>
+          <ul class="br-summary-list">
+            <li><strong>A three-week spike skewed the whole picture.</strong> Most of K PLUS&rsquo;s root warnings and Krungthai&rsquo;s crash complaints landed between 19 Oct and 8 Nov.</li>
+            <li><strong>With the spike removed, the ranking changes.</strong> K PLUS drops from 20.4% to 11.9% unhappy reviews, and SCB, Krungthai and Bangkok Bank tie at about 30%.</li>
+            <li><strong>Each app has its own standout problem.</strong> SCB EASY&rsquo;s is speed: slow-app complaints sit 21.6 points above the other apps.</li>
+          </ul>
+        </div>
+
+        <p class="br-links">
+          <a class="br-link-btn" href="https://github.com/pornchanok562/Thai-Banking-App-Reviews-Analysis-public" target="_blank" rel="noopener">View the code on GitHub <span aria-hidden="true">&#8599;</span></a>
+          <a class="br-link-text" href="https://github.com/pornchanok562/Thai-Banking-App-Reviews-Analysis-public/blob/main/notebooks/Thai_BankingAppReviews_Analysis.ipynb" target="_blank" rel="noopener">Open the notebook <span aria-hidden="true">&#8599;</span></a>
+        </p>
+      </section>
+
+      <!-- The question -->
+      <section class="case-section" aria-labelledby="sec-question">
+        <h2 class="case-section-heading" id="sec-question">The question</h2>
+        <div class="case-two-col br-question">
+          <div class="case-col-text">
+            <p class="case-body">
+              Every Thai banking app gets a steady stream of reviews on Google Play. A star average says <strong>how unhappy</strong> users are, but not <strong>what went wrong</strong>, or whether the problem is still there.
+            </p>
+            <p class="case-body">
+              So I asked: <strong>what does each app&rsquo;s users complain about most, and is each problem chronic or a one-off spike?</strong> Comparing six apps side by side kept the project neutral, rather than about one bank.
+            </p>
+          </div>
+          <div class="case-col-media">
+            <div class="br-metric-card">
+              <p class="br-metric-label">Main metric</p>
+              <p class="br-metric-name">Share of 1&ndash;2 star reviews</p>
+              <p class="br-metric-text">I call these &ldquo;unhappy&rdquo; reviews. I compare <strong>percentages, not counts</strong>, because Krungthai had 2,418 reviews and Krungsri KMA only 219.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data -->
+      <section class="case-section" aria-labelledby="sec-data">
+        <h2 class="case-section-heading" id="sec-data">Data</h2>
+        <div class="journey-scroll br-table-wrap" tabindex="0" role="region" aria-label="About the data">
+          <table class="journey-table br-table br-table--facts">
+            <caption class="visually-hidden">About the data</caption>
+            <tbody>
+              <tr><th scope="row">Source</th><td>Public Google Play reviews, Thai language, Thailand store</td></tr>
+              <tr><th scope="row">Apps</th><td>K PLUS, SCB EASY, Krungthai NEXT, Bangkok Bank, Krungsri KMA, ttb touch</td></tr>
+              <tr><th scope="row">Period</th><td>About 60 days, 21 Oct &ndash; 20 Dec 2026</td></tr>
+              <tr><th scope="row">Size</th><td>7,446 reviews: Krungthai 2,418 &middot; K PLUS 2,233 &middot; SCB 1,136 &middot; Bangkok Bank 1,103 &middot; ttb 337 &middot; KMA 219</td></tr>
+              <tr><th scope="row">Privacy</th><td>No usernames collected. The published files hold no review text and no review IDs.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Process: follows the order the work was done in -->
+      <section class="case-section" aria-labelledby="sec-process">
+        <h2 class="case-section-heading" id="sec-process">Process</h2>
+        <ol class="br-steps">
+          <li class="br-step">
+            <span class="case-step-num">01</span>
+            <div>
+              <h3 class="br-step-title">Collect</h3>
+              <p class="br-step-text">Pulled the reviews with Python and <code>google-play-scraper</code>.</p>
+            </div>
+          </li>
+          <li class="br-step">
+            <span class="case-step-num">02</span>
+            <div>
+              <h3 class="br-step-title">Store and explore with SQL</h3>
+              <p class="br-step-text">Loaded everything into SQLite and explored it with SQL queries in Google Colab.</p>
+            </div>
+          </li>
+          <li class="br-step">
+            <span class="case-step-num">03</span>
+            <div>
+              <h3 class="br-step-title">Clean and check quality</h3>
+              <p class="br-step-text">Checked for duplicates, empty and very short reviews, and noted reviews whose stars contradict the text.</p>
+            </div>
+          </li>
+          <li class="br-step">
+            <span class="case-step-num">04</span>
+            <div>
+              <h3 class="br-step-title">Tag 10 problem topics</h3>
+              <p class="br-step-text">Keyword rules sort each review into topics like crash/freeze, slow, cannot access, identity verification or root warning. One review can carry several tags.</p>
+            </div>
+          </li>
+          <li class="br-step">
+            <span class="case-step-num">05</span>
+            <div>
+              <h3 class="br-step-title">Check the tags by hand</h3>
+              <p class="br-step-text">Read a random sample of 100 reviews myself, measured how often the tags were right, then fixed the keyword rules and ran them again.</p>
+            </div>
+          </li>
+          <li class="br-step">
+            <span class="case-step-num">06</span>
+            <div>
+              <h3 class="br-step-title">Build 4 analysis tables</h3>
+              <p class="br-step-text">Unhappy share per app with a 95% margin of error, topic share per app, each app&rsquo;s top problems, and a priority score.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="interview-stats br-stats">
+          <div class="interview-stat">
+            <p class="interview-stat-num">95%</p>
+            <p class="interview-stat-text">of the tags I checked were <strong>correct</strong> (precision), on 100 hand-read reviews.</p>
+          </div>
+          <div class="interview-stat">
+            <p class="interview-stat-num">82%</p>
+            <p class="interview-stat-text">of the topics that should be tagged were <strong>found</strong> (recall). Both were measured before the final rule fix.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Findings: charts rebuilt in English from the project's tables -->
+      <section class="case-section" aria-labelledby="sec-findings">
+        <h2 class="case-section-heading" id="sec-findings">Findings</h2>
+
+        <!-- 01 Spike -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">01</span>
+            <h3 class="case-sub-title">A three-week spike distorts the 60-day picture</h3>
+          </div>
+          <p class="case-body">Two apps had an unusual burst of complaints between 19 Oct and 8 Nov. The data shows <strong>when</strong> it happened, not <strong>why</strong>, so I describe it as consistent with an outage or a release at the time, not caused by one.</p>
+
+          <div class="br-chart-pair">
+            <figure class="br-chart" aria-labelledby="br-w1-cap">
+              <figcaption class="br-chart-cap" id="br-w1-cap"><strong>K PLUS:</strong> unhappy reviews mentioning root warnings, per week</figcaption>
+              <div class="br-cols" role="list">
+                <div class="br-col is-spike" role="listitem" style="--v: 11" tabindex="0" data-tip="Week of 19 Oct: 11 reviews"><span class="br-col-val">11</span><span class="br-col-bar"></span><span class="br-col-x">19 Oct</span></div>
+                <div class="br-col is-spike" role="listitem" style="--v: 78" tabindex="0" data-tip="Week of 26 Oct: 78 reviews"><span class="br-col-val">78</span><span class="br-col-bar"></span><span class="br-col-x">26 Oct</span></div>
+                <div class="br-col is-spike" role="listitem" style="--v: 47" tabindex="0" data-tip="Week of 2 Nov: 47 reviews"><span class="br-col-val">47</span><span class="br-col-bar"></span><span class="br-col-x">2 Nov</span></div>
+                <div class="br-col" role="listitem" style="--v: 2" tabindex="0" data-tip="Week of 9 Nov: 2 reviews"><span class="br-col-val">2</span><span class="br-col-bar"></span><span class="br-col-x">9 Nov</span></div>
+                <div class="br-col" role="listitem" style="--v: 2" tabindex="0" data-tip="Week of 16 Nov: 2 reviews"><span class="br-col-val">2</span><span class="br-col-bar"></span><span class="br-col-x">16 Nov</span></div>
+                <div class="br-col" role="listitem" style="--v: 0" tabindex="0" data-tip="Week of 23 Nov: 0 reviews"><span class="br-col-val">0</span><span class="br-col-bar"></span><span class="br-col-x">23 Nov</span></div>
+                <div class="br-col" role="listitem" style="--v: 1" tabindex="0" data-tip="Week of 30 Nov: 1 review"><span class="br-col-val">1</span><span class="br-col-bar"></span><span class="br-col-x">30 Nov</span></div>
+                <div class="br-col" role="listitem" style="--v: 2" tabindex="0" data-tip="Week of 7 Dec: 2 reviews"><span class="br-col-val">2</span><span class="br-col-bar"></span><span class="br-col-x">7 Dec</span></div>
+                <div class="br-col" role="listitem" style="--v: 0" tabindex="0" data-tip="Week of 14 Dec: 0 reviews"><span class="br-col-val">0</span><span class="br-col-bar"></span><span class="br-col-x">14 Dec</span></div>
+              </div>
+              <p class="br-chart-note"><strong>136 of 143</strong> (about 95%) fall in the first three weeks.</p>
+            </figure>
+
+            <figure class="br-chart" aria-labelledby="br-w2-cap">
+              <figcaption class="br-chart-cap" id="br-w2-cap"><strong>Krungthai NEXT:</strong> unhappy reviews mentioning crash/freeze, per week</figcaption>
+              <div class="br-cols" role="list" style="--max: 106">
+                <div class="br-col is-spike" role="listitem" style="--v: 12" tabindex="0" data-tip="Week of 19 Oct: 12 reviews"><span class="br-col-val">12</span><span class="br-col-bar"></span><span class="br-col-x">19 Oct</span></div>
+                <div class="br-col is-spike" role="listitem" style="--v: 106" tabindex="0" data-tip="Week of 26 Oct: 106 reviews"><span class="br-col-val">106</span><span class="br-col-bar"></span><span class="br-col-x">26 Oct</span></div>
+                <div class="br-col is-spike" role="listitem" style="--v: 98" tabindex="0" data-tip="Week of 2 Nov: 98 reviews"><span class="br-col-val">98</span><span class="br-col-bar"></span><span class="br-col-x">2 Nov</span></div>
+                <div class="br-col" role="listitem" style="--v: 21" tabindex="0" data-tip="Week of 9 Nov: 21 reviews"><span class="br-col-val">21</span><span class="br-col-bar"></span><span class="br-col-x">9 Nov</span></div>
+                <div class="br-col" role="listitem" style="--v: 7" tabindex="0" data-tip="Week of 16 Nov: 7 reviews"><span class="br-col-val">7</span><span class="br-col-bar"></span><span class="br-col-x">16 Nov</span></div>
+                <div class="br-col" role="listitem" style="--v: 3" tabindex="0" data-tip="Week of 23 Nov: 3 reviews"><span class="br-col-val">3</span><span class="br-col-bar"></span><span class="br-col-x">23 Nov</span></div>
+                <div class="br-col" role="listitem" style="--v: 0" tabindex="0" data-tip="Week of 30 Nov: 0 reviews"><span class="br-col-val">0</span><span class="br-col-bar"></span><span class="br-col-x">30 Nov</span></div>
+                <div class="br-col" role="listitem" style="--v: 7" tabindex="0" data-tip="Week of 7 Dec: 7 reviews"><span class="br-col-val">7</span><span class="br-col-bar"></span><span class="br-col-x">7 Dec</span></div>
+                <div class="br-col" role="listitem" style="--v: 2" tabindex="0" data-tip="Week of 14 Dec: 2 reviews"><span class="br-col-val">2</span><span class="br-col-bar"></span><span class="br-col-x">14 Dec</span></div>
+              </div>
+              <p class="br-chart-note"><strong>216 of 256</strong> (about 84%) fall in the first three weeks.</p>
+            </figure>
+          </div>
+          <p class="br-legend"><span class="br-key br-key--spike" aria-hidden="true"></span>Spike window, 19 Oct &ndash; 8 Nov <span class="br-key br-key--after" aria-hidden="true"></span>From 9 Nov. The first and last weeks are partial.</p>
+        </div>
+
+        <!-- 02 Ranking -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">02</span>
+            <h3 class="case-sub-title">Without the spike, the ranking changes</h3>
+          </div>
+          <p class="case-body">I compared the whole period with the weeks from 9 Nov. K PLUS falls from 20.4% to 11.9%. <strong>SCB, Krungthai and Bangkok Bank all sit around 30%</strong>, and the gap between them is smaller than the margin of error, so none of them is clearly worse.</p>
+
+          <figure class="br-chart br-chart--bars" aria-labelledby="br-rank-cap">
+            <figcaption class="br-chart-cap" id="br-rank-cap">Share of unhappy (1&ndash;2 star) reviews per app, %</figcaption>
+            <p class="br-legend br-legend--top"><span class="br-key br-key--all" aria-hidden="true"></span>Whole period <span class="br-key br-key--after" aria-hidden="true"></span>From 9 Nov (&plusmn; at 95%)</p>
+            <div class="br-bars">
+              <div class="br-bar-row"><span class="br-bar-app">Krungsri KMA</span><div class="br-bar-pair">
+                <span class="br-bar br-bar--all" style="--v: 39.3" tabindex="0" data-tip="Whole period: 39.3%"><em>39.3</em></span>
+                <span class="br-bar br-bar--after" style="--v: 40.8" tabindex="0" data-tip="From 9 Nov: 40.8% (&plusmn; 8.1)"><em>40.8 <small>&plusmn;8.1</small></em></span></div></div>
+              <div class="br-bar-row"><span class="br-bar-app">SCB EASY</span><div class="br-bar-pair">
+                <span class="br-bar br-bar--all" style="--v: 36.0" tabindex="0" data-tip="Whole period: 36.0%"><em>36.0</em></span>
+                <span class="br-bar br-bar--after" style="--v: 30.9" tabindex="0" data-tip="From 9 Nov: 30.9% (&plusmn; 3.6)"><em>30.9 <small>&plusmn;3.6</small></em></span></div></div>
+              <div class="br-bar-row"><span class="br-bar-app">Bangkok Bank</span><div class="br-bar-pair">
+                <span class="br-bar br-bar--all" style="--v: 25.8" tabindex="0" data-tip="Whole period: 25.8%"><em>25.8</em></span>
+                <span class="br-bar br-bar--after" style="--v: 30.8" tabindex="0" data-tip="From 9 Nov: 30.8% (&plusmn; 3.3)"><em>30.8 <small>&plusmn;3.3</small></em></span></div></div>
+              <div class="br-bar-row"><span class="br-bar-app">Krungthai NEXT</span><div class="br-bar-pair">
+                <span class="br-bar br-bar--all" style="--v: 35.0" tabindex="0" data-tip="Whole period: 35.0%"><em>35.0</em></span>
+                <span class="br-bar br-bar--after" style="--v: 30.2" tabindex="0" data-tip="From 9 Nov: 30.2% (&plusmn; 2.5)"><em>30.2 <small>&plusmn;2.5</small></em></span></div></div>
+              <div class="br-bar-row"><span class="br-bar-app">ttb touch</span><div class="br-bar-pair">
+                <span class="br-bar br-bar--all" style="--v: 16.6" tabindex="0" data-tip="Whole period: 16.6%"><em>16.6</em></span>
+                <span class="br-bar br-bar--after" style="--v: 15.0" tabindex="0" data-tip="From 9 Nov: 15.0% (&plusmn; 4.3)"><em>15.0 <small>&plusmn;4.3</small></em></span></div></div>
+              <div class="br-bar-row"><span class="br-bar-app">K PLUS</span><div class="br-bar-pair">
+                <span class="br-bar br-bar--all" style="--v: 20.4" tabindex="0" data-tip="Whole period: 20.4%"><em>20.4</em></span>
+                <span class="br-bar br-bar--after" style="--v: 11.9" tabindex="0" data-tip="From 9 Nov: 11.9% (&plusmn; 1.7)"><em>11.9 <small>&plusmn;1.7</small></em></span></div></div>
+            </div>
+            <p class="br-chart-note">Sorted by the share from 9 Nov. KMA and ttb have few reviews after 9 Nov (142 and 267), so their numbers swing more.</p>
+          </figure>
+        </div>
+
+        <!-- 03 Standout problem -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">03</span>
+            <h3 class="case-sub-title">Each app has its own standout problem</h3>
+          </div>
+          <p class="case-body">From 9 Nov, I compared each app&rsquo;s topic share with the average of the other five apps.</p>
+          <ul class="br-standouts">
+            <li class="br-standout"><span class="br-standout-app">SCB EASY</span><span class="br-standout-topic">Slow</span><span class="br-standout-num">+21.6 pts</span><span class="br-standout-note">Crash/freeze is also +10.9, and both stay after the spike.</span></li>
+            <li class="br-standout"><span class="br-standout-app">Bangkok Bank</span><span class="br-standout-topic">Outage or maintenance</span><span class="br-standout-num">+10.5 pts</span></li>
+            <li class="br-standout"><span class="br-standout-app">Krungthai NEXT</span><span class="br-standout-topic">Delete and reinstall</span><span class="br-standout-num">+10.3 pts</span></li>
+            <li class="br-standout"><span class="br-standout-app">K PLUS</span><span class="br-standout-topic">Mentions of updating</span><span class="br-standout-num">+10.8 pts</span><span class="br-standout-note">But fewer slow and crash complaints than the other apps.</span></li>
+            <li class="br-standout"><span class="br-standout-app">Krungsri KMA</span><span class="br-standout-topic">Identity verification</span><span class="br-standout-num">+9.2 pts</span></li>
+          </ul>
+        </div>
+
+        <!-- 04 Priority -->
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">04</span>
+            <h3 class="case-sub-title">What each app should fix first</h3>
+          </div>
+          <p class="case-body">Priority score = how often a topic comes up &times; how severe it is, where severity is 5 minus the average star rating of every review with that tag. I left out &ldquo;update&rdquo;, because mentioning an update isn&rsquo;t always a complaint.</p>
+          <div class="journey-scroll br-table-wrap" tabindex="0" role="region" aria-label="Top priority per app">
+            <table class="journey-table br-table">
+              <caption class="visually-hidden">Highest priority problem per app, from 9 Nov</caption>
+              <thead><tr><th scope="col">App</th><th scope="col">Fix first</th><th scope="col">Score</th><th scope="col">Next</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">SCB EASY</th><td><strong>Slow</strong></td><td>96</td><td>Crash/freeze, 64</td></tr>
+                <tr><th scope="row">Krungsri KMA</th><td><strong>Cannot access</strong></td><td>62</td><td>Slow, 60</td></tr>
+                <tr><th scope="row">Krungthai NEXT</th><td><strong>Cannot access</strong></td><td>53</td><td>Delete and reinstall, 38</td></tr>
+                <tr><th scope="row">K PLUS</th><td><strong>Cannot access</strong></td><td>46</td><td>Verification and slow, 19</td></tr>
+                <tr><th scope="row">Bangkok Bank</th><td><strong>Cannot access</strong></td><td>44</td><td>Outage, 41</td></tr>
+                <tr><th scope="row">ttb touch</th><td><strong>Cannot access</strong></td><td>28</td><td>Crash/freeze, 23</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="br-chart-note">Severity only ranges from 2.77 to 3.41 across topics, so the ranking is driven mostly by how often a problem comes up.</p>
+        </div>
+      </section>
+
+      <!-- Dashboard: same shelf layout as the PeterPlan UI section (their rule, Dec 17) -->
+      <section class="case-section" aria-labelledby="sec-dashboard">
+        <h2 class="case-section-heading" id="sec-dashboard">Power BI dashboard</h2>
+        <p class="case-body">Four pages, built in Thai for Thai readers. Tap a page to see it full size.</p>
+
+        <div class="case-subsection">
+          <div class="case-sub-title-row">
+            <span class="case-step-num">01</span>
+            <h3 class="case-sub-title">Dashboard pages</h3>
+          </div>
+          <div class="pp-shelf-card">
+            <div class="pp-shelf-head">
+              <p class="pp-shelf-hint">Swipe sideways to browse, tap a page to zoom in</p>
+              <div class="pp-shelf-nav">
+                <button type="button" class="pp-shelf-btn" data-dir="-1" aria-label="Previous dashboard pages">&larr;</button>
+                <button type="button" class="pp-shelf-btn" data-dir="1" aria-label="Next dashboard pages">&rarr;</button>
+              </div>
+            </div>
+            <ul class="pp-shelf" aria-label="Dashboard pages" tabindex="0">
+              <li class="pp-shelf-item pp-shelf-item--desktop">
+                <button type="button" class="pp-screen br-screen" data-zoom="information/Banking/Dashboard/page1-overview.png" aria-label="Open Overview page full size">
+                  <img src="information/Banking/Dashboard/page1-overview.png" alt="Dashboard page 1, Overview: share of 1–2 star reviews per app for the whole period and from 9 Nov, and the number of reviews mentioning each topic" loading="lazy" width="1200" height="676" />
+                </button>
+                <p class="pp-shelf-cap">1. Overview: unhappy share per app, and the most mentioned topics</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--desktop">
+                <button type="button" class="pp-screen br-screen" data-zoom="information/Banking/Dashboard/page2-problem-by-app.png" aria-label="Open Problems by app page full size">
+                  <img src="information/Banking/Dashboard/page2-problem-by-app.png" alt="Dashboard page 2, Problems by app: heatmaps of topic share among 1–2 star reviews, whole period and from 9 Nov" loading="lazy" width="1202" height="677" />
+                </button>
+                <p class="pp-shelf-cap">2. Problems by app: topic heatmaps, before and after the spike</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--desktop">
+                <button type="button" class="pp-screen br-screen" data-zoom="information/Banking/Dashboard/page3-weekly-incident.png" aria-label="Open Weekly incident page full size">
+                  <img src="information/Banking/Dashboard/page3-weekly-incident.png" alt="Dashboard page 3, Weekly incident: weekly unhappy reviews for K PLUS root warnings and Krungthai crash/freeze, spiking from 19 Oct to 8 Nov" loading="lazy" width="1202" height="675" />
+                </button>
+                <p class="pp-shelf-cap">3. Weekly incident: when the spike happened</p>
+              </li>
+              <li class="pp-shelf-item pp-shelf-item--desktop">
+                <button type="button" class="pp-screen br-screen" data-zoom="information/Banking/Dashboard/page4-priority.png" aria-label="Open Priority table page full size">
+                  <img src="information/Banking/Dashboard/page4-priority.png" alt="Dashboard page 4, Priority table: priority score per app and topic from 9 Nov, showing what each app should fix first" loading="lazy" width="1202" height="676" />
+                </button>
+                <p class="pp-shelf-cap">4. Priority table: what each app should fix first</p>
+              </li>
+            </ul>
+          </div>
+          <p class="br-chart-note">Topic names on the dashboard: เด้ง/ค้าง = crash/freeze &middot; ช้า = slow &middot; เข้าไม่ได้ = cannot access &middot; ล่ม = outage &middot; รูท = root warning &middot; ยืนยันตัวตน = identity verification &middot; ลบแอปลงใหม่ = delete and reinstall.</p>
+        </div>
+      </section>
+
+      <!-- Limitations: data portfolios name what the numbers can't say -->
+      <section class="case-section" aria-labelledby="sec-limits">
+        <h2 class="case-section-heading" id="sec-limits">Limitations</h2>
+        <ul class="br-limits">
+          <li>Keyword tags miss English reviews and unusual spellings. About <strong>28% of unhappy reviews have no tag</strong>, rising to 35.4% from 9 Nov.</li>
+          <li>&ldquo;Update&rdquo; means a review mentions updating, not that every such review complains about it.</li>
+          <li>People who write reviews don&rsquo;t represent every user, and stars and text sometimes disagree.</li>
+          <li>Tag quality was checked on 100 reviews by one person: me.</li>
+          <li>The data covers 60 days only, so it can&rsquo;t show long-term trends.</li>
+        </ul>
+      </section>
+
+      <!-- What I learned (draft from the repo; to confirm with Fay) -->
+      <section class="case-section reflect-section" aria-labelledby="sec-learned">
+        <h2 class="case-section-heading" id="sec-learned">What I learned</h2>
+        <ol class="reflect-grid">
+          <li class="reflect-card">
+            <span class="reflect-num">01</span>
+            <h3 class="reflect-title">Look at time before you rank</h3>
+            <p class="reflect-text">One three-week spike changed which app looked worst, so I now check the weekly view before comparing totals.</p>
+          </li>
+          <li class="reflect-card">
+            <span class="reflect-num">02</span>
+            <h3 class="reflect-title">Measure your own method</h3>
+            <p class="reflect-text">Reading 100 reviews by hand showed how far my keyword tags could be trusted, and where to fix them.</p>
+          </li>
+          <li class="reflect-card">
+            <span class="reflect-num">03</span>
+            <h3 class="reflect-title">Say what the data can&rsquo;t show</h3>
+            <p class="reflect-text">Reviews show when a problem happened, not why, so I wrote &ldquo;consistent with&rdquo; instead of &ldquo;caused by&rdquo;.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- What I'd do next -->
+      <section class="case-section reflect-section reflect-section--next" aria-labelledby="sec-next">
+        <h2 class="case-section-heading" id="sec-next">What I&rsquo;d do next</h2>
+        <ol class="reflect-grid">
+          <li class="reflect-card">
+            <span class="reflect-num">01</span>
+            <h3 class="reflect-title">Tag the reviews that got missed</h3>
+            <p class="reflect-text">Handle English reviews and unusual spellings to shrink the 28% with no tag.</p>
+          </li>
+          <li class="reflect-card">
+            <span class="reflect-num">02</span>
+            <h3 class="reflect-title">Turn findings into a design</h3>
+            <p class="reflect-text">Mock up a before and after in Figma for one app&rsquo;s top problem.</p>
+          </li>
+          <li class="reflect-card">
+            <span class="reflect-num">03</span>
+            <h3 class="reflect-title">Hear from real users</h3>
+            <p class="reflect-text">Run a short survey with friends to see if reviews match everyday experience.</p>
+          </li>
+        </ol>
+      </section>
+      <!-- Ending (same as the other case studies) -->
+      <section class="case-end" aria-labelledby="case-end-title">
+        <span class="case-end-star" aria-hidden="true"></span>
+        <h2 class="case-end-title" id="case-end-title">Thanks for reading!</h2>
+        <hr class="case-end-divider" />
+        <p class="case-end-lead">Want to see another one?</p>
+        <div class="case-end-grid">
+          <a href="peterplan.html" class="case-end-card">
+            <div class="case-end-cover">
+              <video class="case-end-media" src="information/Peterpan/Cover_PeterPlan.mp4?v=20261217b" poster="information/Peterpan/Cover_PeterPlan_poster.jpg" autoplay loop muted playsinline aria-hidden="true"></video>
+            </div>
+            <div class="case-end-info">
+              <h3 class="case-end-name">PeterPlan</h3>
+              <p class="case-end-sub">A course-planning platform that helps university students find courses and plan their timetable.</p>
+            </div>
+          </a>
+          <a href="glaigan.html" class="case-end-card">
+            <div class="case-end-cover">
+              <video class="case-end-media" src="information/Glaigan/Cover_Glaigan.mp4?v=20261217b" poster="information/Glaigan/Cover_Glaigan_poster.jpg" autoplay loop muted playsinline aria-hidden="true"></video>
+            </div>
+            <div class="case-end-info">
+              <h3 class="case-end-name">Glaigan</h3>
+              <p class="case-end-sub">A hyperlocal social app for asking and helping neighbors within 2 km, no friend request needed.</p>
+            </div>
+          </a>
+        </div>
+        <p class="case-end-all"><a href="index.html#projects" class="case-end-btn">See all projects <span aria-hidden="true">&rarr;</span></a></p>
+      </section>
+    </article>
+  </main>
+
+  <!-- Site footer (their pick, Dec 17: white footer from mock A) -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-brand">
+        <p class="site-footer-logo"><span class="site-footer-star" aria-hidden="true"></span>Fayristt</p>
+        <p class="site-footer-tagline">Human-Tech Connector. Designing things that make everyday tech feel a little more human.</p>
+      </div>
+      <nav class="site-footer-col" aria-label="Explore">
+        <h2 class="site-footer-head">Explore</h2>
+        <ul>
+          <li><a href="index.html#projects">Project</a></li>
+          <li><a href="index.html#more-work">More Work</a></li>
+          <li><a href="index.html#profile">Profile</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer-col">
+        <h2 class="site-footer-head">Say hi</h2>
+        <ul>
+          <!-- Resume: web copy without phone number (their ask, Dec 24); opens in a new tab so the site stays open -->
+          <li><a href="https://www.linkedin.com/in/pornchanok-dithipeng" target="_blank" rel="noopener" data-link="linkedin">LinkedIn <span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href="mailto:pornchanokdithi@gmail.com" data-link="email">Email <span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href="information/Pornchanok_Dithipeng_Resume.pdf?v=20261224" target="_blank" rel="noopener" data-link="resume">Resume <span aria-hidden="true">&#8599;</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>Designed in Figma, built with HTML, CSS &amp; a lot of passion.</span>
+      <span>&copy; 2026 Fayristt</span>
+      <a href="#" class="site-footer-top" data-back-to-top>Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </footer>
+
+
+  <script src="js/main.js?v=20261226a"></script>
+  <script src="js/fun.js?v=20261226a"></script>
+  <script src="js/stamps.js?v=20261231a"></script>
+</body>
+</html>

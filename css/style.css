@@ -9180,3 +9180,550 @@ a.vp-slot { color: inherit; text-decoration: none; }
   .op-open-sep { display: none; }
   .op-open-more { font-weight: 500; opacity: .85; }
 }
+
+/* =========================================
+   Case Study: Thai Banking App Reviews (data project, teal + blue theme)
+   Chart colours checked for colour-blind separation: #1fae96 whole period,
+   #0b6fae from 9 Nov. Every bar keeps its value label, so colour is never
+   the only cue.
+   ========================================= */
+.page-banking {
+  --accent: #1fae96;
+  --accent-ink: #0b6fae;
+  --accent-soft: #d3f1ea;
+  --accent-wash: #eefaf7;
+  --tape: rgba(150, 222, 205, 0.78);
+  --progress-color: #1fae96;
+  --toc-active: #0b6fae;
+  --br-all: #1fae96;
+  --br-after: #0b6fae;
+}
+
+.br-summary {
+  margin-top: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 18px 22px;
+}
+
+.br-summary-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin: 0 0 8px;
+}
+
+.br-summary-list {
+  margin: 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #374151;
+}
+
+.br-links {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.br-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent-ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: transform 0.2s var(--soft-ease), box-shadow 0.2s ease;
+}
+
+.br-link-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(11, 111, 174, 0.25);
+}
+
+.br-link-text {
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.br-link-btn:focus-visible,
+.br-link-text:focus-visible,
+.br-screen:focus-visible,
+.br-col:focus-visible,
+.br-bar:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+
+.br-question .case-body + .case-body {
+  margin-top: 12px;
+}
+
+.br-metric-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 18px;
+  padding: 22px 24px;
+}
+
+.br-metric-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin: 0;
+}
+
+.br-metric-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 6px 0 8px;
+}
+
+.br-metric-text {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #374151;
+  margin: 0;
+}
+
+/* Small tables (data facts, priority): fit the page instead of the wide journey layout */
+.br-table-wrap {
+  margin-top: 6px;
+}
+
+.journey-table.br-table {
+  min-width: 0;
+  width: 100%;
+  table-layout: auto;
+  font-size: 0.9rem;
+}
+
+.br-table thead th:first-child {
+  border-radius: 14px 0 0 14px;
+}
+
+.br-table tbody th {
+  white-space: nowrap;
+}
+
+.br-table--facts tbody th {
+  width: 110px;
+}
+
+/* Process steps */
+.br-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.br-step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+
+.br-step .case-step-num {
+  flex-shrink: 0;
+}
+
+.br-step-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 2px 0 4px;
+}
+
+.br-step-text {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #4b5563;
+  margin: 0;
+}
+
+.br-stats {
+  margin-top: 18px;
+}
+
+.page-banking .interview-stat-num {
+  color: var(--accent-ink);
+}
+
+/* Charts (plain HTML: values always visible, hover or focus shows a tooltip) */
+.br-chart {
+  margin: 16px 0 0;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 18px 18px 14px;
+}
+
+.br-chart-cap {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #374151;
+  margin-bottom: 12px;
+}
+
+.br-chart-note {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #4b5563;
+  margin: 10px 0 0;
+}
+
+.br-chart-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.br-cols {
+  --max: 78;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  align-items: end;
+  gap: 2px;
+  height: 170px;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.br-col {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  outline: none;
+}
+
+.br-col.is-spike {
+  background: var(--accent-wash);
+  border-radius: 6px 6px 0 0;
+}
+
+.br-col-bar {
+  width: 62%;
+  max-width: 22px;
+  height: calc(var(--v) / var(--max) * 120px);
+  min-height: 1px;
+  background: var(--br-after);
+  border-radius: 4px 4px 0 0;
+}
+
+.br-col.is-spike .br-col-bar {
+  background: var(--br-all);
+}
+
+.br-col-val {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 3px;
+}
+
+.br-col-x {
+  position: absolute;
+  bottom: -20px;
+  font-size: 0.62rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.br-chart-pair .br-chart-note,
+.br-chart-pair .br-cols {
+  margin-bottom: 0;
+}
+
+.br-chart-pair .br-cols + .br-chart-note {
+  margin-top: 30px;
+}
+
+.br-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 0.82rem;
+  color: #4b5563;
+  margin: 12px 0 0;
+}
+
+.br-legend--top {
+  margin: 0 0 12px;
+}
+
+.br-key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-left: 6px;
+}
+
+.br-key:first-child {
+  margin-left: 0;
+}
+
+.br-key--spike,
+.br-key--all {
+  background: var(--br-all);
+}
+
+.br-key--after {
+  background: var(--br-after);
+}
+
+.br-bars {
+  display: grid;
+  gap: 14px;
+}
+
+.br-bar-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.br-bar-app {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.br-bar-pair {
+  display: grid;
+  gap: 2px;
+}
+
+.br-bar {
+  position: relative;
+  display: block;
+  height: 16px;
+  width: calc(var(--v) / 50 * 78%);
+  border-radius: 0 4px 4px 0;
+  outline: none;
+}
+
+.br-bar--all {
+  background: var(--br-all);
+}
+
+.br-bar--after {
+  background: var(--br-after);
+}
+
+.br-bar em {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.br-bar em small {
+  font-weight: 400;
+  color: #6b7280;
+}
+
+/* Tooltip shared by both chart kinds */
+.br-col[data-tip]::after,
+.br-bar[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2328;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 5px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 3;
+}
+
+.br-bar[data-tip]::after {
+  left: 0;
+  transform: none;
+}
+
+.br-col:hover::after,
+.br-col:focus-visible::after,
+.br-bar:hover::after,
+.br-bar:focus-visible::after {
+  opacity: 1;
+}
+
+/* Standout problem per app */
+.br-standouts {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.br-standout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+
+.br-standout-app {
+  grid-column: 1 / -1;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.br-standout-topic {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.br-standout-num {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.br-standout-note {
+  grid-column: 1 / -1;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #4b5563;
+}
+
+/* Dashboard shelf: pages are buttons that open the zoom viewer */
+button.pp-screen.br-screen {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  cursor: zoom-in;
+  aspect-ratio: 1200 / 676;
+  overflow: hidden;
+}
+
+.br-limits {
+  margin: 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #374151;
+}
+
+@media (max-width: 760px) {
+  .br-steps,
+  .br-chart-pair,
+  .br-standouts {
+    grid-template-columns: 1fr;
+  }
+
+  .br-bar-row {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  .br-bar-app {
+    font-size: 0.78rem;
+  }
+
+  .br-bar {
+    width: calc(var(--v) / 50 * 64%);
+  }
+
+  .journey-table.br-table {
+    font-size: 0.82rem;
+  }
+
+  .br-table tbody th {
+    white-space: normal;
+  }
+
+  .br-col-x {
+    font-size: 0.56rem;
+    transform: rotate(-35deg);
+    transform-origin: top center;
+    bottom: -24px;
+  }
+
+  .br-chart-pair .br-cols + .br-chart-note {
+    margin-top: 36px;
+  }
+}
+
+/* Visited pass with 4 projects (Banking added Dec 31): keep all stamps on one row on small phones */
+@media (max-width: 480px) {
+  .vp-slots {
+    gap: 2px;
+  }
+  .vp-stamp {
+    width: 48px;
+    height: 48px;
+  }
+  .vp-name {
+    font-size: 0.56rem;
+    letter-spacing: 0.03em;
+  }
+}
+
+/* Weekly charts: keep tooltips inside the chart at both ends */
+.br-col:nth-child(-n+2)::after {
+  left: 0;
+  transform: none;
+}
+
+.br-col:nth-last-child(-n+3)::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
