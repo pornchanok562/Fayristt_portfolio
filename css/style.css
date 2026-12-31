@@ -9183,9 +9183,9 @@ a.vp-slot { color: inherit; text-decoration: none; }
 
 /* =========================================
    Case Study: Thai Banking App Reviews (data project, teal + blue theme)
-   Chart colours checked for colour-blind separation: #1fae96 whole period,
-   #0b6fae from 9 Nov. Every bar keeps its value label, so colour is never
-   the only cue.
+   Chart colours (fix list, Dec 31): green #1fae96 only for the spike window,
+   blue #0b6fae for "from 9 Nov", grey #a7b3c2 for "whole period" as context.
+   Every bar keeps its value label, so colour is never the only cue.
    ========================================= */
 .page-banking {
   --accent: #1fae96;
@@ -9195,7 +9195,8 @@ a.vp-slot { color: inherit; text-decoration: none; }
   --tape: rgba(150, 222, 205, 0.78);
   --progress-color: #1fae96;
   --toc-active: #0b6fae;
-  --br-all: #1fae96;
+  --br-spike: #1fae96;
+  --br-all: #a7b3c2;
   --br-after: #0b6fae;
 }
 
@@ -9252,6 +9253,24 @@ a.vp-slot { color: inherit; text-decoration: none; }
 .br-link-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 18px rgba(11, 111, 174, 0.25);
+}
+
+.br-next {
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+  color: #4b5563;
+}
+
+.br-links--end {
+  margin: 40px 0 0;
+  justify-content: center;
+  text-align: center;
+}
+
+.br-links-lead {
+  flex-basis: 100%;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .br-link-text {
@@ -9324,6 +9343,9 @@ a.vp-slot { color: inherit; text-decoration: none; }
 
 .br-table tbody th {
   white-space: nowrap;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.86rem;
 }
 
 .br-table--facts tbody th {
@@ -9440,7 +9462,7 @@ a.vp-slot { color: inherit; text-decoration: none; }
 }
 
 .br-col.is-spike .br-col-bar {
-  background: var(--br-all);
+  background: var(--br-spike);
 }
 
 .br-col-val {
@@ -9493,7 +9515,10 @@ a.vp-slot { color: inherit; text-decoration: none; }
   margin-left: 0;
 }
 
-.br-key--spike,
+.br-key--spike {
+  background: var(--br-spike);
+}
+
 .br-key--all {
   background: var(--br-all);
 }
@@ -9614,10 +9639,8 @@ a.vp-slot { color: inherit; text-decoration: none; }
 
 .br-standout-app {
   grid-column: 1 / -1;
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: #6b7280;
 }
 

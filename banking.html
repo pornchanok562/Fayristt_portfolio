@@ -27,7 +27,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261231a" />
+  <link rel="stylesheet" href="css/style.css?v=20261231b" />
 </head>
 <body class="page-case-study page-banking">
   <!-- Top Navigation Bar -->
@@ -85,9 +85,11 @@
       <header class="case-hero">
         <h1 class="case-title">Thai Banking App Reviews</h1>
         <p class="case-tagline">What do users of each banking app complain about most, and is it a long-running problem or a one-off spike?</p>
+        <p class="pp-status"><span class="project-status-dot" aria-hidden="true"></span>In progress</p>
+        <p class="br-next">Next: a before-and-after redesign in Figma and a short user survey</p>
 
         <div class="case-hero-media">
-          <img class="case-hero-video" src="information/Banking/Cover_Banking.webp" alt="Project cover: 7,446 Google Play reviews across 6 apps over 60 days, with a bar chart of the share of unhappy reviews per app since 9 Nov 2026" width="1920" height="1080" />
+          <img class="case-hero-video" src="information/Banking/Cover_Banking.webp?v=20261231b" alt="Project cover: 7,446 Google Play reviews of 6 banking apps from Oct to Dec 2026, with a bar chart of the share of unhappy reviews per app since 9 Nov and a note that Krungsri KMA has only 142 reviews" width="1920" height="1080" />
         </div>
       </header>
 
@@ -95,7 +97,7 @@
       <section class="case-section" aria-labelledby="sec-overview">
         <h2 class="case-section-heading" id="sec-overview">Overview</h2>
         <p class="case-lead">
-          A personal data analysis project. I collected <strong>7,446 public Google Play reviews</strong> of six Thai mobile banking apps, tagged each review with the problems it mentions, and built a <strong>4-page Power BI dashboard</strong> that shows which problem each app should fix first.
+          A personal data analysis project. I collected <strong>7,446 public Google Play reviews</strong> of six Thai mobile banking apps, tagged each review with the problems it mentions, and built a <strong>4-page Power BI dashboard</strong> that compares their problems side by side.
         </p>
 
         <div class="case-meta-box">
@@ -120,8 +122,8 @@
         <div class="br-summary">
           <h3 class="br-summary-title">In short</h3>
           <ul class="br-summary-list">
-            <li><strong>A three-week spike skewed the whole picture.</strong> Most of K PLUS&rsquo;s root warnings and Krungthai&rsquo;s crash complaints landed between 19 Oct and 8 Nov.</li>
-            <li><strong>With the spike removed, the ranking changes.</strong> K PLUS drops from 20.4% to 11.9% unhappy reviews, and SCB, Krungthai and Bangkok Bank tie at about 30%.</li>
+            <li><strong>A three-week spike skewed the whole picture.</strong> Most of K PLUS&rsquo;s root warnings and Krungthai NEXT&rsquo;s crash complaints landed in the first three weeks of data, up to 8 Nov.</li>
+            <li><strong>With the spike removed, the ranking changes.</strong> K PLUS drops from 20.4% to 11.9% unhappy reviews, and SCB EASY, Krungthai NEXT and Bangkok Bank are within the margin of error at about 30%.</li>
             <li><strong>Each app has its own standout problem.</strong> SCB EASY&rsquo;s is speed: slow-app complaints sit 21.6 points above the other apps.</li>
           </ul>
         </div>
@@ -129,6 +131,7 @@
         <p class="br-links">
           <a class="br-link-btn" href="https://github.com/pornchanok562/Thai-Banking-App-Reviews-Analysis-public" target="_blank" rel="noopener">View the code on GitHub <span aria-hidden="true">&#8599;</span></a>
           <a class="br-link-text" href="https://github.com/pornchanok562/Thai-Banking-App-Reviews-Analysis-public/blob/main/notebooks/Thai_BankingAppReviews_Analysis.ipynb" target="_blank" rel="noopener">Open the notebook <span aria-hidden="true">&#8599;</span></a>
+          <a class="br-link-text" href="https://github.com/pornchanok562/Thai-Banking-App-Reviews-Analysis-public/blob/main/dashboard/BankingAppReviews_Analysis.pbix" target="_blank" rel="noopener">Power BI file (.pbix) <span aria-hidden="true">&#8599;</span></a>
         </p>
       </section>
 
@@ -148,7 +151,7 @@
             <div class="br-metric-card">
               <p class="br-metric-label">Main metric</p>
               <p class="br-metric-name">Share of 1&ndash;2 star reviews</p>
-              <p class="br-metric-text">I call these &ldquo;unhappy&rdquo; reviews. I compare <strong>percentages, not counts</strong>, because Krungthai had 2,418 reviews and Krungsri KMA only 219.</p>
+              <p class="br-metric-text">I call these &ldquo;unhappy&rdquo; reviews. I compare <strong>percentages, not counts</strong>, because Krungthai NEXT had 2,418 reviews and Krungsri KMA only 219.</p>
             </div>
           </div>
         </div>
@@ -164,7 +167,7 @@
               <tr><th scope="row">Source</th><td>Public Google Play reviews, Thai language, Thailand store</td></tr>
               <tr><th scope="row">Apps</th><td>K PLUS, SCB EASY, Krungthai NEXT, Bangkok Bank, Krungsri KMA, ttb touch</td></tr>
               <tr><th scope="row">Period</th><td>About 60 days, 21 Oct &ndash; 20 Dec 2026</td></tr>
-              <tr><th scope="row">Size</th><td>7,446 reviews: Krungthai 2,418 &middot; K PLUS 2,233 &middot; SCB 1,136 &middot; Bangkok Bank 1,103 &middot; ttb 337 &middot; KMA 219</td></tr>
+              <tr><th scope="row">Size</th><td>7,446 reviews: Krungthai NEXT 2,418 &middot; K PLUS 2,233 &middot; SCB EASY 1,136 &middot; Bangkok Bank 1,103 &middot; ttb touch 337 &middot; Krungsri KMA 219</td></tr>
               <tr><th scope="row">Privacy</th><td>No usernames collected. The published files hold no review text and no review IDs.</td></tr>
             </tbody>
           </table>
@@ -241,7 +244,7 @@
             <span class="case-step-num">01</span>
             <h3 class="case-sub-title">A three-week spike distorts the 60-day picture</h3>
           </div>
-          <p class="case-body">Two apps had an unusual burst of complaints between 19 Oct and 8 Nov. The data shows <strong>when</strong> it happened, not <strong>why</strong>, so I describe it as consistent with an outage or a release at the time, not caused by one.</p>
+          <p class="case-body">Two apps had an unusual burst of complaints in the first three weeks of data, 21 Oct to 8 Nov. The data shows <strong>when</strong> it happened, not <strong>why</strong>, so I describe it as consistent with an outage or a release at the time, not caused by one. Data starts on 21 Oct, so I can&rsquo;t tell whether the spike began earlier.</p>
 
           <div class="br-chart-pair">
             <figure class="br-chart" aria-labelledby="br-w1-cap">
@@ -276,7 +279,7 @@
               <p class="br-chart-note"><strong>216 of 256</strong> (about 84%) fall in the first three weeks.</p>
             </figure>
           </div>
-          <p class="br-legend"><span class="br-key br-key--spike" aria-hidden="true"></span>Spike window, 19 Oct &ndash; 8 Nov <span class="br-key br-key--after" aria-hidden="true"></span>From 9 Nov. The first and last weeks are partial.</p>
+          <p class="br-legend"><span class="br-key br-key--spike" aria-hidden="true"></span>Spike window, 21 Oct &ndash; 8 Nov <span class="br-key br-key--after" aria-hidden="true"></span>From 9 Nov. Weeks are labelled by their Monday, and the first and last weeks are partial.</p>
         </div>
 
         <!-- 02 Ranking -->
@@ -285,7 +288,7 @@
             <span class="case-step-num">02</span>
             <h3 class="case-sub-title">Without the spike, the ranking changes</h3>
           </div>
-          <p class="case-body">I compared the whole period with the weeks from 9 Nov. K PLUS falls from 20.4% to 11.9%. <strong>SCB, Krungthai and Bangkok Bank all sit around 30%</strong>, and the gap between them is smaller than the margin of error, so none of them is clearly worse.</p>
+          <p class="case-body">I compared the whole period with the weeks from 9 Nov. K PLUS falls from 20.4% to 11.9%. <strong>SCB EASY, Krungthai NEXT and Bangkok Bank all sit around 30%</strong>, and the gap between them is smaller than the margin of error, so none of them is clearly worse.</p>
 
           <figure class="br-chart br-chart--bars" aria-labelledby="br-rank-cap">
             <figcaption class="br-chart-cap" id="br-rank-cap">Share of unhappy (1&ndash;2 star) reviews per app, %</figcaption>
@@ -310,7 +313,7 @@
                 <span class="br-bar br-bar--all" style="--v: 20.4" tabindex="0" data-tip="Whole period: 20.4%"><em>20.4</em></span>
                 <span class="br-bar br-bar--after" style="--v: 11.9" tabindex="0" data-tip="From 9 Nov: 11.9% (&plusmn; 1.7)"><em>11.9 <small>&plusmn;1.7</small></em></span></div></div>
             </div>
-            <p class="br-chart-note">Sorted by the share from 9 Nov. KMA and ttb have few reviews after 9 Nov (142 and 267), so their numbers swing more.</p>
+            <p class="br-chart-note">Sorted by the share from 9 Nov. <strong>Krungsri KMA: 142 reviews, &plusmn;8.1</strong>, so its top spot is the least certain. SCB EASY, Bangkok Bank and Krungthai NEXT are within the margin of error of each other. ttb touch also has few reviews (267).</p>
           </figure>
         </div>
 
@@ -334,13 +337,13 @@
         <div class="case-subsection">
           <div class="case-sub-title-row">
             <span class="case-step-num">04</span>
-            <h3 class="case-sub-title">What each app should fix first</h3>
+            <h3 class="case-sub-title">What each app&rsquo;s reviews complain about most</h3>
           </div>
           <p class="case-body">Priority score = how often a topic comes up &times; how severe it is, where severity is 5 minus the average star rating of every review with that tag. I left out &ldquo;update&rdquo;, because mentioning an update isn&rsquo;t always a complaint.</p>
           <div class="journey-scroll br-table-wrap" tabindex="0" role="region" aria-label="Top priority per app">
             <table class="journey-table br-table">
-              <caption class="visually-hidden">Highest priority problem per app, from 9 Nov</caption>
-              <thead><tr><th scope="col">App</th><th scope="col">Fix first</th><th scope="col">Score</th><th scope="col">Next</th></tr></thead>
+              <caption class="visually-hidden">Topic with the highest priority score per app, from 9 Nov</caption>
+              <thead><tr><th scope="col">App</th><th scope="col">Top topic</th><th scope="col">Score</th><th scope="col">Runner-up</th></tr></thead>
               <tbody>
                 <tr><th scope="row">SCB EASY</th><td><strong>Slow</strong></td><td>96</td><td>Crash/freeze, 64</td></tr>
                 <tr><th scope="row">Krungsri KMA</th><td><strong>Cannot access</strong></td><td>62</td><td>Slow, 60</td></tr>
@@ -351,7 +354,7 @@
               </tbody>
             </table>
           </div>
-          <p class="br-chart-note">Severity only ranges from 2.77 to 3.41 across topics, so the ranking is driven mostly by how often a problem comes up.</p>
+          <p class="br-chart-note"><strong>&ldquo;Cannot access&rdquo; is a broad tag that tops five of six apps</strong>, so it says people are locked out but not why. SCB EASY&rsquo;s &ldquo;slow&rdquo; is the most distinctive result. Krungsri KMA (58 unhappy reviews) and ttb touch (40) are small samples. Severity only ranges from 2.77 to 3.41 across topics, so the ranking is driven mostly by how often a topic comes up.</p>
         </div>
       </section>
 
@@ -388,19 +391,19 @@
               </li>
               <li class="pp-shelf-item pp-shelf-item--desktop">
                 <button type="button" class="pp-screen br-screen" data-zoom="information/Banking/Dashboard/page3-weekly-incident.png" aria-label="Open Weekly incident page full size">
-                  <img src="information/Banking/Dashboard/page3-weekly-incident.png" alt="Dashboard page 3, Weekly incident: weekly unhappy reviews for K PLUS root warnings and Krungthai crash/freeze, spiking from 19 Oct to 8 Nov" loading="lazy" width="1202" height="675" />
+                  <img src="information/Banking/Dashboard/page3-weekly-incident.png" alt="Dashboard page 3, Weekly incident: weekly unhappy reviews for K PLUS root warnings and Krungthai NEXT crash/freeze, spiking in the first three weeks" loading="lazy" width="1202" height="675" />
                 </button>
                 <p class="pp-shelf-cap">3. Weekly incident: when the spike happened</p>
               </li>
               <li class="pp-shelf-item pp-shelf-item--desktop">
                 <button type="button" class="pp-screen br-screen" data-zoom="information/Banking/Dashboard/page4-priority.png" aria-label="Open Priority table page full size">
-                  <img src="information/Banking/Dashboard/page4-priority.png" alt="Dashboard page 4, Priority table: priority score per app and topic from 9 Nov, showing what each app should fix first" loading="lazy" width="1202" height="676" />
+                  <img src="information/Banking/Dashboard/page4-priority.png" alt="Dashboard page 4, Priority table: priority score per app and topic from 9 Nov" loading="lazy" width="1202" height="676" />
                 </button>
-                <p class="pp-shelf-cap">4. Priority table: what each app should fix first</p>
+                <p class="pp-shelf-cap">4. Priority table: score per app and topic, from 9 Nov</p>
               </li>
             </ul>
           </div>
-          <p class="br-chart-note">Topic names on the dashboard: เด้ง/ค้าง = crash/freeze &middot; ช้า = slow &middot; เข้าไม่ได้ = cannot access &middot; ล่ม = outage &middot; รูท = root warning &middot; ยืนยันตัวตน = identity verification &middot; ลบแอปลงใหม่ = delete and reinstall.</p>
+          <p class="br-chart-note">Topic names on the dashboard: เด้ง/ค้าง = crash/freeze &middot; ลบแอปลงใหม่ = delete and reinstall &middot; อัปเดต = update &middot; รูท = root warning &middot; ยืนยันตัวตน = identity verification &middot; ช้า = slow &middot; ล่ม = outage &middot; ล็อกอิน = login &middot; เข้าไม่ได้ = cannot access &middot; อื่นๆ = other.</p>
         </div>
       </section>
 
@@ -412,6 +415,7 @@
           <li>&ldquo;Update&rdquo; means a review mentions updating, not that every such review complains about it.</li>
           <li>People who write reviews don&rsquo;t represent every user, and stars and text sometimes disagree.</li>
           <li>Tag quality was checked on 100 reviews by one person: me.</li>
+          <li>Krungsri KMA and ttb touch have few reviews, so their numbers swing easily. The first and last weeks are partial weeks.</li>
           <li>The data covers 60 days only, so it can&rsquo;t show long-term trends.</li>
         </ul>
       </section>
@@ -459,6 +463,13 @@
           </li>
         </ol>
       </section>
+      <!-- Code and files, for readers who want to dig in -->
+      <p class="br-links br-links--end">
+        <span class="br-links-lead">Want to dig into the work?</span>
+        <a class="br-link-btn" href="https://github.com/pornchanok562/Thai-Banking-App-Reviews-Analysis-public" target="_blank" rel="noopener">View the code on GitHub <span aria-hidden="true">&#8599;</span></a>
+        <a class="br-link-text" href="https://github.com/pornchanok562/Thai-Banking-App-Reviews-Analysis-public/blob/main/dashboard/BankingAppReviews_Analysis.pbix" target="_blank" rel="noopener">Power BI file (.pbix) <span aria-hidden="true">&#8599;</span></a>
+      </p>
+
       <!-- Ending (same as the other case studies) -->
       <section class="case-end" aria-labelledby="case-end-title">
         <span class="case-end-star" aria-hidden="true"></span>
