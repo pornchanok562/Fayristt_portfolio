@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   };
   const ORDER = {
-    all: { sections: ["product", "data"], product: ["peterplan", "glaigan", "kongkrai"], data: ["tedx", "banking"] },
+    all: { sections: ["product", "data"], product: ["peterplan", "glaigan", "kongkrai"], data: ["banking", "tedx"] },
     ux: { sections: ["product", "data"], product: ["peterplan", "glaigan", "kongkrai"], data: ["banking", "tedx"] },
     ba: { sections: ["product", "data"], product: ["glaigan", "peterplan", "kongkrai"], data: ["banking", "tedx"] },
     data: { sections: ["data", "product"], data: ["banking", "tedx"], product: ["glaigan", "peterplan", "kongkrai"] }
